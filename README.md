@@ -33,6 +33,9 @@ Android 9 or newer. The screens are designed for 240×320.
   Settings › "Use for phone (SIM) calls", runs SIM calls on BusyCall's own call screens.
 - **Calls:** a D-pad ring. ▲ Speaker · ◀ Mute · ▶ Hold · ▼ Call options (Add a call, Transfer…,
   Park) · OK = End. Incoming calls open over any app and show on the Kyocera outer display.
+- **Texts:** Send a text from a contact, a call in the log, or a typed number opens the phone's
+  messaging app. Incoming phone (SIM) calls can be declined with one of the phone's quick
+  responses (Settings › Decline messages).
 - **Blocking:** known spam, unknown callers, and your own list. Blocked calls are listed with the
   reason.
 - **Emergency numbers** always go out on the phone network. They use a VoIP number only when there

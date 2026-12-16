@@ -269,6 +269,9 @@ The full key table is `PLAN.md §3.1`. In code:
   giving the D-pad path if it's refused (guide §5). Without permission, the app
   still works with typed numbers and shows "Contacts are off — Options › Allow contacts".
 - Match incoming numbers to contacts for the caller name.
+- **Send a text** (owner, 2026-12-16) hands the number to the phone's **default** SMS app
+  (`ContactActions.sendText`, `SENDTO smsto:` aimed at `Telephony.Sms.getDefaultSmsPackage`). Never
+  target BusyCall itself (upstream's manifest also offers `smsto`), and write no SMS code of our own.
 - The Contacts list is short-to-medium and scrolled with the D-pad; 2–9 jump to
   the first name starting with that key's letters.
 
@@ -283,6 +286,10 @@ Mostly upstream's job. What the UI must do:
   screen is doing: the Incoming screen turns the main screen on even under a closed flip, so
   "screen interactive" isn't "flip open".
 - Don't show a ringing screen for a call that already ended; show it as missed.
+- **Decline with a text** (owner, 2026-12-16): **SIM calls only**, with Android's own quick
+  responses (`Call.getCannedTextResponses()`), sent by Android (`telecomCall.reject(true, msg)`,
+  `Bridge.declineWithText`). BusyCall stores no messages and holds no SMS permission for it. SIP
+  calls get no text reply.
 - Earpiece by default. Speaker is a button, an Options item and the outer
   Speaker key.
 - `configChanges` for the flip (guide §4): opening or closing it never

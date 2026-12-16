@@ -127,6 +127,9 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - While on: Call from… lists **Phone (SIM)** ("Mobile network" / "No mobile service") as a real
   number; SIM calls ring on S4 and run on S5 (no Call options on ▼); the phone's own dial requests
   (home-screen digits, `tel:` links) open S2 with the number, and the call-log view opens S1.
+- **Decline messages** (phones with a SIM): "Phone (SIM) calls · your phone's quick responses".
+  OK opens Android's quick-responses editor (`ACTION_SHOW_RESPOND_VIA_SMS_SETTINGS`); if the
+  phone has none, a toast: "Open the phone's own Phone app › Settings › Quick responses".
 - **Stay ready (no notification):** "On: no notification needed" / "Off: END hangs up only on the
   call screen". OK opens Android's Accessibility settings (off: after the card explaining it).
   While on, BusyCall shows no status notification, and END works on phones that send ENDCALL.
@@ -162,7 +165,9 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   organization doesn't allow calls to this number." before Call from…. Emergency numbers and
   voicemail always go through.
 - **Options:** Add to contacts (a typed number with a digit; not an emergency number, not while
-  transferring or adding a call; New contact / Existing contact, owner 2026-12-16) · Clear number.
+  transferring or adding a call; New contact / Existing contact, owner 2026-12-16) · **Send a
+  text** (a typed number with a digit, not while transferring or adding a call: the phone's default
+  messaging app opens on it, owner 2026-12-16) · Clear number.
 
 ## S3 Contacts (`contacts/ContactsActivity`)
 - **Shows:** the phone's contacts with a number, by name: `Name` / `Mobile · +15550198 · +1 more`.
@@ -170,6 +175,9 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   OK / tap = the contact's numbers card (tip "OK: choose where to call from · hold OK/CALL: ★");
   OK on a number → Call from… picker; holding OK or CALL on a number calls it from ★. On the list:
   CALL = Call from… for the first number; holding OK or CALL calls the first number from ★.
+  The card's last row, **Send a text** (only when the contact has a phone number; SIP addresses
+  can't be texted), opens the phone's default messaging app on it; with several phone numbers it
+  asks "Text which number?" first (owner, 2026-12-16).
 - **Off:** "Contacts are off — Options › Allow contacts" and an **Allow contacts** row. Allowing
   asks for contacts access (upstream needs read and write), then reads them (upstream's contacts
   mode "both"). Refused: a toast with the Settings path. Also asked once at first start (S1).
@@ -183,7 +191,7 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **Call back** (green, focused; CALL does the same) · **Add to contacts** (phone numbers not in
   contacts: **New contact** = Android's contact editor with the number filled in · **Add to a
   contact…** = pick a contact, the number is added) or **Open contact** (already a contact) ·
-  **Block this number** · **Delete**. BACK returns to Home. Contacts off: "Contacts are off —
+  **Send a text** (phone numbers: the default messaging app opens on it) · **Block this number** · **Delete**. BACK returns to Home. Contacts off: "Contacts are off —
   Options › Allow contacts".
 
 ## Blocked calls (`blocking/BlockedActivity`) — Home › Options › Blocked calls
@@ -208,6 +216,12 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   whatever the main screen is doing (this screen turns it on even under a closed flip).
 - A caller the phone's MDM list refuses (SimFone, `docs/MDM.md`) never rings: it goes to Blocked
   calls as "Not allowed by your organization".
+- **Decline with a text…** (owner, 2026-12-16): **phone (SIM) calls only**, while BusyCall is the
+  phone's dialer, and only when Android allows a text reply. A third full-width button under
+  Decline. OK → card "Decline with" listing the phone's own **quick responses** (Android's list,
+  the same one the stock phone app edits; edited from Settings › Decline messages). Picking one
+  declines the call and Android texts it to the caller from the SIM; toast "Declined. Text sent."
+  BACK closes the card and the call keeps ringing. SIP calls have no such button.
 - Closes itself if the call stops ringing (cancelled → Recent shows it missed; answered elsewhere → S5).
 - **Softkey:** "Home" (the phone's home screen; the call keeps ringing). No Options menu.
 
