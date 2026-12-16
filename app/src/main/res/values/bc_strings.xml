@@ -393,6 +393,8 @@
     <string name="bc_settings_decline_texts_missing">Open the phone\'s own Phone app › Settings › Quick responses</string>
     <!-- Contacts card, Call details and Dialer Options: opens the phone's messaging app on the number. -->
     <string name="bc_send_text">Send a text</string>
+    <!-- Dialer Options with a match highlighted: text that contact. %1$s = contact name. -->
+    <string name="bc_send_text_to">Text %1$s</string>
     <!-- Title of the card when a contact has several phone numbers to text. -->
     <string name="bc_text_which">Text which number?</string>
     <!-- No default messaging app (or BusyCall itself is set): how to choose one, as D-pad steps. -->

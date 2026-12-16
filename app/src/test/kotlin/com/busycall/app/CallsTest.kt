@@ -25,6 +25,7 @@ import com.busycall.app.call.CallFromStep
 import com.busycall.app.call.RingKey
 import com.busycall.app.dialer.DialTarget
 import com.busycall.app.dialer.DialerViewModel
+import com.busycall.app.dialer.DialMatch
 import com.busycall.app.keys.HoldTimer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -183,14 +184,19 @@ class CallsTest {
         assertFalse(vm.canAddToContacts(isEmergency = true, placingCall = false))
     }
 
-    @Test fun `dialer offers Send a text for typed digits, not while adding or transferring`() {
+    @Test fun `dialer texts the highlighted match, else the typed digits, never while adding or transferring`() {
         val vm = DialerViewModel(FakeBridge(numbers = mutableListOf(office)))
-        assertFalse(vm.canSendText(placingCall = false))
+        assertNull(vm.textNumber(null, placingCall = false))
         vm.setNumber("*#")
-        assertFalse(vm.canSendText(placingCall = false))
-        vm.setNumber("5550001111")
-        assertTrue(vm.canSendText(placingCall = false))
-        assertFalse(vm.canSendText(placingCall = true))
+        assertNull(vm.textNumber(null, placingCall = false))
+        vm.setNumber("436")
+        assertEquals("436", vm.textNumber(null, placingCall = false))
+        assertNull(vm.textNumber(null, placingCall = true))
+        val genuine = DialMatch("Genuine", "Mobile", "tel:+12695356558", "+12695356558", 0..2, null)
+        assertEquals("+12695356558", vm.textNumber(genuine, placingCall = false))
+        assertNull(vm.textNumber(genuine, placingCall = true))
+        val desk = DialMatch("Desk", "", "sip:anna@pbx", "anna@pbx", 0..2, null)
+        assertNull(vm.textNumber(desk, placingCall = false)) // a SIP address can't be texted
     }
 
     @Test fun `texts go to the default messaging app, never to BusyCall itself`() {

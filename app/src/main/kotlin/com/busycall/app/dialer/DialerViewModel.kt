@@ -78,8 +78,17 @@ class DialerViewModel(private val bridge: Bridge = Bridges.current) {
     fun canAddToContacts(isEmergency: Boolean, placingCall: Boolean): Boolean =
         !placingCall && !isEmergency && number.any { it.isDigit() }
 
-    /** Options › Send a text (owner, 2026-12-16): digits typed, and not choosing a number to add or transfer to. */
-    fun canSendText(placingCall: Boolean): Boolean = !placingCall && number.any { it.isDigit() }
+    /**
+     * Options › Send a text (owner, 2026-12-16): the number to text, or null for no item. A
+     * highlighted match is texted, like OK calls it (its phone number; a SIP-only match can't be
+     * texted); otherwise the typed number, if it has a digit. Never while adding or transferring.
+     */
+    fun textNumber(match: DialMatch?, placingCall: Boolean): String? = when {
+        placingCall -> null
+        match != null -> com.busycall.app.bridge.PeerName.phoneNumber(match.uri)
+        number.any { it.isDigit() } -> number
+        else -> null
+    }
 
     companion object {
         const val MAX_LENGTH = 40

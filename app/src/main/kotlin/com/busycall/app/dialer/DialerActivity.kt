@@ -120,15 +120,18 @@ class DialerActivity : FlipBaseActivity() {
         val typed = viewModel.number
         val emergency = typed.isNotEmpty() && Bridges.current.isEmergencyNumber(this@DialerActivity, typed)
         val placingCall = transferCallId != null || intent.getBooleanExtra(EXTRA_ADD_CALL, false)
-        if (viewModel.canAddToContacts(emergency, placingCall)) {
+        // A highlighted match (Options opens before its card takes focus), as OK/CALL uses it.
+        val match = currentFocus?.getTag(R.id.bc_dialer_matches) as? DialMatch
+        if (match == null && viewModel.canAddToContacts(emergency, placingCall)) {
             // Owner, 2026-12-16: save the typed number without calling it first.
             add(MenuItem(getString(R.string.bc_details_add_contact)) {
                 addingContact = true
                 ContactActions.addNumberToContacts(this@DialerActivity, typed)
             })
         }
-        if (viewModel.canSendText(placingCall)) {
-            add(MenuItem(getString(R.string.bc_send_text)) { ContactActions.sendText(this@DialerActivity, typed) })
+        viewModel.textNumber(match, placingCall)?.let { textTo ->
+            val label = if (match != null) getString(R.string.bc_send_text_to, match.name) else getString(R.string.bc_send_text)
+            add(MenuItem(label) { ContactActions.sendText(this@DialerActivity, textTo) })
         }
         add(MenuItem(getString(R.string.bc_dialer_clear)) { viewModel.setNumber(""); render() })
     }

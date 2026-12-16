@@ -167,7 +167,8 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **Options:** Add to contacts (a typed number with a digit; not an emergency number, not while
   transferring or adding a call; New contact / Existing contact, owner 2026-12-16) · **Send a
   text** (a typed number with a digit, not while transferring or adding a call: the phone's default
-  messaging app opens on it, owner 2026-12-16) · Clear number.
+  messaging app opens on it, owner 2026-12-16), or **Text <name>** when a match is highlighted
+  (its phone number, like OK calls it; then no Add to contacts) · Clear number.
 
 ## S3 Contacts (`contacts/ContactsActivity`)
 - **Shows:** the phone's contacts with a number, by name: `Name` / `Mobile · +15550198 · +1 more`.
