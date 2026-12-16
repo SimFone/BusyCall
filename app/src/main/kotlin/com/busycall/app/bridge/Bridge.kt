@@ -167,17 +167,6 @@ data class BlockedUi(
     val inContacts: Boolean = false,
 )
 
-/** What the carrier said to a forwarding code sent in the background. */
-sealed class CarrierReply {
-    data class Answer(val text: String) : CarrierReply()
-    /** The phone or carrier wouldn't run it in the background (use the dialer instead). */
-    object Refused : CarrierReply()
-    /** BusyCall needs the phone permission first. */
-    object NoPermission : CarrierReply()
-    /** No answer within 15 seconds. */
-    object NoReply : CarrierReply()
-}
-
 /** Call park on Asterisk-based systems (Grandstream UCM included); a per-number setting. */
 const val DEFAULT_PARK_NUMBER = "700"
 
@@ -368,14 +357,6 @@ interface Bridge {
      * False when SIM calls don't run through BusyCall.
      */
     fun screenSimCall(handle: String, callerName: String): Boolean
-
-    // ---- Forward SIM calls (owner, 2026-12-02) ----
-
-    /** Sends a carrier code (`*#21#`, `*21*N#`…) in the background; [onReply] runs on the main thread. */
-    fun runCarrierCode(ctx: android.content.Context, code: String, onReply: (CarrierReply) -> Unit)
-
-    /** Dials a carrier code the ordinary way (as the phone app, or the phone's dialer filled in). */
-    fun dialCarrierCode(activity: Activity, code: String)
 
     /** Always let this caller ring (and forget it was blocked). */
     fun allowCaller(peerUri: String)

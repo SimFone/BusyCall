@@ -55,17 +55,7 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   Make default ★ (not on the default) · Retry (when not registered) · Delete (confirm).
   On the right of the row: **Silent** (switch on) or **Closed** (outside business hours).
 - **OK on Phone (SIM):** the phone's dialer (`ACTION_DIAL`); while BusyCall is the phone's
-  dialer, a menu: Block calls… · Silence calls / Ring again · Business hours… · **Forward calls…**.
-- **Forward SIM calls** (`numbers/forward/ForwardActivity`; owner, 2026-12-02): the note (stops
-  robocalls: callers must press 1 on the phone system's IVR before BusyCall rings), a
-  **Carrier** row (chosen by hand, never detected: Verizon · AT&T · T-Mobile · US Cellular ·
-  Another carrier… with typed codes; each lists its resellers, e.g. US Mobile Warp under
-  Verizon), **Get status** (asks for the carrier first if none is chosen), the status line and
-  the carrier's own words. **Forward** (Off · Always · When I can't answer) and **To** appear only
-  once the state is known: the carrier reported it, or "Turn it off now" was acknowledged
-  (carriers that can't report, like Verizon). Verizon/US Cellular codes (`*72`, `*71`, `*73`)
-  are dialed and BusyCall then asks "Did your carrier confirm it?"; other carriers' codes run in
-  the background. Home shows "SIM calls forwarded to …" while it's on.
+  dialer, a menu: Block calls… · Silence calls / Ring again · Business hours….
 - **Silent / business hours** (owner, 2026-11-26): a silent call still opens the Incoming screen
   ("Silent · Incoming call") and is logged, with no ringtone or vibration. **Business hours…**:
   Turn on/off ("Outside these hours, calls ring silently") · Days (7 days, OK ticks, Done) ·

@@ -77,8 +77,8 @@ Robocalls almost never do. Grandstream UCM (names vary a little by firmware):
    rather real callers who don't press 1 can leave a message); Repeat prompt 1–2 times.
 3. **Route the number to it:** Extension/Trunk › Inbound Routes › the DID's route →
    Destination = that IVR. Optionally only outside business hours, with a time condition.
-4. **Mobile calls:** forward the SIM's calls to that DID (carrier code, or BusyCall's planned
-   Forward SIM calls). Caller ID usually comes through, so contacts still show by name.
+4. **Mobile calls:** forward the SIM's calls to that DID with the carrier's own code
+   (Verizon: `*72` + the number, `*73` to stop). Caller ID usually comes through, so contacts still show by name.
 
 Notes: callers are billed from the moment the IVR answers; check that 911 is never routed
 through it (it isn't: 911 is dialled out, not in).

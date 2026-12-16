@@ -224,14 +224,6 @@ The full key table is `PLAN.md §3.1`. In code:
   usual). No exceptions. The rule is `bridge/RingRule` (pure, tested); upstream asks through
   its `ringFilter` hook before `startRinging()` (UPSTREAM.md). Upstream rings SIM calls too
   (`IN_CALL_SERVICE_RINGING`), so a blocked SIM call never rings.
-- **Forward SIM calls** (owner, 2026-12-02), under Phone (SIM): **the owner picks the carrier;
-  never detect it** (Verizon · AT&T · T-Mobile · US Cellular · Another carrier… with typed
-  codes; resellers listed under their network). GSM codes go out with `sendUssdRequest`
-  (the dialer when refused); Verizon/US Cellular `*72` codes are always dialed. A carrier that
-  doesn't answer the status question gets "Turn it off now" as the known starting point.
-  **The switch never shows a state that isn't confirmed** by the carrier (or the owner after
-  the dialer). Logic in `numbers/forward/ForwardViewModel` (pure, tested). Never log the codes:
-  they hold a phone number.
 - **MDM call list** (owner, 2026-12-16): **SimFone MDM only.** Its Application settings for
   `com.busycall.app` (`call_filter_mode`, `call_allowed_numbers`, `call_blocked_numbers`, copied
   from SimFone's SMS filter keys) arrive as managed configuration. They limit calls **both ways**
