@@ -105,6 +105,8 @@ class HomeActivity : FlipBaseActivity() {
             StartTiming.firstFrame()
             handler.post {
                 if (!viewModel.permissionsDenied && !Bridges.current.isRunning()) Bridges.current.startService(this)
+                // The call log is on screen: its missed calls have been seen (owner, 2026-12-16).
+                if (resumed) Bridges.current.clearMissedCalls(this)
             }
         }
         handler.removeCallbacks(tick)
@@ -195,7 +197,6 @@ class HomeActivity : FlipBaseActivity() {
         MenuItem(getString(R.string.bc_menu_contacts)) { startActivity(Intent(this, ContactsActivity::class.java)) },
         MenuItem(getString(R.string.bc_menu_blocked)) { startActivity(Intent(this, com.busycall.app.blocking.BlockedActivity::class.java)) },
         MenuItem(getString(R.string.bc_menu_numbers)) { startActivity(Intent(this, NumbersActivity::class.java)) },
-        MenuItem(getString(R.string.bc_menu_classic)) { Bridges.current.openClassicScreens(this) },
         MenuItem(getString(R.string.bc_menu_settings)) { startActivity(Intent(this, SettingsActivity::class.java)) },
     )
 

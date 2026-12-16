@@ -216,10 +216,11 @@ interface Bridge {
     fun recentsVersion(): Long
 
     /**
-     * Temporary, until BusyCall's own Dialer and call screens exist: opens upstream's screens,
-     * optionally with a number or SIP address to dial (ACTION_DIAL, as upstream handles it).
+     * Home (the call log) is on screen: the missed calls have been seen. Clears upstream's
+     * missed-call notification, its per-number missed flag, and Android's own SIM one (owner,
+     * 2026-12-16).
      */
-    fun openClassicScreens(activity: Activity, dial: String? = null)
+    fun clearMissedCalls(ctx: android.content.Context)
 
     /** The saved settings of a number, for editing. Password is never returned. */
     fun draftOf(id: String): NumberDraft?
@@ -255,6 +256,13 @@ interface Bridge {
     fun answer(ctx: android.content.Context, callId: Long)
     fun decline(ctx: android.content.Context, callId: Long)
     fun hangup(ctx: android.content.Context, callId: Long)
+
+    /**
+     * The far end asked us to transfer call [callId] to [target] and the user pressed Accept on
+     * upstream's notification: end that call and call [target] on the same number, as upstream's
+     * own screen did. The MDM list is checked first, so a refused target leaves the call up.
+     */
+    fun acceptTransfer(activity: Activity, callId: Long, target: String): PlaceResult
     /** Sends one keypad tone (0-9, *, #) on the call. */
     fun sendDigit(callId: Long, digit: Char)
     fun isMuted(): Boolean

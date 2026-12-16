@@ -77,8 +77,6 @@
     <!-- Menus -->
     <string name="bc_menu_contacts">Contacts</string>
     <string name="bc_menu_numbers">Numbers</string>
-    <!-- Temporary: opens baresip's original screens, for calling until BusyCall's own exist. -->
-    <string name="bc_menu_classic">Classic screens</string>
     <string name="bc_menu_settings">Settings</string>
 
     <!-- Numbers -->

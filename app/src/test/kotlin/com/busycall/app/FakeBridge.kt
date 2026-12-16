@@ -33,7 +33,15 @@ class FakeBridge(
     var recentsVersionBump = 0L
     override fun recents(limit: Int): List<RecentUi> { recentsReads++; return recents.take(limit) }
     override fun recentsVersion(): Long = recents.hashCode().toLong() + recentsVersionBump
-    override fun openClassicScreens(activity: Activity, dial: String?) {}
+    var missedCleared = 0
+    override fun clearMissedCalls(ctx: android.content.Context) { missedCleared++ }
+    val transfersAccepted = mutableListOf<Pair<Long, String>>()
+    override fun acceptTransfer(activity: Activity, callId: Long, target: String): PlaceResult {
+        if (!mdmAllows(activity, target)) return PlaceResult.Failed(PlaceProblem.NotAllowed)
+        hungUp.add(callId)
+        transfersAccepted.add(callId to target)
+        return PlaceResult.Placed
+    }
     override fun draftOf(id: String): NumberDraft? = numbers.firstOrNull { it.id == id }?.let {
         NumberDraft(name = it.label, server = it.server, user = it.number, transport = it.transport)
     }

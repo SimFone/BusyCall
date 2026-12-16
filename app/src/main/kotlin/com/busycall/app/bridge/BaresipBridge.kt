@@ -940,12 +940,20 @@ object BaresipBridge : Bridge {
         CallHistory.remove(entry.startTime, entry.stopTime)
     }
 
-    override fun openClassicScreens(activity: Activity, dial: String?) {
-        val intent = Intent(activity, com.tutpro.baresip.MainActivity::class.java)
-        if (!dial.isNullOrEmpty()) {
-            intent.action = Intent.ACTION_DIAL
-            intent.data = android.net.Uri.parse(if (dial.startsWith("sip:") || dial.startsWith("tel:")) dial else "tel:$dial")
-        }
-        activity.startActivity(intent)
+    override fun clearMissedCalls(ctx: Context) {
+        if (isRunning()) BaresipService.uas.value.forEach { it.account.missedCalls = false }
+        (ctx.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager)
+            .cancel(com.tutpro.baresip.CALL_MISSED_NOTIFICATION_ID)
+        // Android's own missed-call notification for SIM calls (only works while BusyCall is the
+        // phone's dialer; otherwise it logs and does nothing).
+        Utils.cancelMissedCallsNotification(ctx)
+    }
+
+    override fun acceptTransfer(activity: Activity, callId: Long, target: String): PlaceResult {
+        if (!mdmAllows(activity, target)) return PlaceResult.Failed(PlaceProblem.NotAllowed)
+        val call = Call.ofCallp(callId)
+        val fromId = call?.ua?.account?.aor
+        if (call != null) call.hangup(487, "Request Terminated")
+        return placeCall(activity, fromId, target)
     }
 }

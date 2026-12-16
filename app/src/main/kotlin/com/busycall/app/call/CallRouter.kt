@@ -22,12 +22,13 @@ import com.busycall.app.ui.OuterDisplay
  * status notification. One hook at the top of `MainActivity.onCreate`/`onNewIntent` (UPSTREAM.md)
  * calls [route]; when it returns true, `MainActivity` finishes and BusyCall's screen is shown.
  * The phone's own dial requests (DIAL / CALL / VIEW with `tel:` or `sip:`) open BusyCall's Dialer,
- * and the call-log VIEW opens its Call log. Anything else (messages, Classic screens) stays
- * with upstream.
+ * and the call-log VIEW opens its Call log. A transfer request from the far end opens In call
+ * (its Accept button ends the call and calls the target, [Bridge.acceptTransfer]). Anything else
+ * (messages, other links) opens Home: upstream's own screens never show (owner, 2026-12-16).
  */
 object CallRouter {
 
-    enum class Route { Incoming, InCall, Home, Dialer, Upstream }
+    enum class Route { Incoming, InCall, Home, Dialer }
 
     /** Pure decision, unit-tested. [callState] is the state of the call the intent names, if any. */
     fun decide(
@@ -46,6 +47,8 @@ object CallRouter {
             }
             "call answer" -> if (callState == null || callState == CallState.Ended) Route.Home else Route.InCall
             "call missed" -> Route.Home
+            // The far end asks us to transfer: show the call (Accept has been handled by then).
+            "transfer show", "transfer accept" -> if (anyActiveCall) Route.InCall else Route.Home
             null -> when {
                 intentAction == Intent.ACTION_MAIN -> if (anyActiveCall) Route.InCall else Route.Home
                 // The phone's own dial requests (home-screen digits, tel: links, other apps' "call"):
@@ -54,12 +57,12 @@ object CallRouter {
                 intentAction in DIAL_ACTIONS && (dataScheme == "tel" || dataScheme == "sip") -> Route.Dialer
                 // "Show the call log" (other apps, the stock launcher): Home is the call log.
                 intentAction == Intent.ACTION_VIEW && mimeType == CALLS_MIME -> Route.Home
-                else -> Route.Upstream
+                else -> Route.Home
             }
-            else -> Route.Upstream
+            else -> Route.Home
         }
 
-    /** Returns true if BusyCall took the intent (the caller then finishes). */
+    /** Returns true if BusyCall took the intent (the caller then finishes): now always, for any intent. */
     @JvmStatic
     fun route(activity: Activity, intent: Intent?, bridge: Bridge = Bridges.current): Boolean {
         if (intent == null) return false
@@ -67,11 +70,17 @@ object CallRouter {
         val callId = intent.getLongExtra("callp", 0L)
         val calls = bridge.calls()
         val call = calls.firstOrNull { it.id == callId }
-        val route = decide(extraAction, intent.action, call?.state, calls.any { it.state != CallState.Ended },
-            intent.data?.scheme?.lowercase(), intent.type)
-        if (route == Route.Upstream) return false
-
         if (extraAction == "call answer" && call?.state == CallState.Ringing) bridge.answer(activity, callId)
+        if (extraAction == "transfer accept") {
+            val target = intent.getStringExtra("uri")
+            val result = if (target.isNullOrEmpty()) null else bridge.acceptTransfer(activity, callId, target)
+            if (result is com.busycall.app.bridge.PlaceResult.Failed) {
+                android.widget.Toast.makeText(activity, Calling.problemText(result.problem), android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
+        val after = bridge.calls()
+        val route = decide(extraAction, intent.action, call?.state, after.any { it.state != CallState.Ended },
+            intent.data?.scheme?.lowercase(), intent.type)
         val target = when (route) {
             Route.Incoming -> Intent(activity, IncomingCallActivity::class.java)
             Route.InCall -> Intent(activity, InCallActivity::class.java)
@@ -80,7 +89,8 @@ object CallRouter {
             }
             else -> Intent(activity, HomeActivity::class.java)
         }
-        if (call != null) target.putExtra(EXTRA_CALL_ID, call.id)
+        // After Accept the old call is gone; In call shows the new one.
+        if (call != null && extraAction != "transfer accept") target.putExtra(EXTRA_CALL_ID, call.id)
         target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         activity.startActivity(target)
         return true

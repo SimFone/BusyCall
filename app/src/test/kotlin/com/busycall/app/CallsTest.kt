@@ -56,10 +56,13 @@ class CallsTest {
         assertEquals(Route.Home, CallRouter.decide("call missed", null, null, false))
         assertEquals(Route.InCall, CallRouter.decide(null, Intent.ACTION_MAIN, null, true))
         assertEquals(Route.Home, CallRouter.decide(null, Intent.ACTION_MAIN, null, false))
-        // Classic screens, messages and transfers stay with upstream.
-        assertEquals(Route.Upstream, CallRouter.decide(null, null, null, true))
-        assertEquals(Route.Upstream, CallRouter.decide("message show", null, null, false))
-        assertEquals(Route.Upstream, CallRouter.decide("transfer show", null, CallState.Connected, true))
+        // Upstream's screens never show (owner, 2026-12-16): transfers show the call, the rest Home.
+        assertEquals(Route.InCall, CallRouter.decide("transfer show", null, CallState.Connected, true))
+        assertEquals(Route.InCall, CallRouter.decide("transfer accept", null, CallState.Connected, true))
+        assertEquals(Route.Home, CallRouter.decide("transfer accept", null, null, false))
+        assertEquals(Route.Home, CallRouter.decide(null, null, null, true))
+        assertEquals(Route.Home, CallRouter.decide("message show", null, null, false))
+        assertEquals(Route.Home, CallRouter.decide("something new", null, null, false))
     }
 
     // ---- Incoming ----
@@ -329,7 +332,7 @@ class CallsTest {
         assertEquals(Route.Dialer, CallRouter.decide(null, Intent.ACTION_CALL, null, false, dataScheme = "tel"))
         assertEquals(Route.Dialer, CallRouter.decide(null, Intent.ACTION_VIEW, null, false, dataScheme = "sip"))
         assertEquals(Route.Home, CallRouter.decide(null, Intent.ACTION_VIEW, null, false, mimeType = "vnd.android.cursor.dir/calls"))
-        assertEquals(Route.Upstream, CallRouter.decide(null, Intent.ACTION_VIEW, null, false, dataScheme = "https"))
+        assertEquals(Route.Home, CallRouter.decide(null, Intent.ACTION_VIEW, null, false, dataScheme = "https"))
     }
 
     @Test fun `SIM calls have no call options`() {

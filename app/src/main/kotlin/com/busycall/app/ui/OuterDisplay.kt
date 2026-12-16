@@ -105,7 +105,8 @@ object OuterDisplay {
         extenderClass.getMethod("setCategory", int).invoke(extender, CATEGORY)
         extenderClass.getMethod("setLayout", int).invoke(extender, LAYOUT_RICH_CARD)
         extenderClass.getMethod("setPriority", int).invoke(extender, PRIORITY)
-        // Resource id only, square, 96 px drawable-nodpi drew best (guide).
+        // Resource id only, square, 96 px drawable-nodpi drew best (guide). The handset is the
+        // Material "call" icon (Apache 2.0), the same as the launcher's, black on transparent.
         extenderClass.getMethod("setIcon", int).invoke(extender, R.drawable.bc_cover_call)
         extenderClass.getMethod("setText", CharSequence::class.java).invoke(extender, text)
         extenderClass.getMethod("setDuration", int).invoke(extender, HOLD_MS)
