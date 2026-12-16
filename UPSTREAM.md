@@ -40,6 +40,8 @@ upstream PR if one was offered. Keep each change as small as possible.
 | `app/src/main/AndroidManifest.xml` | `android:icon`/`roundIcon` → `@mipmap/bc_ic_launcher(_round)` | BusyCall's own launcher icon (the D-pad design), in BusyCall's own resources. Upstream's `ic_launcher` files stay untouched (still used for the phone-account icon). | No (fork-only) |
 | `app/src/main/AndroidManifest.xml` | `uses-permission CAMERA`; `uses-feature` `camera.any` and `camera.autofocus` with `required="false"`; BusyCall's Scan, Make a setup code, Contacts, Call log and Blocked calls activities | Scan QR setup code (PLAN §5.1). The camera stays optional, so phones without one still install. | No (fork-only) |
 | `app/src/main/res/values/strings.xml` | `app_name` `baresip` → `BusyCall` | Launcher, notification and phone-account name. The other "baresip" strings credit the library and stay. Untranslatable, so no translation files change. | No (fork-only) |
+| `app/src/main/kotlin/com/tutpro/baresip/BaresipService.kt` | The status notification's `setSmallIcon` (2 lines) uses `R.drawable.bc_ic_notification`; the two Telecom `PhoneAccount` icons use `R.mipmap.bc_ic_launcher`. 4 lines, each marked `// BusyCall` | Owner, 2026-12-16: no baresip symbols left. The status bar showed baresip's "b" logo, and Android's calling-accounts list showed baresip's launcher icon. | No (fork-only) |
+| `app/src/main/res/values/strings.xml` | `no_calls` (English only) "baresip needs…" → "Allow the \"Microphone\" permission for voice calls." | Owner, 2026-12-16: the service shows it as a toast, so it named baresip on screen. Neutral words, so a rename stays a one-file change (AGENTS §0a). Translations are upstream's, unchanged. | No (fork-only) |
 
 ## Notes
 

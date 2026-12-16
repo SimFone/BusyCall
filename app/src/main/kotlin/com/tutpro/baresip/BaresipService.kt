@@ -2141,7 +2141,7 @@ class BaresipService: Service() {
         )
         val notificationLayout = RemoteViews(packageName, R.layout.status_notification)
         snb.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setSmallIcon(R.drawable.ic_notification_b)
+            .setSmallIcon(R.drawable.bc_ic_notification) // BusyCall: own status icon
             .setContentIntent(pi)
             .setDeleteIntent(dpi)
             .setOngoing(true)
@@ -2206,7 +2206,7 @@ class BaresipService: Service() {
             )
 
             builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                .setSmallIcon(R.drawable.ic_notification_b)
+                .setSmallIcon(R.drawable.bc_ic_notification) // BusyCall: own status icon
                 .setContentIntent(pi)
                 .setDeleteIntent(dpi)
                 .setOngoing(true)
@@ -3295,14 +3295,14 @@ class BaresipService: Service() {
 
         val sipAccount = android.telecom.PhoneAccount.builder(sipHandle, getString(R.string.app_name))
             .setCapabilities(android.telecom.PhoneAccount.CAPABILITY_SELF_MANAGED)
-            .setIcon(android.graphics.drawable.Icon.createWithResource(this, R.mipmap.ic_launcher))
+            .setIcon(android.graphics.drawable.Icon.createWithResource(this, R.mipmap.bc_ic_launcher)) // BusyCall: own icon
             .addSupportedUriScheme(android.telecom.PhoneAccount.SCHEME_SIP)
             .addSupportedUriScheme(android.telecom.PhoneAccount.SCHEME_TEL)
             .build()
 
         val pstnAccount = android.telecom.PhoneAccount.builder(pstnHandle, getString(R.string.app_name) + " Mobile")
             .setCapabilities(android.telecom.PhoneAccount.CAPABILITY_CALL_PROVIDER)
-            .setIcon(android.graphics.drawable.Icon.createWithResource(this, R.mipmap.ic_launcher))
+            .setIcon(android.graphics.drawable.Icon.createWithResource(this, R.mipmap.bc_ic_launcher)) // BusyCall: own icon
             .addSupportedUriScheme(android.telecom.PhoneAccount.SCHEME_TEL)
             .build()
 
