@@ -74,7 +74,8 @@ app/src/main/kotlin/
 │   ├── BaresipService.kt    registrations, calls, audio, notifications
 │   ├── UserAgent.kt Account.kt Call.kt CallHistory.kt Contact.kt Config.kt Codec.kt
 │   ├── ConnectionService.kt InCallService.kt BootCompletedReceiver.kt …
-│   └── (upstream *Screen.kt / MainActivity / Theme: DELETED; list them in UPSTREAM.md)
+│   └── (upstream *Screen.kt / MainActivity: still compiled, never shown. MainActivity only
+│        hands every intent to call/CallRouter, which never returns one to upstream's UI)
 └── <our.package>/           OUR UI. Android Views only.
     ├── bridge/              The ONLY code that touches com.tutpro.baresip. Turns its
     │                        state (incl. Compose mutableStateOf) into StateFlows and
@@ -356,6 +357,8 @@ Test on a 240×320 mdpi emulator with touch off, then on the real phone (guide c
 - **Editing upstream to make the UI easier.** Adapt in `bridge/` instead.
 - **Rebuilding upstream screens in Compose** because the code is right there.
   Views only.
+- **Sending the user to upstream's screens** (owner, 2026-12-16: none may show). A new upstream
+  intent gets a `CallRouter.decide` branch to a BusyCall screen; unknown ones open Home.
 - **Using the non-Options softkey "just this once."**
 - **Asking before moving Options left.** The first MENU press moves it silently
   and also opens Options. No dialog.

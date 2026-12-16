@@ -1,25 +1,127 @@
-This is an Android Studio project implementing <a href="https://github.com/alfredh/baresip">baresip</a> library based calling and messaging User Agent for Android. Its development is motivated by need for a secure, privacy focused User Agent that does not depend on third party push notification services.
+# BusyCall
 
-Originally baresip app only supported SIP based VoIP calling and messaging. Now it can also be chosen as Android's default mobile calling and messaging app.  In addition, contacts are integrated within the app. Voice conference calls, voicemail indication as well as blind and attended call transfers are available when VoIP is used. Sending of multimedia messages (MMS) is not supported yet.
+A SIP softphone for **keypad flip phones**: work and office numbers on a phone with no
+touchscreen, driven by the D-pad, the keypad, CALL and END. It also works on touchscreen phones.
 
-In VoIP calls audio can be coded with AMR, Codec2, G.729, G.722, G.722.1, iLBC, opus or PCMU/PCMA codecs. Security is achieved via TLS or WSS SIP signaling transport and ZRTP or (DTLS) SRTP media encapsulation.
+BusyCall is a fork of [baresip-studio](https://github.com/juha-h/baresip-studio). Its backend
+(SIP, registration, audio, codecs, encryption, call history, Android's Telecom) is upstream's,
+unchanged except for the small edits listed in [UPSTREAM.md](UPSTREAM.md). BusyCall replaces the
+whole user interface with its own Android Views screens. None of baresip's own screens show.
 
-This application can be installed on Android devices running Android version 9 or later.  Mobile calling and messaging requires Android version 10 or later.
+- No Google Play services and no push service: BusyCall stays registered itself.
+- No analytics and no crash reporting. Phone numbers, names and keypad tones are never logged.
 
-If you need video calling and have a device that supports Camera2 API, you can instead of this application install its sister application baresip+ from the video branch.
+## Phones
 
-After cloning the project, generate static libraries and include files to distribution directory using master branch of <a href="https://github.com/juha-h/libbaresip-android">libbaresip-android</a>.
+| Phone | Android | Status |
+|---|---|---|
+| Kyocera DuraXV Extreme E4810 | 9 | Main test phone (US Mobile Warp SIM, SimFone MDM) |
+| Kyocera E4811 / E4610, Sonim XP series | 9–10 | Should work (same key rules); see [docs/DEVICES.md](docs/DEVICES.md) |
 
-Then in Android Studio (tested with Android Studio Quail 3):
+Android 9 or newer. The screens are designed for 240×320.
 
-- Open an existing Android Studio project
+## What it does
 
-- File -> Invalidate Caches ... -> Invalidate & Restart
+- **Home is the call log.** Every row shows who called, the time beside the name, where the
+  number is from, and which of your numbers the call was on. Opening Home clears the missed-call
+  notification.
+- **Dialer:** digits match numbers and contact names (2 = ABC … 9 = WXYZ). OK or CALL opens
+  **Call from…**; holding them calls from your ★ default number. Options › Add to contacts.
+- **Several numbers** (SIP accounts), each with its label, status in plain words and Retry.
+  Each number has a Silent switch and business hours (calls then ring silently).
+- **Phone (SIM)** is in the same list. It hands calls to the phone's dialer, or, with
+  Settings › "Use for phone (SIM) calls", runs SIM calls on BusyCall's own call screens.
+- **Calls:** a D-pad ring. ▲ Speaker · ◀ Mute · ▶ Hold · ▼ Call options (Add a call, Transfer…,
+  Park) · OK = End. Incoming calls open over any app and show on the Kyocera outer display.
+- **Blocking:** known spam, unknown callers, and your own list. Blocked calls are listed with the
+  reason.
+- **Emergency numbers** always go out on the phone network. They use a VoIP number only when there
+  is no cell service at all.
+- **Setup codes:** add a number by scanning a QR code or opening a `busycall:` link, made on a
+  computer with the setup page (Numbers › + Add a number).
+- **MDM:** SimFone MDM can limit which numbers may call and be called. See
+  [docs/MDM.md](docs/MDM.md).
 
-- Build -> Generate Signed Bundle / APK ...
+## Keys
 
-Ready to be installed baresip app is available from <a href="https://f-droid.org/app/com.tutpro.baresip">F-Droid</a>, <a href="https://play.google.com/store/apps/details?id=com.tutpro.baresip">Play Store</a>, and from <a href="https://github.com/juha-h/baresip-studio/releases">GitHub</a>.  Signing certificate SHA-256 fingerprint of baresip and baresip+ APKs on GitHub is `fecc79c20ab725b9b78bb16a75ba9a04092822cf52ba32e4a437170a68020602`. Use `apksigner verify  --print-certs app-release.apk` to verify.
+| Key | On Home and in lists | Incoming call | In a call |
+|---|---|---|---|
+| 0–9 `*` `#` | Open the Dialer with that digit | — | Keypad tones |
+| Hold 0 | Types `+` (in the Dialer) | — | — |
+| CALL | Dialer/Contacts: Call from… (hold: call from ★). Home: call back | Answer | — |
+| END | Left to the phone (usually its home screen) | Decline | Hang up |
+| Options softkey / MENU | Options for this screen | Home | Home (the call carries on) |
+| The other softkey | Nothing | — | — |
+| D-pad | Move | Answer / Decline | ▲ Speaker · ◀ Mute · ▶ Hold · ▼ Call options |
+| OK | Open the focused item | The focused button | End call |
+| BACK / Clear | Delete a digit, or go back | Silence the ringer | Leave the screen (the call goes on) |
+| Outer END / outer Speaker (Kyocera) | — | Decline | Hang up / Speaker |
 
-Language translations are managed via baresip <a href="https://hosted.weblate.org/projects/baresip/">Weblate</a> project.
+"Options" starts on the right softkey. On phones with a MENU key (Sonim), the first MENU press
+moves it to the left for good.
 
-Copyright (c) 2018 TutPro Inc. Distributed under BSD-3-Clause license.
+## Install (sideload)
+
+1. Download the APK from this repository's **Releases** page.
+2. Copy it to the phone and open it with the file manager, or from a computer run:
+   ```bash
+   adb install -r BusyCall.apk
+   ```
+3. Open BusyCall. It asks, one at a time, for the microphone, contacts, and **Stay ready for
+   calls**.
+
+### Permissions with the D-pad
+
+- **Microphone, contacts:** answer Allow when asked. If you refused: Settings › Apps & notifications
+  › BusyCall › Permissions.
+- **Stay ready for calls (END key):** Settings › Accessibility › Call END key › On. If the switch
+  doesn't stay on (E4811), use the adb line below.
+- **Appear on top** (Android 10+, so incoming calls open over other apps): Settings › Apps &
+  notifications › Special app access › Display over other apps › BusyCall › On.
+- **SIM calls in BusyCall:** BusyCall › Settings › Use for phone (SIM) calls. To undo it, use
+  Android's Default apps › Phone app.
+
+### Permissions with adb
+
+```bash
+adb shell pm grant com.busycall.app android.permission.RECORD_AUDIO
+```
+
+```bash
+adb shell pm grant com.busycall.app android.permission.READ_CONTACTS
+```
+
+```bash
+adb shell pm grant com.busycall.app android.permission.WRITE_CONTACTS
+```
+
+```bash
+adb shell appops set com.busycall.app SYSTEM_ALERT_WINDOW allow
+```
+
+The END-key service, added without turning off other apps' services (Mac/Linux; on Windows use
+double quotes in place of the outer single quotes):
+
+```bash
+adb shell 'S=com.busycall.app/com.busycall.app.keys.EndKeyService; C=$(settings get secure enabled_accessibility_services); case $C in *$S*) N=$C;; null|"") N=$S;; *) N=$C:$S;; esac; settings put secure enabled_accessibility_services $N; settings put secure accessibility_enabled 1'
+```
+
+## Setting up a number
+
+See [docs/PBX-NOTES.md](docs/PBX-NOTES.md) for PBX and carrier notes, and
+[docs/UX-SPEC.md](docs/UX-SPEC.md) for every screen.
+
+## Building
+
+See [BUILDING.md](BUILDING.md). It builds in Android Studio on any computer. GitHub builds the
+native libraries and the build downloads them.
+
+For contributors and AI agents: [AGENTS.md](AGENTS.md), [PLAN.md](PLAN.md),
+[UPSTREAM.md](UPSTREAM.md).
+
+## License and credits
+
+BusyCall is built on [baresip-studio](https://github.com/juha-h/baresip-studio), Copyright (c)
+2018 TutPro Inc., and the [baresip](https://github.com/baresip/baresip) library. Distributed under
+the BSD-3-Clause license ([LICENSE](LICENSE)). Handset icon: Material icons (Apache License 2.0).
+Area codes from libphonenumber (Apache License 2.0); map shapes from Natural Earth (public domain).

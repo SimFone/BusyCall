@@ -35,7 +35,10 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   `BusyCall  Start: first frame … service ready … log shown …` line per start.
 - **Keys:** 0–9 `*` `#` open the Dialer (S2) with that digit. **OK on a call → Call details.
   CALL, or holding OK, calls back** from the number the call was on (no picker).
-- **Options:** Contacts · Blocked calls · Numbers · Classic screens (temporary) · Settings.
+- **Options:** Contacts · Blocked calls · Numbers · Settings. (Upstream baresip's own screens are
+  gone for good, owner 2026-12-16: nothing in BusyCall opens them.)
+- **Missed calls are seen here:** when Home is on screen it clears the missed-call notification
+  (and Android's own one for SIM calls while BusyCall is the phone's dialer). Owner, 2026-12-16.
 - **At first start, one at a time:** the microphone, then contacts (Android's prompt, asked once
   ever; refused: a toast with the Settings path), then **Stay ready for calls** (a card "Keep
   BusyCall ready for calls without a notification?" · Open settings → Android's Accessibility
@@ -127,6 +130,7 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **Stay ready (no notification):** "On: no notification needed" / "Off: END hangs up only on the
   call screen". OK opens Android's Accessibility settings (off: after the card explaining it).
   While on, BusyCall shows no status notification, and END works on phones that send ENDCALL.
+  When off, the status notification shows BusyCall's D-pad icon (`bc_ic_notification`).
 - **Key log:** the last 8 keys BusyCall saw (e.g. "BACK 4 · scan 158 · screen"), newest on the
   row, all of them on OK. Digits show only as "digit". Used to learn what a phone sends for END.
 - Options key: Right/Left softkey (OK toggles). About: baresip-studio and license notice.
@@ -200,7 +204,7 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   (green, focused), **Decline** (red); hint "CALL answers · END declines · BACK silences".
 - **Keys:** CALL / headset = answer → S5. END = decline, then the system's own END action.
   Outer END = decline. BACK = silence the ringer only.
-- **Outer display (Kyocera):** "Anna Becker · Office", scrolling, for as long as the call rings,
+- **Outer display (Kyocera):** a phone handset icon and "Anna Becker · Office", scrolling, for as long as the call rings,
   whatever the main screen is doing (this screen turns it on even under a closed flip).
 - A caller the phone's MDM list refuses (SimFone, `docs/MDM.md`) never rings: it goes to Blocked
   calls as "Not allowed by your organization".
@@ -229,5 +233,8 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - The on-screen End stays in the app: back to the other call if there is one, else the screen
   before. Every petal is also tappable.
 - An emergency call over VoIP (no cell service) shows "Tell them where you are" in red under the name.
+- **The other side asks to transfer you** (SIP REFER): upstream's "Transfer request" notification.
+  Tapping it opens In call; **Accept** ends this call and calls the target on the same number (the
+  MDM list is checked first: refused, the call stays and a toast says why); Deny keeps the call.
 - If a placed call never appears within 10 s: "The call didn't start…" and the screen closes.
 - **Softkey:** "Home" (the phone's home screen; the call carries on). No Options menu.

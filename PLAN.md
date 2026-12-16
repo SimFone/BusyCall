@@ -65,7 +65,7 @@ The core of the product. It works the same on every screen.
 | **END** (`KEYCODE_ENDCALL`) | Leave to the system (usually Home) | **Decline**, then the system's own END action | **Hang up**, then the system's own END action (usually leaves the app). See §3.4. |
 | **Options softkey** / **MENU** | Open this screen's Options menu (only what isn't on screen) | **Home** (phone's home screen) | **Home** (the call carries on) |
 | **The other softkey** | **Nothing.** No label, no job. | — | — |
-| **D-pad ↑ ↓** | Move focus | Move between Answer / Decline | ▲ **Speaker** · ▼ **+ Call** |
+| **D-pad ↑ ↓** | Move focus | Move between Answer / Decline | ▲ **Speaker** · ▼ **Call options** (Add a call · Transfer… · Park; Transfer with two calls) |
 | **D-pad ← →** | Between side-by-side buttons only | Same | ◀ **Mute** · ▶ **Hold** / Resume / Swap |
 | **OK** (`DPAD_CENTER` or `ENTER`) | Activate the focused item. Dialer/Contacts: short = Call from…, **hold = call from ★** | Activate focused button | **End call** |
 | **BACK / Clear** (Clear sends `BACK` on Kyocera) | Delete a typed digit; at an empty field or a list, go back | Silence ringer (**never** declines) | Leave the screen; **the call keeps running** |
@@ -94,7 +94,7 @@ The core of the product. It works the same on every screen.
 Every action reachable by a key also has an on-screen button that is focusable
 **and** tappable.
 
-- **Dialer:** a "Call from" row (◀ number ▶), a green **Call** button. A 3×4 on-screen
+- **Dialer:** a green **Call** button (OK/CALL open **Call from…**; held, they call from ★). A 3×4 on-screen
   dial pad appears only on phones with **no hardware number keys**.
 - **Incoming call:** **Answer** (green) and **Decline** (red), full width.
 - **In a call:** **End call** (red), plus **Speaker / Mute / Keypad**.
