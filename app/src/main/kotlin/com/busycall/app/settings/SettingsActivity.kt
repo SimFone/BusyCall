@@ -37,7 +37,7 @@ class SettingsActivity : FlipBaseActivity() {
         list.getChildAt(0)?.let { first -> first.post { if (currentFocus == null) first.requestFocus() } }
     }
 
-    private enum class Item { PhoneDialer, EndKey, KeyLog, OptionsSide, About }
+    private enum class Item { PhoneDialer, DeclineTexts, EndKey, KeyLog, OptionsSide, About }
 
     override fun onResume() {
         super.onResume()
@@ -83,13 +83,25 @@ class SettingsActivity : FlipBaseActivity() {
         }
     }
 
+    /** Android's quick-responses editor; phones without it get the path in their own dialer. */
+    private fun openQuickResponses() {
+        try {
+            startActivity(Intent(android.telecom.TelecomManager.ACTION_SHOW_RESPOND_VIA_SMS_SETTINGS))
+        } catch (e: android.content.ActivityNotFoundException) {
+            Toast.makeText(this, R.string.bc_settings_decline_texts_missing, Toast.LENGTH_LONG).show()
+        } catch (e: SecurityException) {
+            Toast.makeText(this, R.string.bc_settings_decline_texts_missing, Toast.LENGTH_LONG).show()
+        }
+    }
+
     private fun describe(k: LoggedKey): String =
         getString(R.string.bc_settings_key_log_entry, k.name, k.keyCode, k.scanCode, getString(
             if (k.source == "service") R.string.bc_settings_key_log_service else R.string.bc_settings_key_log_screen))
 
     private fun render() {
         // Only phones with a SIM can use BusyCall for phone calls.
-        val items = Item.values().filter { it != Item.PhoneDialer || packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) }
+        val sim = packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
+        val items = Item.values().filter { (it != Item.PhoneDialer && it != Item.DeclineTexts) || sim }
         Rows.fill(list, items) { row, title, subtitle, _, item ->
             when (item) {
                 Item.PhoneDialer -> {
@@ -98,6 +110,13 @@ class SettingsActivity : FlipBaseActivity() {
                     Rows.setText(subtitle, getString(if (on) R.string.bc_settings_phone_dialer_on else R.string.bc_settings_phone_dialer_off))
                     Rows.tone(subtitle, RowTone.Muted)
                     row.setOnClickListener { togglePhoneDialer() }
+                }
+                Item.DeclineTexts -> {
+                    // Android's own quick responses: the same list the phone's dialer edits (owner, 2026-12-16).
+                    Rows.setText(title, getString(R.string.bc_settings_decline_texts))
+                    Rows.setText(subtitle, getString(R.string.bc_settings_decline_texts_sub))
+                    Rows.tone(subtitle, RowTone.Muted)
+                    row.setOnClickListener { openQuickResponses() }
                 }
                 Item.EndKey -> {
                     val on = EndKeySetup.isOn(this)

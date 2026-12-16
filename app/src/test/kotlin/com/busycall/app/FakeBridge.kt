@@ -33,6 +33,13 @@ class FakeBridge(
     var recentsVersionBump = 0L
     override fun recents(limit: Int): List<RecentUi> { recentsReads++; return recents.take(limit) }
     override fun recentsVersion(): Long = recents.hashCode().toLong() + recentsVersionBump
+    /** Quick responses per ringing SIM call id. */
+    val declineTextsFor = mutableMapOf<Long, List<String>>()
+    val declinedWithText = mutableListOf<Pair<Long, String>>()
+    override fun declineTexts(callId: Long): List<String>? = declineTextsFor[callId]
+    override fun declineWithText(ctx: android.content.Context, callId: Long, message: String) {
+        declinedWithText.add(callId to message)
+    }
     var missedCleared = 0
     override fun clearMissedCalls(ctx: android.content.Context) { missedCleared++ }
     val transfersAccepted = mutableListOf<Pair<Long, String>>()

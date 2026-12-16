@@ -156,10 +156,24 @@ class ContactsActivity : FlipBaseActivity() {
 
     /** The contact's numbers: OK picks one, then Call from…; holding OK/CALL calls it from ★. */
     private fun showNumbers(contact: ContactUi) {
-        val items = contact.numbers.map { n -> MenuItem(numberLine(n)) { call(n, held = false) } }
+        val texts = contact.numbers.mapNotNull { n -> com.busycall.app.bridge.PeerName.phoneNumber(n.uri)?.let { n to it } }
+        val items = contact.numbers.map { n -> MenuItem(numberLine(n)) { call(n, held = false) } } +
+            // Owner, 2026-12-16: text the contact in the phone's messaging app (phone numbers only).
+            if (texts.isEmpty()) emptyList() else listOf(MenuItem(getString(R.string.bc_send_text)) { sendText(texts) })
         Menus.show(this, contact.name, items, message = getString(R.string.bc_contacts_card_tip)) { index ->
             contact.numbers.getOrNull(index)?.let { call(it, held = true) }
         }
+    }
+
+    /** One phone number: straight to the messaging app; several: which one. */
+    private fun sendText(texts: List<Pair<ContactNumberUi, String>>) {
+        if (texts.size == 1) {
+            com.busycall.app.calllog.ContactActions.sendText(this, texts[0].second)
+            return
+        }
+        Menus.show(this, getString(R.string.bc_text_which), texts.map { (n, number) ->
+            MenuItem(numberLine(n)) { com.busycall.app.calllog.ContactActions.sendText(this, number) }
+        })
     }
 
     /** A new call: Call from… on a short press, ★ on a hold (call/CallFrom). */

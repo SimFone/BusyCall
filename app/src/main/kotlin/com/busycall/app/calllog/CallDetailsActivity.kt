@@ -104,6 +104,7 @@ class CallDetailsActivity : FlipBaseActivity() {
     private fun labelOf(action: DetailAction) = when (action) {
         DetailAction.AddToContacts -> R.string.bc_details_add_contact
         DetailAction.OpenContact -> R.string.bc_details_open_contact
+        DetailAction.SendText -> R.string.bc_send_text
         DetailAction.Block -> R.string.bc_calllog_block
         DetailAction.Delete -> R.string.bc_calllog_delete
     }
@@ -117,6 +118,7 @@ class CallDetailsActivity : FlipBaseActivity() {
         when (action) {
             DetailAction.AddToContacts -> ContactActions.addToContacts(this, r.peerUri)
             DetailAction.OpenContact -> ContactActions.openContact(this, r.peerUri)
+            DetailAction.SendText -> ContactActions.sendText(this, ContactActions.numberOf(r.peerUri))
             DetailAction.Block -> {
                 viewModel.block(r)
                 Toast.makeText(this, R.string.bc_calllog_blocked, Toast.LENGTH_LONG).show()

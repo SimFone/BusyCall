@@ -7,8 +7,11 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import com.busycall.app.keys.LogicalKey
 import com.busycall.app.ui.FlipBaseActivity
+import com.busycall.app.ui.MenuItem
+import com.busycall.app.ui.Menus
 import com.busycall.app.ui.PlaceMapView
 import com.busycall.app.bridge.Bridges
 import com.tutpro.baresip.R
@@ -55,6 +58,7 @@ class IncomingCallActivity : FlipBaseActivity() {
         decline.paint.isFakeBoldText = true
         answer.setOnClickListener { answer() }
         decline.setOnClickListener { decline() }
+        findViewById<TextView>(R.id.bc_call_decline_text).setOnClickListener { chooseDeclineText() }
         answer.post { answer.requestFocus() }
     }
 
@@ -117,6 +121,20 @@ class IncomingCallActivity : FlipBaseActivity() {
         finish()
     }
 
+    /** The phone's quick responses; picking one declines and Android texts it from the SIM. */
+    private fun chooseDeclineText() {
+        val id = viewModel.callId ?: return
+        val texts = lastState?.declineTexts.orEmpty()
+        if (texts.isEmpty()) return
+        Menus.show(this, getString(R.string.bc_decline_text_title), texts.map { message ->
+            MenuItem(message) {
+                Bridges.current.declineWithText(this, id, message)
+                Toast.makeText(this, R.string.bc_decline_text_sent, Toast.LENGTH_SHORT).show()
+                finish()
+            }
+        })
+    }
+
     private fun render(state: IncomingState) {
         if (state == lastState) return
         lastState = state
@@ -126,6 +144,8 @@ class IncomingCallActivity : FlipBaseActivity() {
             finish()
             return
         }
+        findViewById<TextView>(R.id.bc_call_decline_text).visibility =
+            if (state.declineTexts.isEmpty()) View.GONE else View.VISIBLE
         val call = state.call
         if (call == null) {
             // Cancelled by the caller or already handled: it shows as missed in Recent.

@@ -85,6 +85,19 @@
                 android:minHeight="48dp"
                 android:text="@string/bc_call_decline" />
 
+            <!-- SIM calls only: decline and send one of the phone's quick responses (owner, 2026-12-16). -->
+            <TextView
+                android:id="@+id/bc_call_decline_text"
+                style="@style/BcButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:visibility="gone"
+                android:text="@string/bc_decline_text" />
+
             <TextView
                 style="@style/BcText.Meta"
                 android:layout_width="match_parent"

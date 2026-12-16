@@ -258,6 +258,16 @@ interface Bridge {
     fun hangup(ctx: android.content.Context, callId: Long)
 
     /**
+     * The phone's quick responses for declining ringing SIM call [callId] with a text (owner,
+     * 2026-12-16), as Android's Telecom gives them; empty while it's still loading them. Null for
+     * SIP calls, or when Android doesn't allow a text reply for this call.
+     */
+    fun declineTexts(callId: Long): List<String>?
+
+    /** Decline SIM call [callId] and have Android send [message] to the caller from the SIM. */
+    fun declineWithText(ctx: android.content.Context, callId: Long, message: String)
+
+    /**
      * The far end asked us to transfer call [callId] to [target] and the user pressed Accept on
      * upstream's notification: end that call and call [target] on the same number, as upstream's
      * own screen did. The MDM list is checked first, so a refused target leaves the call up.

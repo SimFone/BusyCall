@@ -11,6 +11,7 @@ import com.busycall.app.bridge.PlaceResult
 import com.busycall.app.bridge.RecentUi
 import com.busycall.app.bridge.Transport
 import com.busycall.app.call.CallRouter
+import com.busycall.app.calllog.TextTarget
 import com.busycall.app.call.CallRouter.Route
 import com.busycall.app.call.CallText
 import com.busycall.app.call.InCallAction
@@ -79,6 +80,23 @@ class CallsTest {
         val gone = vm.state()
         assertNull(gone.call)
         assertFalse(gone.answered)
+    }
+
+    @Test fun `decline with a text is offered for SIM calls with quick responses only`() {
+        val bridge = FakeBridge()
+        bridge.calls.add(call(7, CallState.Ringing).copy(isSim = true))
+        val vm = IncomingViewModel(bridge)
+        assertEquals(emptyList<String>(), vm.state().declineTexts) // Android still loading them
+        bridge.declineTextsFor[7] = listOf("Can't talk now. What's up?", "I'll call you right back.")
+        assertEquals(2, vm.state().declineTexts.size)
+
+        val sip = FakeBridge()
+        sip.calls.add(call(8, CallState.Ringing))
+        sip.declineTextsFor[8] = listOf("Not for SIP")
+        assertEquals(emptyList<String>(), IncomingViewModel(sip).state().declineTexts)
+
+        bridge.setState(7, CallState.Connecting) // answered: no button
+        assertEquals(emptyList<String>(), vm.state().declineTexts)
     }
 
     // ---- In call ----
@@ -163,6 +181,23 @@ class CallsTest {
         assertFalse(vm.canAddToContacts(isEmergency = false, placingCall = true)) // transfer, add a call
         vm.setNumber("911")
         assertFalse(vm.canAddToContacts(isEmergency = true, placingCall = false))
+    }
+
+    @Test fun `dialer offers Send a text for typed digits, not while adding or transferring`() {
+        val vm = DialerViewModel(FakeBridge(numbers = mutableListOf(office)))
+        assertFalse(vm.canSendText(placingCall = false))
+        vm.setNumber("*#")
+        assertFalse(vm.canSendText(placingCall = false))
+        vm.setNumber("5550001111")
+        assertTrue(vm.canSendText(placingCall = false))
+        assertFalse(vm.canSendText(placingCall = true))
+    }
+
+    @Test fun `texts go to the default messaging app, never to BusyCall itself`() {
+        assertEquals(TextTarget.Package("com.android.mms"), TextTarget.decide("com.android.mms", "com.busycall.app"))
+        assertEquals(TextTarget.NoDefault, TextTarget.decide(null, "com.busycall.app"))
+        assertEquals(TextTarget.NoDefault, TextTarget.decide("", "com.busycall.app"))
+        assertEquals(TextTarget.NoDefault, TextTarget.decide("com.busycall.app", "com.busycall.app"))
     }
 
     // ---- Call from (owner, 2026-11-20) ----

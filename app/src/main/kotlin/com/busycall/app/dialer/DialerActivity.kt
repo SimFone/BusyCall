@@ -127,6 +127,9 @@ class DialerActivity : FlipBaseActivity() {
                 ContactActions.addNumberToContacts(this@DialerActivity, typed)
             })
         }
+        if (viewModel.canSendText(placingCall)) {
+            add(MenuItem(getString(R.string.bc_send_text)) { ContactActions.sendText(this@DialerActivity, typed) })
+        }
         add(MenuItem(getString(R.string.bc_dialer_clear)) { viewModel.setNumber(""); render() })
     }
 

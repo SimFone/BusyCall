@@ -565,6 +565,29 @@ object BaresipBridge : Bridge {
     override fun decline(ctx: Context, callId: Long) = serviceCommand(ctx, "Call Reject", callId)
     override fun hangup(ctx: Context, callId: Long) = serviceCommand(ctx, "Call Hangup", callId)
 
+    /** Ringing SIM calls are upstream's `Call.ExternalCall`, wrapping Android's Telecom call. */
+    private fun ringingSimCall(callId: Long): android.telecom.Call? {
+        val call = Call.ofCallp(callId) as? Call.ExternalCall ?: return null
+        val telecom = call.telecomCall
+        if (telecom.state != android.telecom.Call.STATE_RINGING) return null
+        return telecom.takeIf { it.details.can(android.telecom.Call.Details.CAPABILITY_RESPOND_VIA_TEXT) }
+    }
+
+    override fun declineTexts(callId: Long): List<String>? =
+        ringingSimCall(callId)?.let { it.cannedTextResponses ?: emptyList() }
+
+    override fun declineWithText(ctx: Context, callId: Long, message: String) {
+        val telecom = ringingSimCall(callId)
+        if (telecom == null) {
+            decline(ctx, callId)
+            return
+        }
+        // Android's Telecom declines it and sends the text from the SIM (its respond-via-SMS).
+        telecom.reject(true, message)
+        // Then upstream's own decline: stops ringing, clears its notification, logs it rejected.
+        decline(ctx, callId)
+    }
+
     override fun setKeptAlive(alive: Boolean) {
         if (BaresipService.hideStatusNotification == alive) return
         BaresipService.hideStatusNotification = alive

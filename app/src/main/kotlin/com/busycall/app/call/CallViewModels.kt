@@ -16,6 +16,8 @@ data class IncomingState(
     val call: CallUi?,
     /** Answered: the screen moves on to In call. */
     val answered: Boolean,
+    /** SIM calls only: the phone's quick responses for Decline with a text (empty = no button). */
+    val declineTexts: List<String> = emptyList(),
 )
 
 class IncomingViewModel(private val bridge: Bridge = Bridges.current) {
@@ -24,9 +26,11 @@ class IncomingViewModel(private val bridge: Bridge = Bridges.current) {
     fun state(): IncomingState {
         val call = pickCall(bridge.calls(), callId) { it.state == CallState.Ringing }
         if (call != null) callId = call.id
+        val ringing = call?.takeIf { it.state == CallState.Ringing }
         return IncomingState(
-            call = call?.takeIf { it.state == CallState.Ringing },
+            call = ringing,
             answered = call != null && call.state != CallState.Ringing,
+            declineTexts = ringing?.takeIf { it.isSim }?.let { bridge.declineTexts(it.id) }.orEmpty(),
         )
     }
 }

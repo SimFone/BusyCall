@@ -160,7 +160,7 @@ class ContactsTest {
         val bridge = FakeBridge(recents = mutableListOf(missed))
         val vm = CallDetailsViewModel(missed.peerUri, missed.stopMillis, bridge, now = { now }, zone = { ZoneId.of("UTC") })
         val state = vm.state()!!
-        assertEquals(listOf(DetailAction.AddToContacts, DetailAction.Block, DetailAction.Delete), state.actions)
+        assertEquals(listOf(DetailAction.AddToContacts, DetailAction.SendText, DetailAction.Block, DetailAction.Delete), state.actions)
         assertEquals(TimeLabel.MinutesAgo(1), state.time)
         assertEquals("3782343189", vm.contactNumber(state.recent))
         assertEquals(office.id to missed.peerUri, vm.callBackTarget(state.recent))
@@ -175,7 +175,7 @@ class ContactsTest {
         val anna = RecentUi("Anna", "tel:+13782343189", "Office", office.id, CallDirection.Out, false, now, now, now + 5, inContacts = true)
         val desk = RecentUi("Desk", "sip:100@pbx", "Office", office.id, CallDirection.Out, false, now, now, now + 9)
         val bridge = FakeBridge(recents = mutableListOf(anna, desk))
-        assertEquals(DetailAction.OpenContact, CallDetailsViewModel(anna.peerUri, anna.stopMillis, bridge).state()!!.actions.first())
+        assertEquals(listOf(DetailAction.OpenContact, DetailAction.SendText, DetailAction.Block, DetailAction.Delete), CallDetailsViewModel(anna.peerUri, anna.stopMillis, bridge).state()!!.actions)
         assertEquals(listOf(DetailAction.Block, DetailAction.Delete), CallDetailsViewModel(desk.peerUri, desk.stopMillis, bridge).state()!!.actions)
         assertNull(CallDetailsViewModel(desk.peerUri, desk.stopMillis, FakeBridge(running = false)).state())
     }

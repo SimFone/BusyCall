@@ -381,6 +381,23 @@
     <string name="bc_details_existing_contact">Add to a contact…</string>
     <string name="bc_details_open_contact">Open contact</string>
     <string name="bc_details_no_contact">That contact can\'t be found any more.</string>
+    <!-- Incoming SIM call: decline and text the caller one of the phone's quick responses. -->
+    <string name="bc_decline_text">Decline with a text…</string>
+    <!-- Title of the card listing the quick responses. -->
+    <string name="bc_decline_text_title">Decline with</string>
+    <string name="bc_decline_text_sent">Declined. Text sent.</string>
+    <!-- Settings row: opens Android's quick responses, used by Decline with a text on SIM calls. -->
+    <string name="bc_settings_decline_texts">Decline messages</string>
+    <string name="bc_settings_decline_texts_sub">Phone (SIM) calls · your phone\'s quick responses</string>
+    <!-- The phone has no quick-responses screen BusyCall can open: where to find it instead. -->
+    <string name="bc_settings_decline_texts_missing">Open the phone\'s own Phone app › Settings › Quick responses</string>
+    <!-- Contacts card, Call details and Dialer Options: opens the phone's messaging app on the number. -->
+    <string name="bc_send_text">Send a text</string>
+    <!-- Title of the card when a contact has several phone numbers to text. -->
+    <string name="bc_text_which">Text which number?</string>
+    <!-- No default messaging app (or BusyCall itself is set): how to choose one, as D-pad steps. -->
+    <string name="bc_text_no_app">No messaging app is set. Settings › Apps &amp; notifications › Default apps › SMS app</string>
+    <string name="bc_text_failed">Couldn\'t open the messaging app.</string>
     <string name="bc_details_no_contacts_app">This phone has no contacts app BusyCall can open.</string>
     <string name="bc_calllog_delete">Delete</string>
 

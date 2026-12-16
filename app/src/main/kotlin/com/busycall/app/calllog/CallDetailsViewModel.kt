@@ -9,7 +9,7 @@ import com.busycall.app.ui.TimeText
 import java.time.ZoneId
 
 /** What Call details offers below Call back, in order. */
-enum class DetailAction { AddToContacts, OpenContact, Block, Delete }
+enum class DetailAction { AddToContacts, OpenContact, SendText, Block, Delete }
 
 data class CallDetailsState(val recent: RecentUi, val time: TimeLabel, val actions: List<DetailAction>)
 
@@ -34,6 +34,7 @@ class CallDetailsViewModel(
             // Only phone numbers go into the phone's contacts (owner, 2026-11-20).
             if (PeerName.phoneNumber(recent.peerUri) != null) {
                 add(if (recent.inContacts) DetailAction.OpenContact else DetailAction.AddToContacts)
+                add(DetailAction.SendText) // owner, 2026-12-16
             }
             add(DetailAction.Block)
             add(DetailAction.Delete)

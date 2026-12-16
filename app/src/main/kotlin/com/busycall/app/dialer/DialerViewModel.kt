@@ -78,6 +78,9 @@ class DialerViewModel(private val bridge: Bridge = Bridges.current) {
     fun canAddToContacts(isEmergency: Boolean, placingCall: Boolean): Boolean =
         !placingCall && !isEmergency && number.any { it.isDigit() }
 
+    /** Options › Send a text (owner, 2026-12-16): digits typed, and not choosing a number to add or transfer to. */
+    fun canSendText(placingCall: Boolean): Boolean = !placingCall && number.any { it.isDigit() }
+
     companion object {
         const val MAX_LENGTH = 40
         private const val LOG_ENTRIES = 100
