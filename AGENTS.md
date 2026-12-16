@@ -205,7 +205,9 @@ The full key table is `PLAN.md §3.1`. In code:
   "to Office · 104" (incoming), "from Office · 104" (in call), "Missed · to Home" (recents).
 - Outgoing calls (owner, 2026-11-20): a **new call** (Dialer, Contacts) opens the
   **Call from…** picker on a short OK/CALL and uses the ★ default on a held OK/CALL
-  (no picker with only one way to call; there is no ◀ ▶ Call-from row). A **call-back**
+  (no picker with only one way to call; there is no ◀ ▶ Call-from row). ★ may be **Phone (SIM)**
+  (owner, 2026-12-16; BusyCall's `Prefs.simDefault`, set in Settings › Default for new calls or
+  Numbers); then no SIP number reports `isDefault`. A **call-back**
   (Home's call log, Call details) uses the number the call came in on, with no picker.
 - An account that isn't registered is shown as such everywhere it appears, with
   the reason in plain words and Retry (guide §7). Never hide it.

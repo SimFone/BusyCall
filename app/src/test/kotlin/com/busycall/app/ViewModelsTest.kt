@@ -15,6 +15,7 @@ import com.busycall.app.numbers.NumberAction
 import com.busycall.app.numbers.NumberSetupViewModel
 import com.busycall.app.numbers.NumbersViewModel
 import com.busycall.app.numbers.PasteOutcome
+import com.busycall.app.numbers.SimAction
 import com.busycall.app.numbers.SetupField
 import com.busycall.app.numbers.setup.SetupCodeParser
 import com.busycall.app.ui.TimeLabel
@@ -109,6 +110,21 @@ class ViewModelsTest {
         val ring = listOf(NumberAction.Silence, NumberAction.BusinessHours)
         assertEquals(listOf(NumberAction.Edit) + ring + NumberAction.Delete, vm.actionsFor(rows[0]))
         assertEquals(listOf(NumberAction.Edit) + ring + listOf(NumberAction.MakeDefault, NumberAction.Retry, NumberAction.Delete), vm.actionsFor(rows[1]))
+    }
+
+    @Test fun `Phone (SIM) menu offers Make default until it is the default`() {
+        val bridge = FakeBridge(numbers = mutableListOf(office, school))
+        val vm = NumbersViewModel(bridge)
+        assertEquals(listOf(SimAction.OpenDialer, SimAction.MakeDefault), vm.simActions(inBusyCall = false, simDefault = false))
+        assertEquals(listOf(SimAction.Block, SimAction.Silence, SimAction.BusinessHours, SimAction.MakeDefault),
+            vm.simActions(inBusyCall = true, simDefault = false))
+        assertEquals(listOf(SimAction.OpenDialer), vm.simActions(inBusyCall = false, simDefault = true))
+        bridge.setSimDefault()
+        val state = vm.state(hasTelephony = true)
+        assertTrue(state.simDefault)
+        // While the SIM is ★, every SIP number offers Make default.
+        assertTrue(state.numbers.all { NumberAction.MakeDefault in vm.actionsFor(it) })
+        assertFalse(vm.state(hasTelephony = false).simDefault)
     }
 
     @Test fun `silence switches a number and the row shows it`() {

@@ -13,7 +13,12 @@ data class NumbersState(
     val numbers: List<NumbersRow>,
     /** Show the "Phone (SIM)" entry (PLAN §5.2): only on phones with telephony. */
     val showSim: Boolean,
+    /** Phone (SIM) is ★ (owner, 2026-12-16). */
+    val simDefault: Boolean = false,
 )
+
+/** OK on Phone (SIM). */
+enum class SimAction { OpenDialer, Block, Silence, BusinessHours, MakeDefault }
 
 data class NumbersRow(
     val id: String,
@@ -52,7 +57,15 @@ class NumbersViewModel(private val bridge: Bridge = Bridges.current) {
                 silent = bridge.silent(it.id), silentNow = bridge.ringsSilently(it.id))
         } else emptyList(),
         showSim = hasTelephony,
+        simDefault = hasTelephony && bridge.simIsDefault(),
     )
+
+    /** [inBusyCall]: BusyCall is the phone's dialer, so SIM calls run (and are blocked) here. */
+    fun simActions(inBusyCall: Boolean, simDefault: Boolean): List<SimAction> = buildList {
+        if (inBusyCall) addAll(listOf(SimAction.Block, SimAction.Silence, SimAction.BusinessHours))
+        else add(SimAction.OpenDialer)
+        if (!simDefault) add(SimAction.MakeDefault)
+    }
 
     fun actionsFor(row: NumbersRow): List<NumberAction> = buildList {
         add(NumberAction.Edit)

@@ -14,6 +14,7 @@ import com.busycall.app.keys.KeyLog
 import com.busycall.app.keys.LoggedKey
 import com.busycall.app.ui.EndKeySetup
 import com.busycall.app.ui.FlipBaseActivity
+import com.busycall.app.ui.MenuItem
 import com.busycall.app.ui.Menus
 import com.busycall.app.ui.RowTone
 import com.busycall.app.ui.Rows
@@ -37,7 +38,7 @@ class SettingsActivity : FlipBaseActivity() {
         list.getChildAt(0)?.let { first -> first.post { if (currentFocus == null) first.requestFocus() } }
     }
 
-    private enum class Item { PhoneDialer, DeclineTexts, EndKey, KeyLog, OptionsSide, About }
+    private enum class Item { DefaultFrom, PhoneDialer, DeclineTexts, EndKey, KeyLog, OptionsSide, About }
 
     override fun onResume() {
         super.onResume()
@@ -83,6 +84,25 @@ class SettingsActivity : FlipBaseActivity() {
         }
     }
 
+    /** Every way to call, ★ first (the same list as Call from…). */
+    private fun defaultChoices(): List<com.busycall.app.call.FromChoice> =
+        com.busycall.app.call.CallFromDecision.choices(Bridges.current, packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY))
+
+    private fun choiceLabel(c: com.busycall.app.call.FromChoice): String =
+        if (c.id == null || c.isSim) getString(R.string.bc_sim_title) else getString(R.string.bc_number_title, c.label, c.number)
+
+    private fun chooseDefault(choices: List<com.busycall.app.call.FromChoice>) {
+        Menus.show(this, getString(R.string.bc_settings_default_from), choices.mapIndexed { i, c ->
+            val label = choiceLabel(c)
+            MenuItem(if (i == 0) getString(R.string.bc_number_default, label) else label) {
+                if (c.id == null || c.isSim) Bridges.current.setSimDefault() else Bridges.current.setDefault(c.id)
+                Toast.makeText(this, getString(R.string.bc_default_set,
+                    if (c.id == null || c.isSim) getString(R.string.bc_sim_title) else c.label), Toast.LENGTH_SHORT).show()
+                render()
+            }
+        })
+    }
+
     /** Android's quick-responses editor; phones without it get the path in their own dialer. */
     private fun openQuickResponses() {
         try {
@@ -110,6 +130,26 @@ class SettingsActivity : FlipBaseActivity() {
                     Rows.setText(subtitle, getString(if (on) R.string.bc_settings_phone_dialer_on else R.string.bc_settings_phone_dialer_off))
                     Rows.tone(subtitle, RowTone.Muted)
                     row.setOnClickListener { togglePhoneDialer() }
+                }
+                Item.DefaultFrom -> {
+                    // ★: where a held OK/CALL calls from (owner, 2026-12-16).
+                    val running = Bridges.current.isRunning()
+                    val choices = defaultChoices()
+                    val star = choices.firstOrNull()
+                    Rows.setText(title, getString(R.string.bc_settings_default_from))
+                    Rows.setText(subtitle, when {
+                        !running -> getString(R.string.bc_home_starting)
+                        star == null -> getString(R.string.bc_settings_default_from_none)
+                        else -> getString(R.string.bc_number_default, choiceLabel(star))
+                    })
+                    Rows.tone(subtitle, RowTone.Muted)
+                    row.setOnClickListener {
+                        when {
+                            !running -> render()
+                            star == null -> startActivity(Intent(this, com.busycall.app.numbers.NumbersActivity::class.java))
+                            else -> chooseDefault(choices)
+                        }
+                    }
                 }
                 Item.DeclineTexts -> {
                     // Android's own quick responses: the same list the phone's dialer edits (owner, 2026-12-16).

@@ -93,6 +93,16 @@
     <!-- %1$s = the number's name -->
     <string name="bc_number_delete_message">Delete %1$s from this phone? Its calls in Recent are deleted too.</string>
     <string name="bc_sim_title">Phone (SIM)</string>
+    <!-- Phone (SIM) row when it is the default number for new calls. -->
+    <string name="bc_sim_default">★ Phone (SIM)</string>
+    <!-- Phone (SIM) menu while BusyCall isn't the phone's dialer: hands off to it. -->
+    <string name="bc_sim_open_dialer">Open the phone\'s dialer</string>
+    <!-- Settings row: which number new calls go out from (★); OK changes it. -->
+    <string name="bc_settings_default_from">Default for new calls</string>
+    <!-- Settings row subtitle with no numbers yet; OK opens Numbers. -->
+    <string name="bc_settings_default_from_none">Add a number first</string>
+    <!-- Toast after choosing the default. %1$s = the number's label, e.g. "Office" or "Phone (SIM)". -->
+    <string name="bc_default_set">New calls go out from %1$s</string>
     <string name="bc_sim_subtitle">Opens the phone\'s dialer</string>
     <string name="bc_sim_no_dialer">This phone has no dialer app BusyCall can open.</string>
 

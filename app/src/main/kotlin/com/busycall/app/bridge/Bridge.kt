@@ -228,7 +228,15 @@ interface Bridge {
     fun addNumber(draft: NumberDraft): SaveResult
     fun updateNumber(id: String, draft: NumberDraft): SaveResult
     fun deleteNumber(id: String)
+    /** Makes SIP number [id] ★ (and Phone (SIM) no longer ★). */
     fun setDefault(id: String)
+
+    /**
+     * Phone (SIM) is ★ (owner, 2026-12-16): new calls held on OK/CALL go out on the SIM. BusyCall's
+     * own setting; while it's on, no SIP number reports [NumberUi.isDefault].
+     */
+    fun simIsDefault(): Boolean
+    fun setSimDefault()
     /** Registers again (Retry after "No connection"). */
     fun retry(id: String)
 

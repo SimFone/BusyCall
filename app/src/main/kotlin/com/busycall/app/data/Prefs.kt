@@ -18,6 +18,7 @@ object Prefs {
     private const val KEY_BLOCK_REASON = "block_reason:"
     private const val KEY_SILENT = "silent:"
     private const val KEY_HOURS = "hours:"
+    private const val KEY_SIM_DEFAULT = "sim_default"
     const val LIST_ALLOWED = "callers_allowed"
     const val LIST_BLOCKED = "callers_blocked"
 
@@ -66,6 +67,14 @@ object Prefs {
     fun setSilent(aor: String, on: Boolean) {
         val p = app?.let { prefs(it) } ?: return
         p.edit().apply { if (on) putBoolean(KEY_SILENT + aor, true) else remove(KEY_SILENT + aor) }.apply()
+    }
+
+    /** Phone (SIM) is ★, the number new calls go out from (owner, 2026-12-16). */
+    fun simDefault(): Boolean = app?.let { prefs(it) }?.getBoolean(KEY_SIM_DEFAULT, false) ?: false
+
+    fun setSimDefault(on: Boolean) {
+        val p = app?.let { prefs(it) } ?: return
+        p.edit().apply { if (on) putBoolean(KEY_SIM_DEFAULT, true) else remove(KEY_SIM_DEFAULT) }.apply()
     }
 
     /** The number's business hours, as `BusinessHours.encode()`; null = never set. */

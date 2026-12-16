@@ -28,6 +28,7 @@ Android 9 or newer. The screens are designed for 240×320.
 - **Dialer:** digits match numbers and contact names (2 = ABC … 9 = WXYZ). OK or CALL opens
   **Call from…**; holding them calls from your ★ default number. Options › Add to contacts.
 - **Several numbers** (SIP accounts), each with its label, status in plain words and Retry.
+  Settings › Default for new calls picks the ★ number (Phone (SIM) too).
   Each number has a Silent switch and business hours (calls then ring silently).
 - **Phone (SIM)** is in the same list. It hands calls to the phone's dialer, or, with
   Settings › "Use for phone (SIM) calls", runs SIM calls on BusyCall's own call screens.

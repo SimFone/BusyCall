@@ -116,7 +116,7 @@ class NumbersActivity : FlipBaseActivity() {
                     row.setOnClickListener { showNumberMenu(n) }
                 }
                 Entry.Sim -> {
-                    Rows.setText(title, getString(R.string.bc_sim_title))
+                    Rows.setText(title, getString(if (state.simDefault) R.string.bc_sim_default else R.string.bc_sim_title))
                     Words.dot(title, null)
                     // While BusyCall is the phone's dialer, SIM calls run on its own screens and can be blocked.
                     val sim = Bridges.current.sim()
@@ -131,7 +131,7 @@ class NumbersActivity : FlipBaseActivity() {
                         else -> null
                     })
                     Rows.tone(trailing, RowTone.Muted)
-                    row.setOnClickListener { if (sim == null) openPhoneDialer() else showSimMenu(sim.id) }
+                    row.setOnClickListener { showSimMenu(sim?.id, state.simDefault) }
                 }
                 Entry.Add -> {
                     Rows.setText(title, getString(R.string.bc_numbers_add))
@@ -148,19 +148,30 @@ class NumbersActivity : FlipBaseActivity() {
         }
     }
 
-    /** Phone (SIM), while BusyCall is the phone's dialer: Block calls · Silence · Business hours. */
-    private fun showSimMenu(simId: String) {
+    /**
+     * Phone (SIM): while BusyCall is the phone's dialer ([simId] set) Block calls · Silence · Business
+     * hours, else Open the phone's dialer; and Make default ★ (owner, 2026-12-16).
+     */
+    private fun showSimMenu(simId: String?, simDefault: Boolean) {
         val refresh = { lastState = null; tick.run() }
-        Menus.show(this, getString(R.string.bc_sim_title), listOf(
-            MenuItem(getString(R.string.bc_sim_menu_block), Words.blockMode(this, Bridges.current.blockMode(simId))) {
-                com.busycall.app.ui.BlockMenu.show(this) { mode ->
-                    Bridges.current.setBlockMode(simId, mode)
+        val items = viewModel.simActions(inBusyCall = simId != null, simDefault = simDefault).map { action ->
+            when (action) {
+                SimAction.OpenDialer -> MenuItem(getString(R.string.bc_sim_open_dialer)) { openPhoneDialer() }
+                SimAction.Block -> MenuItem(getString(R.string.bc_sim_menu_block), Words.blockMode(this, Bridges.current.blockMode(simId!!))) {
+                    com.busycall.app.ui.BlockMenu.show(this) { mode ->
+                        Bridges.current.setBlockMode(simId, mode)
+                        refresh()
+                    }
+                }
+                SimAction.Silence -> RingMenus.silentItem(this, simId!!, refresh)
+                SimAction.BusinessHours -> RingMenus.hoursItem(this, simId!!, refresh)
+                SimAction.MakeDefault -> MenuItem(getString(R.string.bc_number_make_default)) {
+                    Bridges.current.setSimDefault()
                     refresh()
                 }
-            },
-            RingMenus.silentItem(this, simId, refresh),
-            RingMenus.hoursItem(this, simId, refresh),
-        ))
+            }
+        }
+        Menus.show(this, getString(R.string.bc_sim_title), items)
     }
 
     private fun showNumberMenu(row: NumbersRow) {

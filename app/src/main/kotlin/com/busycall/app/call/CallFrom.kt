@@ -48,13 +48,17 @@ sealed class CallFromStep {
  */
 object CallFromDecision {
 
-    /** SIP numbers, ★ default first, then Phone (SIM) when the phone has telephony. */
+    /**
+     * SIP numbers, ★ default first, then Phone (SIM) when the phone has telephony; Phone (SIM)
+     * first when it is ★ (owner, 2026-12-16).
+     */
     fun choices(bridge: Bridge, hasTelephony: Boolean): List<FromChoice> {
         val sip = if (bridge.isRunning()) bridge.numbers().sortedByDescending { it.isDefault } else emptyList()
         val sim = (if (bridge.isRunning()) bridge.sim() else null)?.let {
             FromChoice(it.id, "", "", if (it.ready) NumberStatus.Registered else NumberStatus.NoConnection, isSim = true)
         } ?: if (hasTelephony) FromChoice(null, "", "") else null
-        return sip.map { FromChoice(it.id, it.label, it.number, it.status) } + listOfNotNull(sim)
+        val sipChoices = sip.map { FromChoice(it.id, it.label, it.number, it.status) }
+        return if (sim != null && bridge.simIsDefault()) listOf(sim) + sipChoices else sipChoices + listOfNotNull(sim)
     }
 
     fun decide(held: Boolean, choices: List<FromChoice>, callBackFrom: String? = null): CallFromStep {

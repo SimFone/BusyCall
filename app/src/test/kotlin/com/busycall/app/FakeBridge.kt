@@ -28,7 +28,10 @@ class FakeBridge(
 
     override fun isRunning() = running
     override fun startService(activity: Activity) {}
-    override fun numbers(): List<NumberUi> = numbers.map { it.copy(isDefault = it.id == (defaultId ?: numbers.firstOrNull()?.id)) }
+    override fun numbers(): List<NumberUi> = numbers.map { it.copy(isDefault = !simDefault && it.id == (defaultId ?: numbers.firstOrNull()?.id)) }
+    var simDefault = false
+    override fun simIsDefault() = simDefault
+    override fun setSimDefault() { simDefault = true }
     var recentsReads = 0
     var recentsVersionBump = 0L
     override fun recents(limit: Int): List<RecentUi> { recentsReads++; return recents.take(limit) }
@@ -61,7 +64,7 @@ class FakeBridge(
 
     override fun updateNumber(id: String, draft: NumberDraft): SaveResult = addNumber(draft)
     override fun deleteNumber(id: String) { deleted.add(id); numbers.removeAll { it.id == id } }
-    override fun setDefault(id: String) { defaultId = id }
+    override fun setDefault(id: String) { defaultId = id; simDefault = false }
     override fun retry(id: String) { retried.add(id) }
 
     // ---- Calls ----

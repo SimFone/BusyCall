@@ -133,7 +133,8 @@ object BaresipBridge : Bridge {
 
     override fun numbers(): List<NumberUi> {
         val agents = sipAgents()
-        val defaultAor = BaresipService.uas.value.firstOrNull()?.account?.aor
+        // Phone (SIM) ★: no SIP number is the default (owner, 2026-12-16).
+        val defaultAor = if (Prefs.simDefault()) null else BaresipService.uas.value.firstOrNull()?.account?.aor
         logPasswordStateOnce(agents)
         return agents.map { ua ->
             val acc = ua.account
@@ -401,9 +402,14 @@ object BaresipBridge : Bridge {
 
     override fun setDefault(id: String) {
         val ua = agentOf(id) ?: return
+        Prefs.setSimDefault(false)
         ua.makeDefault()
         Account.saveAccounts()
     }
+
+    override fun simIsDefault(): Boolean = Prefs.simDefault()
+
+    override fun setSimDefault() = Prefs.setSimDefault(true)
 
     override fun retry(id: String) {
         agentOf(id)?.reRegister()

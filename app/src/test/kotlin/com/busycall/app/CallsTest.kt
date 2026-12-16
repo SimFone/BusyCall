@@ -218,6 +218,25 @@ class CallsTest {
         assertTrue(CallFromDecision.choices(FakeBridge(running = false), hasTelephony = false).isEmpty())
     }
 
+    @Test fun `Phone (SIM) can be the default, and a hold then calls from it`() {
+        val bridge = FakeBridge(numbers = mutableListOf(office, home))
+        bridge.setSimDefault()
+        val choices = CallFromDecision.choices(bridge, hasTelephony = true)
+        assertNull(choices.first().id) // Phone (SIM), handed to the phone's dialer
+        assertEquals(listOf("", "Office", "Home"), choices.map { it.label })
+        assertEquals(CallFromStep.CallNow(choices.first()), CallFromDecision.decide(held = true, choices = choices))
+        assertTrue(bridge.numbers().none { it.isDefault }) // one ★ only
+        // While BusyCall is the phone's dialer, the SIM entry is upstream's Mobile account.
+        bridge.simUi = com.busycall.app.bridge.SimUi("sip:mobile@pstn", ready = true)
+        assertTrue(CallFromDecision.choices(bridge, hasTelephony = true).first().isSim)
+        // A phone with no SIM: the setting can't put anything first.
+        assertEquals("Office", CallFromDecision.choices(FakeBridge(numbers = mutableListOf(office)).also { it.setSimDefault() }, false).first().label)
+        // Making a SIP number ★ takes the star back from the SIM.
+        bridge.setDefault(home.id)
+        assertFalse(bridge.simIsDefault())
+        assertEquals("Home", CallFromDecision.choices(bridge, hasTelephony = true).first().label)
+    }
+
     @Test fun `short press picks, hold calls from the default, call-backs use their number`() {
         val choices = CallFromDecision.choices(FakeBridge(numbers = mutableListOf(office, home)), hasTelephony = true)
         assertEquals(CallFromStep.Pick(choices), CallFromDecision.decide(held = false, choices = choices))

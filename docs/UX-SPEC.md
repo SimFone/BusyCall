@@ -57,8 +57,13 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **OK on a number:** menu Edit · **Silence calls / Ring again** · **Business hours…** ·
   Make default ★ (not on the default) · Retry (when not registered) · Delete (confirm).
   On the right of the row: **Silent** (switch on) or **Closed** (outside business hours).
-- **OK on Phone (SIM):** the phone's dialer (`ACTION_DIAL`); while BusyCall is the phone's
-  dialer, a menu: Block calls… · Silence calls / Ring again · Business hours….
+- **OK on Phone (SIM):** a menu: Open the phone's dialer (`ACTION_DIAL`), or, while BusyCall is the
+  phone's dialer, Block calls… · Silence calls / Ring again · Business hours…; and **Make default ★**
+  when it isn't ★.
+- **★ can be any number, Phone (SIM) included** (owner, 2026-12-16): the row reads "★ Phone (SIM)"
+  and no SIP number shows ★; a held OK/CALL then calls from the SIM (the phone's dialer while
+  BusyCall isn't it). Making a SIP number ★ takes the star back. Stored by BusyCall
+  (`Prefs.simDefault`), since upstream's default is always a SIP account.
 - **Silent / business hours** (owner, 2026-11-26): a silent call still opens the Incoming screen
   ("Silent · Incoming call") and is logged, with no ringtone or vibration. **Business hours…**:
   Turn on/off ("Outside these hours, calls ring silently") · Days (7 days, OK ticks, Done) ·
@@ -127,6 +132,10 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - While on: Call from… lists **Phone (SIM)** ("Mobile network" / "No mobile service") as a real
   number; SIM calls ring on S4 and run on S5 (no Call options on ▼); the phone's own dial requests
   (home-screen digits, `tel:` links) open S2 with the number, and the call-log view opens S1.
+- **Default for new calls** (first row; owner, 2026-12-16): "★ Office · 104" or "★ Phone (SIM)".
+  OK → card "Default for new calls" with every number (the Call from… list, ★ first); picking one
+  makes it ★, toast "New calls go out from Office". No numbers: "Add a number first", OK opens
+  Numbers. Before the phone service is up: "Starting the phone service…".
 - **Decline messages** (phones with a SIM): "Phone (SIM) calls · your phone's quick responses".
   OK opens Android's quick-responses editor (`ACTION_SHOW_RESPOND_VIA_SMS_SETTINGS`); if the
   phone has none, a toast: "Open the phone's own Phone app › Settings › Quick responses".
