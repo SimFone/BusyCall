@@ -1043,9 +1043,9 @@ class BaresipService: Service() {
             }
 
             if (removeMobile) {
-                CallHistory.clear(ua.account.aor)
+                // BusyCall: keep SIM call history and blocked calls; the SIM is often not ready yet at boot
+                Log.d(TAG, "Kept SIM call history while removing the Mobile account") // BusyCall
                 Message.clearMessagesOfAor(ua.account.aor)
-                Blocked.clear(ua.account.aor)
                 BlockRule.clear(ua.account.aor)
                 Api.ua_destroy(uap)
                 ua.remove()
@@ -2583,9 +2583,9 @@ class BaresipService: Service() {
                 if (existingMobileUa != null) {
                     Log.d(TAG, "Removing existing Mobile account (SIM not ready, invalid subscription ID, " +
                             "or both default roles disabled)")
-                    CallHistory.clear(existingMobileUa.account.aor)
+                    // BusyCall: keep SIM call history and blocked calls; the SIM is often not ready yet at boot
+                    Log.d(TAG, "Kept SIM call history while removing the Mobile account") // BusyCall
                     Message.clearMessagesOfAor(existingMobileUa.account.aor)
-                    Blocked.clear(existingMobileUa.account.aor)
                     BlockRule.clear(existingMobileUa.account.aor)
                     if (existingMobileUa.uap != 0L) Api.ua_destroy(existingMobileUa.uap)
                     existingMobileUa.remove()
