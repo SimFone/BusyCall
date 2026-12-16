@@ -48,6 +48,7 @@ class BlockedActivity : FlipBaseActivity() {
                     contentDescription = getString(R.string.bc_reason_blocked)
                 }
                 row.findViewById<TextView>(R.id.bc_call_row_name).text = item.item.peerName
+                row.findViewById<TextView>(R.id.bc_call_row_time).text = Words.time(this, item.time)
                 row.findViewById<TextView>(R.id.bc_call_row_line).text = BlockedText.line(this, item)
             },
             onClick = { BlockedDetailsActivity.open(this, it.item) },
@@ -78,13 +79,12 @@ class BlockedActivity : FlipBaseActivity() {
     }
 }
 
-/** "Spam · Ohio · to Office · 9:42" (the place left out when unknown). */
+/** "Spam · Ohio · to Office" (the place left out when unknown); the time is beside the name. */
 object BlockedText {
     fun line(activity: android.app.Activity, row: BlockedRow): String {
         val why = Words.blockReason(activity, row.item.reason)
         val to = activity.getString(R.string.bc_recent_to, row.item.numberLabel)
-        val time = Words.time(activity, row.time)
-        return row.item.place?.let { activity.getString(R.string.bc_blocked_line_place, why, it.name, to, time) }
-            ?: activity.getString(R.string.bc_blocked_line, why, to, time)
+        return row.item.place?.let { activity.getString(R.string.bc_blocked_line_place, why, it.name, to) }
+            ?: activity.getString(R.string.bc_blocked_line, why, to)
     }
 }

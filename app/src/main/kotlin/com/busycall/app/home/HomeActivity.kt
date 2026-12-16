@@ -306,7 +306,7 @@ class HomeActivity : FlipBaseActivity() {
         )
     }
 
-    /** A call row (bc_call_row): icon, name, "Ohio · to Office · 9:42". */
+    /** A call row (bc_call_row): icon, name with "9:42 AM" beside it, then "Ohio · to Office". */
     private fun bindCall(row: View, item: HomeCallRow) {
         val r = item.recent
         row.findViewById<ImageView>(R.id.bc_call_row_icon).apply {
@@ -327,10 +327,10 @@ class HomeActivity : FlipBaseActivity() {
             if (r.direction == CallDirection.In) R.string.bc_recent_to else R.string.bc_recent_from,
             r.numberLabel,
         )
-        val time = Words.time(this, item.time)
+        row.findViewById<TextView>(R.id.bc_call_row_time).text = Words.time(this, item.time)
         row.findViewById<TextView>(R.id.bc_call_row_line).text = r.place?.let {
-            getString(R.string.bc_recent_line, it.name, onNumber, time)
-        } ?: getString(R.string.bc_recent_line_short, onNumber, time)
+            getString(R.string.bc_recent_row_line, it.name, onNumber)
+        } ?: onNumber
     }
 
     /** The cached log is on screen before the service runs: say so instead of acting. */

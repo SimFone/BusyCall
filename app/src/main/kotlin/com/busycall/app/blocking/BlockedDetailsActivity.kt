@@ -14,6 +14,7 @@ import com.busycall.app.ui.FlipBaseActivity
 import com.busycall.app.ui.PlaceMapView
 import com.busycall.app.ui.RowTone
 import com.busycall.app.ui.Rows
+import com.busycall.app.ui.Words
 import com.tutpro.baresip.R
 
 /**
@@ -63,7 +64,11 @@ class BlockedDetailsActivity : FlipBaseActivity() {
         val number = PeerName.phoneNumber(item.peerUri)?.let { PeerName.format(it) }
         Rows.setText(findViewById(R.id.bc_details_number), number?.takeIf { it != item.peerName })
         findViewById<TextView>(R.id.bc_details_call).apply {
-            text = getString(R.string.bc_blocked_details_line, BlockedText.line(this@BlockedDetailsActivity, r))
+            text = getString(
+                R.string.bc_blocked_details_line,
+                BlockedText.line(this@BlockedDetailsActivity, r),
+                Words.time(this@BlockedDetailsActivity, r.time),
+            )
             Rows.tone(this, RowTone.Alert)
         }
         val place = item.place

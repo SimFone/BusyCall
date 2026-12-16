@@ -232,6 +232,11 @@ The full key table is `PLAN.md §3.1`. In code:
   **The switch never shows a state that isn't confirmed** by the carrier (or the owner after
   the dialer). Logic in `numbers/forward/ForwardViewModel` (pure, tested). Never log the codes:
   they hold a phone number.
+- **MDM call list** (owner, 2026-12-16): **SimFone MDM only.** Its Application settings for
+  `com.busycall.app` (`call_filter_mode`, `call_allowed_numbers`, `call_blocked_numbers`, copied
+  from SimFone's SMS filter keys) arrive as managed configuration. They limit calls **both ways**
+  and win over the user's own blocking; emergency numbers and voicemail always pass. Rules in
+  `bridge/MdmPolicy` (pure, tested); setup in `docs/MDM.md`. Never log the lists.
 - **Emergency numbers** (owner, 2026-11-20) go out on the phone network, never through
   Call from… or ★. Only with **no cell service at all** do they go out over a connected VoIP
   number, at once, with "Tell them where you are" on screen. The rule is
@@ -281,7 +286,9 @@ Mostly upstream's job. What the UI must do:
 - Incoming call: full-screen intent over a closed flip and the lock screen
   (guide §5 `USE_FULL_SCREEN_INTENT`); a one-line outer-display card on
   Kyocera ("Anna Becker · Office"): `ui/OuterDisplay`, ported from MatChat's working
-  cover notifier (guide platform.md), only while the call rings.
+  cover notifier (guide platform.md), only while the call rings. Post it whatever the main
+  screen is doing: the Incoming screen turns the main screen on even under a closed flip, so
+  "screen interactive" isn't "flip open".
 - Don't show a ringing screen for a call that already ended; show it as missed.
 - Earpiece by default. Speaker is a button, an Options item and the outer
   Speaker key.

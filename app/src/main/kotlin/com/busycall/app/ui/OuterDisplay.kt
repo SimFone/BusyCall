@@ -4,7 +4,6 @@ import android.app.Notification
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
-import android.os.PowerManager
 import com.busycall.app.bridge.Bridges
 import com.busycall.app.bridge.CallState
 import com.tutpro.baresip.R
@@ -18,8 +17,10 @@ import com.tutpro.baresip.R
  * phone this does nothing.
  *
  * The card stays up only while the call rings: each frame checks the call, and the card is
- * cancelled once it's answered, declined, blocked or gone. While the flip is open (screen
- * interactive) nothing is posted, since the main screen shows the call.
+ * cancelled once it's answered, declined, blocked or gone. It is posted whatever the main screen
+ * is doing: the Incoming screen turns the main screen on (`turnScreenOn`) even under a closed
+ * flip, so "screen interactive" doesn't mean "flip open" here, and checking it hid the card on
+ * every call (owner, 2026-12-16). Under an open flip the cover simply isn't seen.
  * Never call `SubLcdManager.notifyIconToAnnunciatorTray` (it crashed SystemUI on the DuraXV).
  */
 object OuterDisplay {
@@ -49,25 +50,17 @@ object OuterDisplay {
         main.post {
             stop(app)
             val frames = CoverText.tickerFrames(line, WINDOW, PAUSE_FRAMES, STEP_CHARS)
-            val power = app.getSystemService(Context.POWER_SERVICE) as? PowerManager
             val started = System.currentTimeMillis()
             val run = object : Runnable {
                 private var frame = 0
-                private var shown = false
                 override fun run() {
                     val ringing = Bridges.current.calls().any { it.id == callId && it.state == CallState.Ringing }
                     if (!ringing || System.currentTimeMillis() - started > MAX_RING_MS) {
                         stop(app)
                         return
                     }
-                    if (power?.isInteractive == true) {
-                        // Flip open: the main screen shows the call. Clear the cover once.
-                        if (shown) { cancel(app); shown = false }
-                    } else {
-                        post(app, frames[frame % frames.size])
-                        shown = true
-                        frame++
-                    }
+                    post(app, frames[frame % frames.size])
+                    frame++
                     main.postDelayed(this, STEP_MS)
                 }
             }

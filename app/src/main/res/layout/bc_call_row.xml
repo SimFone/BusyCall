@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A call-log row (Home): a green/red phone icon with an arrow, the name, then
-     "Ohio · to Office · 9:42". The row is the focus and click target (guide §2). -->
+<!-- A call-log row (Home, Blocked calls): a green/red phone icon with an arrow, the name with
+     the time beside it (never cut off, in its own shade; owner, 2026-12-16), then
+     "Ohio · to Office". The row is the focus and click target (guide §2). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -29,11 +30,26 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/bc_call_row_name"
-            style="@style/BcText"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:baselineAligned="true"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/bc_call_row_name"
+                style="@style/BcText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/bc_call_row_time"
+                style="@style/BcText.Time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/bc_call_row_line"

@@ -121,6 +121,8 @@ enum class PlaceProblem {
     ServiceNotRunning, NoNumber, InvalidAddress, PhoneBusy, Failed,
     /** An emergency number while the phone network is there: it must go out there (Emergency). */
     Emergency,
+    /** The phone's MDM (SimFone) doesn't allow calls to this number (MdmPolicy). */
+    NotAllowed,
 }
 
 sealed class PlaceResult {
@@ -328,6 +330,12 @@ interface Bridge {
 
     /** True when [dial] is an emergency number where the phone is (Android's list for the SIM's country). */
     fun isEmergencyNumber(ctx: android.content.Context, dial: String): Boolean
+
+    /**
+     * False when the phone's MDM (SimFone, MdmPolicy) doesn't allow calls to or from [address]
+     * (a typed number, `tel:` or `sip:` address). Emergency numbers and voicemail are always allowed.
+     */
+    fun mdmAllows(ctx: android.content.Context, address: String): Boolean
 
     /** The phone's cell connection right now. */
     fun cellState(ctx: android.content.Context): CellState

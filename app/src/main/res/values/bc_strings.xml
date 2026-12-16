@@ -31,7 +31,8 @@
     <string name="bc_time_just_now">just now</string>
     <!-- %1$d = minutes -->
     <string name="bc_time_minutes_ago">%1$d min ago</string>
-    <string name="bc_time_yesterday">yesterday</string>
+    <!-- A call yesterday, short to fit beside the name. %1$s = "9:42 AM". -->
+    <string name="bc_time_yesterday_at">Yest %1$s</string>
 
     <!-- A number's name and extension, e.g. "Office · 104". -->
     <string name="bc_number_title">%1$s · %2$s</string>
@@ -53,8 +54,8 @@
     <!-- Home, a number that can't connect (only those are listed). %1$s = "Office · 104". -->
     <string name="bc_home_trouble">%1$s can\'t connect</string>
     <string name="bc_home_trouble_retry">OK to try again</string>
-    <!-- A call row without a place. %1$s = "to Office", %2$s = "9:42". -->
-    <string name="bc_recent_line_short">%1$s · %2$s</string>
+    <!-- A call row's second line with where the number is from. %1$s = "Ohio", %2$s = "to Office". The time is beside the name. -->
+    <string name="bc_recent_row_line">%1$s · %2$s</string>
     <string name="bc_recent_missed">Missed</string>
     <string name="bc_recent_incoming">Incoming</string>
     <string name="bc_recent_outgoing">Outgoing</string>
@@ -340,18 +341,28 @@
     <string name="bc_reason_impossible">Fake number</string>
     <string name="bc_reason_contacts">Not in contacts</string>
     <string name="bc_reason_blocked">Blocked</string>
+    <!-- Why a call was blocked: the phone's device management (MDM) list doesn't allow the number. -->
+    <string name="bc_reason_mdm">Not allowed by your organization</string>
+    <!-- Calling a number the phone's device management (MDM) list doesn't allow. -->
+    <string name="bc_mdm_not_allowed">Your organization doesn\'t allow calls to this number.</string>
+    <!-- MDM consoles only (managed configuration titles). -->
+    <string name="bc_mdm_mode_title">Call filter: off, whitelist or blocklist</string>
+    <string name="bc_mdm_allowed_title">Allowed numbers (comma-separated, * for everyone)</string>
+    <string name="bc_mdm_blocked_title">Blocked numbers (comma-separated)</string>
+    <!-- Tag on a Dialer match the phone's device management (MDM) list doesn't allow. %1$s = the match. -->
+    <string name="bc_mdm_match_tag">Not allowed · %1$s</string>
     <string name="bc_menu_blocked">Blocked calls</string>
     <string name="bc_blocked_title">Blocked calls</string>
     <string name="bc_blocked_footer">OK: details · CALL: call back</string>
     <string name="bc_blocked_empty">No blocked calls.</string>
-    <!-- A blocked call. %1$s why, %2$s "to Office", %3$s when. -->
-    <string name="bc_blocked_line">%1$s · %2$s · %3$s</string>
-    <!-- A blocked call with where the number is from. %1$s why, %2$s "Ohio", %3$s "to Office", %4$s when. -->
-    <string name="bc_blocked_line_place">%1$s · %2$s · %3$s · %4$s</string>
+    <!-- A blocked call's second line. %1$s why, %2$s "to Office". The time is beside the name. -->
+    <string name="bc_blocked_line">%1$s · %2$s</string>
+    <!-- A blocked call with where the number is from. %1$s why, %2$s "Ohio", %3$s "to Office". -->
+    <string name="bc_blocked_line_place">%1$s · %2$s · %3$s</string>
     <string name="bc_blocked_unblock">Unblock</string>
     <string name="bc_blocked_details_title">Blocked call</string>
-    <!-- Blocked details, the line under the number. %1$s = "Spam · Ohio · to Office · 9:42". -->
-    <string name="bc_blocked_details_line">Blocked: %1$s</string>
+    <!-- Blocked details, the line under the number. %1$s = "Spam · Ohio · to Office", %2$s = "9:42 AM". -->
+    <string name="bc_blocked_details_line">Blocked: %1$s · %2$s</string>
     <string name="bc_blocked_unblock_sub">This caller always rings from now on</string>
     <string name="bc_blocked_unblocked">Unblocked. Calls from this number will ring.</string>
     <string name="bc_calllog_block">Block this number</string>

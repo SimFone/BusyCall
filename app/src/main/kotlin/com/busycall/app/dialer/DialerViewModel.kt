@@ -71,6 +71,13 @@ class DialerViewModel(private val bridge: Bridge = Bridges.current) {
         return DialTarget.Dial(number, number)
     }
 
+    /**
+     * Whether Options offers "Add to contacts" for the typed number: something is typed, it has a
+     * digit, and it isn't an emergency number. Not while transferring or adding a call.
+     */
+    fun canAddToContacts(isEmergency: Boolean, placingCall: Boolean): Boolean =
+        !placingCall && !isEmergency && number.any { it.isDigit() }
+
     companion object {
         const val MAX_LENGTH = 40
         private const val LOG_ENTRIES = 100

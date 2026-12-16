@@ -150,6 +150,18 @@ class CallsTest {
         assertEquals("100", vm.number)
     }
 
+    @Test fun `dialer offers Add to contacts only for a typed number it can save`() {
+        val vm = DialerViewModel(FakeBridge(numbers = mutableListOf(office)))
+        assertFalse(vm.canAddToContacts(isEmergency = false, placingCall = false)) // nothing typed
+        vm.setNumber("*#")
+        assertFalse(vm.canAddToContacts(isEmergency = false, placingCall = false)) // no digit
+        vm.setNumber("5550001111")
+        assertTrue(vm.canAddToContacts(isEmergency = false, placingCall = false))
+        assertFalse(vm.canAddToContacts(isEmergency = false, placingCall = true)) // transfer, add a call
+        vm.setNumber("911")
+        assertFalse(vm.canAddToContacts(isEmergency = true, placingCall = false))
+    }
+
     // ---- Call from (owner, 2026-11-20) ----
 
     @Test fun `call from choices put the default first and the SIM last`() {

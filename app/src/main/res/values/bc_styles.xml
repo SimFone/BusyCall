@@ -43,6 +43,12 @@
         <item name="android:textSize">@dimen/bc_text_meta</item>
     </style>
 
+    <!-- A call's time beside the name: body size, its own shade, never cut off. -->
+    <style name="BcText.Time">
+        <item name="android:textColor">@color/bc_text_time</item>
+        <item name="android:ellipsize">none</item>
+    </style>
+
     <style name="BcText.Section">
         <item name="android:textColor">@color/bc_text_muted</item>
         <item name="android:textSize">@dimen/bc_text_meta</item>

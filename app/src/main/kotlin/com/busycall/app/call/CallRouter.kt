@@ -119,7 +119,19 @@ object CallRouter {
      * when the call screen is already in front (BusyCall placed it itself).
      */
     @JvmStatic
-    fun onOutgoingCall(context: Context, callp: Long) {
+    fun onOutgoingCall(context: Context, callp: Long, bridge: Bridge = Bridges.current) {
+        // Backstop for calls BusyCall didn't place itself (another app, the phone's own keys):
+        // a number the phone's MDM doesn't allow is hung up at once (owner, 2026-12-16).
+        val call = bridge.calls().firstOrNull { it.id == callp }
+        if (call != null && !bridge.mdmAllows(context, call.peerUri)) {
+            bridge.hangup(context, callp)
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                android.widget.Toast.makeText(
+                    context, com.tutpro.baresip.R.string.bc_mdm_not_allowed, android.widget.Toast.LENGTH_LONG,
+                ).show()
+            }
+            return
+        }
         if (!shouldShowOutgoing(CallScreens.inCallInFront, Build.VERSION.SDK_INT >= 29 && !Settings.canDrawOverlays(context))) return
         // CLEAR_TOP: reuse the call screen BusyCall may have just opened itself, never a second one.
         val intent = Intent(context, InCallActivity::class.java)

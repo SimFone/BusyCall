@@ -2,8 +2,11 @@ package com.busycall.app.bridge
 
 import android.Manifest
 import android.app.Activity
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.RestrictionsManager
 import android.content.pm.PackageManager
 import android.os.Build
 import android.media.AudioManager
@@ -16,6 +19,7 @@ import android.telephony.PhoneStateListener
 import android.telephony.ServiceState
 import android.telephony.TelephonyManager
 import android.util.Log
+import androidx.core.content.ContextCompat
 import com.busycall.app.data.Prefs
 import com.tutpro.baresip.Account
 import com.tutpro.baresip.Api
@@ -53,6 +57,12 @@ object BaresipBridge : Bridge {
 
     private fun filterCall(aor: String, peerUri: String, callerName: String): Boolean {
         BaresipService.instance?.let { Prefs.init(it) }
+        // The MDM's list wins over the user's own settings (owner, 2026-12-16).
+        val ctx = BaresipService.instance
+        if (ctx != null && !mdmAllows(ctx, peerUri)) {
+            Prefs.setBlockReason(CallFilter.keyOf(peerUri), BlockReason.Mdm.key)
+            return true
+        }
         val mode = BlockMode.of(Prefs.blockMode(aor))
         if (mode == BlockMode.Off) return false
         val earlier = synchronized(BaresipService.blocked) {
@@ -200,7 +210,7 @@ object BaresipBridge : Bridge {
             RecentUi(
                 peerName = name,
                 peerUri = h.peerUri,
-                numberLabel = if (ua?.account?.isMobile == true) simLabel()
+                numberLabel = if (ua?.account?.isMobile == true || isSimAor(h.aor)) simLabel()
                     else ua?.account?.nickName?.ifEmpty { null } ?: SipAddress.parse(h.aor).user,
                 numberId = h.aor,
                 direction = if (incoming) CallDirection.In else CallDirection.Out,
@@ -501,6 +511,7 @@ object BaresipBridge : Bridge {
 
     override fun placeCall(activity: Activity, fromId: String?, dial: String, holdCallId: Long?): PlaceResult {
         if (!isRunning()) return PlaceResult.Failed(PlaceProblem.ServiceNotRunning)
+        if (!mdmAllows(activity, dial)) return PlaceResult.Failed(PlaceProblem.NotAllowed)
         if (fromId != null && fromId == sim()?.id) return placeSimCall(activity, dial)
         // Last guard: an emergency number goes out on a SIP number only with no cell service.
         if (isEmergencyNumber(activity, dial) && !Emergency.allowsVoip(cellState(activity), numbers())) {
@@ -590,6 +601,58 @@ object BaresipBridge : Bridge {
     }
 
     // ---- Emergency numbers ----
+
+    // ---- MDM call list (SimFone, MdmPolicy) ----
+
+    @Volatile
+    private var mdm: MdmPolicy? = null
+    private var mdmWatched = false
+
+    override fun mdmAllows(ctx: Context, address: String): Boolean {
+        val policy = mdmPolicy(ctx)
+        if (!policy.active || PeerName.isVoicemail(address)) return true
+        val number = PeerName.userPart(address)
+        if (number.isNotEmpty() && isEmergencyNumber(ctx, number)) return true
+        return policy.allows(address)
+    }
+
+    /** BusyCall's managed configuration, read once and again whenever the MDM changes it. */
+    private fun mdmPolicy(ctx: Context): MdmPolicy {
+        mdm?.let { return it }
+        val app = ctx.applicationContext
+        synchronized(this) {
+            mdm?.let { return it }
+            if (!mdmWatched) {
+                mdmWatched = true
+                ContextCompat.registerReceiver(
+                    app,
+                    object : BroadcastReceiver() {
+                        override fun onReceive(context: Context, intent: Intent) { mdm = null }
+                    },
+                    IntentFilter(Intent.ACTION_APPLICATION_RESTRICTIONS_CHANGED),
+                    ContextCompat.RECEIVER_EXPORTED, // a platform broadcast (guide §5)
+                )
+            }
+            val bundle = try {
+                (app.getSystemService(Context.RESTRICTIONS_SERVICE) as RestrictionsManager).applicationRestrictions
+            } catch (e: Exception) {
+                Bundle()
+            }
+            // Headwind stores "104" as an Int and "[a,b]" as a String array: read any of them as text.
+            fun text(key: String): String? = when (val v = bundle.get(key)) {
+                null -> null
+                is Array<*> -> v.joinToString(",")
+                else -> v.toString()
+            }
+            val policy = MdmPolicy.from(
+                text(MdmPolicy.KEY_MODE), text(MdmPolicy.KEY_ALLOWED), text(MdmPolicy.KEY_BLOCKED),
+            )
+            // Never the numbers themselves (AGENTS §10).
+            Log.d(TAG, "MDM call list: ${policy.mode}, ${policy.allowed.size} allowed, ${policy.blocked.size} blocked")
+            mdm = policy
+            return policy
+        }
+    }
 
     override fun isEmergencyNumber(ctx: Context, dial: String): Boolean =
         Emergency.isEmergency(dial) { number ->
@@ -690,6 +753,9 @@ object BaresipBridge : Bridge {
     /** "Voicemail" for the phone's voicemail call (`voicemail:`), which otherwise shows as "voicemail:". */
     private fun voicemailName(peerUri: String): String? =
         if (PeerName.isVoicemail(peerUri)) BaresipService.instance?.getString(com.tutpro.baresip.R.string.bc_voicemail) ?: "Voicemail" else null
+
+    /** Upstream's Phone (SIM) account, also while it's gone (SIM not ready yet after a reboot). */
+    private fun isSimAor(aor: String): Boolean = Utils.uriMatch(aor, "sip:mobile@pstn")
 
     /** "Phone (SIM)", from BusyCall's strings. */
     private fun simLabel(): String =
@@ -795,7 +861,7 @@ object BaresipBridge : Bridge {
             val ua = UserAgent.ofAor(b.aor)
             BlockedUi(
                 numberId = b.aor,
-                numberLabel = if (ua?.account?.isMobile == true) simLabel()
+                numberLabel = if (ua?.account?.isMobile == true || isSimAor(b.aor)) simLabel()
                     else ua?.account?.nickName?.ifEmpty { null } ?: SipAddress.parse(b.aor).user,
                 peerUri = b.peerUri,
                 peerName = PeerName.of(b.peerUri, contactIndex())

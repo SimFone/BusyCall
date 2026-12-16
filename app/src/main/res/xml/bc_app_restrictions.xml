@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BusyCall's managed configuration (bridge/MdmPolicy): who may call and be called, set by
+     SimFone MDM as Application settings for this package. Never shown to the user. -->
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction
+        android:key="call_filter_mode"
+        android:title="@string/bc_mdm_mode_title"
+        android:restrictionType="string"
+        android:defaultValue="off" />
+    <restriction
+        android:key="call_allowed_numbers"
+        android:title="@string/bc_mdm_allowed_title"
+        android:restrictionType="string" />
+    <restriction
+        android:key="call_blocked_numbers"
+        android:title="@string/bc_mdm_blocked_title"
+        android:restrictionType="string" />
+</restrictions>

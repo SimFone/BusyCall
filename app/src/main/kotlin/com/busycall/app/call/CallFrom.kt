@@ -85,6 +85,11 @@ object Calling {
             emergency(activity, dial, onPlaced, onProblem)
             return
         }
+        // Before Call from…: no point picking a number for a call the MDM refuses.
+        if (!Bridges.current.mdmAllows(activity, dial)) {
+            onProblem(activity.getString(R.string.bc_mdm_not_allowed))
+            return
+        }
         val hasTelephony = activity.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
         val choices = CallFromDecision.choices(Bridges.current, hasTelephony)
         when (val step = CallFromDecision.decide(held, choices, callBackFrom)) {
@@ -180,5 +185,6 @@ object Calling {
         PlaceProblem.PhoneBusy -> R.string.bc_dialer_phone_busy
         PlaceProblem.Failed -> R.string.bc_dialer_failed
         PlaceProblem.Emergency -> R.string.bc_emergency_phone_network
+        PlaceProblem.NotAllowed -> R.string.bc_mdm_not_allowed
     }
 }

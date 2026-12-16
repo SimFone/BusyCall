@@ -13,6 +13,7 @@ import android.content.Intent
 import android.widget.Toast
 import com.busycall.app.bridge.Bridges
 import com.busycall.app.bridge.EmergencyRoute
+import com.busycall.app.calllog.ContactActions
 import com.busycall.app.bridge.PlaceResult
 import com.busycall.app.call.Calling
 import com.busycall.app.call.InCallActivity
@@ -60,6 +61,7 @@ class DialerActivity : FlipBaseActivity() {
     private var holdCallId: Long? = null
     /** "Transfer to": OK/CALL sends that call to the number instead of calling. */
     private var transferCallId: Long? = null
+    private var addingContact = false
     private lateinit var callButton: TextView
     private lateinit var emergencyHint: TextView
 
@@ -87,6 +89,19 @@ class DialerActivity : FlipBaseActivity() {
         intent.getStringExtra(EXTRA_NUMBER)?.let { viewModel.setNumber(it) }
         render()
         number.post { if (currentFocus == null) number.requestFocus() }
+        rebuildMatcher()
+    }
+
+    /** Back from Add to contacts: re-read contacts so the new name shows as a match. */
+    override fun onResume() {
+        super.onResume()
+        if (addingContact) {
+            addingContact = false
+            rebuildMatcher()
+        }
+    }
+
+    private fun rebuildMatcher() {
         worker.execute {
             val built = viewModel.buildMatcher()
             matcher = built
@@ -101,9 +116,19 @@ class DialerActivity : FlipBaseActivity() {
     }
 
     /** Options holds only what isn't on screen (owner, 2026-11-20). */
-    override fun optionsItems(): List<MenuItem> = listOf(
-        MenuItem(getString(R.string.bc_dialer_clear)) { viewModel.setNumber(""); render() },
-    )
+    override fun optionsItems(): List<MenuItem> = buildList {
+        val typed = viewModel.number
+        val emergency = typed.isNotEmpty() && Bridges.current.isEmergencyNumber(this@DialerActivity, typed)
+        val placingCall = transferCallId != null || intent.getBooleanExtra(EXTRA_ADD_CALL, false)
+        if (viewModel.canAddToContacts(emergency, placingCall)) {
+            // Owner, 2026-12-16: save the typed number without calling it first.
+            add(MenuItem(getString(R.string.bc_details_add_contact)) {
+                addingContact = true
+                ContactActions.addNumberToContacts(this@DialerActivity, typed)
+            })
+        }
+        add(MenuItem(getString(R.string.bc_dialer_clear)) { viewModel.setNumber(""); render() })
+    }
 
     override fun onDigitDown(char: Char) {
         if (holdTimer.press(char)) handler.postDelayed(holdFired, holdTimer.holdMs)
@@ -215,8 +240,12 @@ class DialerActivity : FlipBaseActivity() {
         Rows.fill(matchList, matches) { row, title, subtitle, _, m ->
             title.text = underline(m.name, m.nameHighlight)
             title.visibility = View.VISIBLE
-            val prefix = if (m.label.isEmpty()) "" else getString(R.string.bc_match_label_prefix, m.label)
-            subtitle.text = underline(prefix + m.display, m.numberHighlight?.let { it.first + prefix.length..it.last + prefix.length })
+            val labelPrefix = if (m.label.isEmpty()) "" else getString(R.string.bc_match_label_prefix, m.label)
+            // The phone's MDM list doesn't allow this one: say so before it's called.
+            val line = labelPrefix + m.display
+            val shown = if (Bridges.current.mdmAllows(this, m.uri)) line else getString(R.string.bc_mdm_match_tag, line)
+            val prefix = shown.substring(0, shown.length - line.length) + labelPrefix
+            subtitle.text = underline(shown, m.numberHighlight?.let { it.first + prefix.length..it.last + prefix.length })
             subtitle.visibility = View.VISIBLE
             row.setTag(R.id.bc_dialer_matches, m)
             row.setOnClickListener { call(m, held = false) }

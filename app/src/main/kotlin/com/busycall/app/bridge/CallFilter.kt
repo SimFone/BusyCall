@@ -15,7 +15,9 @@ enum class BlockMode(val key: String) {
 
 /** Why a call was blocked, shown in Blocked calls. */
 enum class BlockReason(val key: String) {
-    Spam("spam"), Hidden("hidden"), YourList("list"), Impossible("impossible"), NotInContacts("contacts");
+    Spam("spam"), Hidden("hidden"), YourList("list"), Impossible("impossible"), NotInContacts("contacts"),
+    /** The phone's MDM (SimFone) doesn't allow this number (MdmPolicy). */
+    Mdm("mdm");
 
     companion object {
         fun of(key: String?): BlockReason? = values().firstOrNull { it.key == key }

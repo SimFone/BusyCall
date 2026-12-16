@@ -10,8 +10,9 @@ sealed class TimeLabel {
     data class MinutesAgo(val minutes: Int) : TimeLabel()
     /** Earlier today: show the clock time. */
     data class Today(val millis: Long) : TimeLabel()
-    object Yesterday : TimeLabel()
-    /** Older: show the date. */
+    /** Yesterday: "Yest 9:42". */
+    data class Yesterday(val millis: Long) : TimeLabel()
+    /** Older: show the short date, "Dec 14". */
     data class OnDate(val millis: Long) : TimeLabel()
 }
 
@@ -25,7 +26,7 @@ object TimeText {
         val today = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalDate()
         return when (day) {
             today -> TimeLabel.Today(millis)
-            today.minusDays(1) -> TimeLabel.Yesterday
+            today.minusDays(1) -> TimeLabel.Yesterday(millis)
             else -> TimeLabel.OnDate(millis)
         }
     }

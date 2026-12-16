@@ -49,6 +49,7 @@ object Words {
             com.busycall.app.bridge.BlockReason.YourList -> R.string.bc_reason_list
             com.busycall.app.bridge.BlockReason.Impossible -> R.string.bc_reason_impossible
             com.busycall.app.bridge.BlockReason.NotInContacts -> R.string.bc_reason_contacts
+            com.busycall.app.bridge.BlockReason.Mdm -> R.string.bc_reason_mdm
             null -> R.string.bc_reason_blocked
         }
     )
@@ -78,8 +79,12 @@ object Words {
         TimeLabel.JustNow -> ctx.getString(R.string.bc_time_just_now)
         is TimeLabel.MinutesAgo -> ctx.getString(R.string.bc_time_minutes_ago, label.minutes)
         is TimeLabel.Today -> DateFormat.getTimeFormat(ctx).format(Date(label.millis))
-        TimeLabel.Yesterday -> ctx.getString(R.string.bc_time_yesterday)
-        is TimeLabel.OnDate -> DateFormat.getDateFormat(ctx).format(Date(label.millis))
+        is TimeLabel.Yesterday ->
+            ctx.getString(R.string.bc_time_yesterday_at, DateFormat.getTimeFormat(ctx).format(Date(label.millis)))
+        is TimeLabel.OnDate -> DateFormat.format(
+            DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), "MMMd"),
+            label.millis,
+        ).toString()
     }
 
     /** Puts a coloured status dot at the start of [view]. */

@@ -114,6 +114,9 @@ class FakeBridge(
     var emergencyPlaced = mutableListOf<String>()
     override fun isEmergencyNumber(ctx: android.content.Context, dial: String) =
         com.busycall.app.bridge.Emergency.isEmergency(dial) { it in emergencyNumbers }
+    var mdm = com.busycall.app.bridge.MdmPolicy()
+    override fun mdmAllows(ctx: android.content.Context, address: String) =
+        !mdm.active || com.busycall.app.bridge.PeerName.isVoicemail(address) || isEmergencyNumber(ctx, address) || mdm.allows(address)
     override fun cellState(ctx: android.content.Context) = cell
     override fun placeEmergencyCall(activity: Activity, dial: String): Boolean {
         if (!defaultPhoneApp) return false

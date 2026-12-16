@@ -19,8 +19,10 @@ Menus and confirmations are `AlertDialog`s drawn as a rounded dark card with an 
 ## S1 Home (`home/HomeActivity`) — launcher, and the call log
 Home **is** the call log (owner, 2026-11-20); there is no separate Call log screen.
 - **Shows:** every call (the newest 200), newest first. Each row (min 52 dp): a **phone icon with
-  an arrow**, green ↙ incoming, green ↗ outgoing, red ↙ missed (the name is red too); the name;
-  `Ohio · to Office · 9:42` (where the number is from, which of your numbers, when). "No calls
+  an arrow**, green ↙ incoming, green ↗ outgoing, red ↙ missed (the name is red too); the name
+  with **the time beside it** on the right, in a softer gray, never cut off (`9:42 AM`, `5 min ago`,
+  `Yest 9:42 AM`, `Dec 14`; owner, 2026-12-16); then `Ohio · to Office` (where the number is
+  from, which of your numbers). "No calls
   yet. Type a number to call." when empty.
 - **Above the log, only when needed:** a red row for each number that **can't connect**
   ("Office · 104 can't connect" / the reason in plain words, or "OK to try again"): OK opens Edit
@@ -161,7 +163,12 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   skips the picker and ★: the phone network (BusyCall's call screen when it is the phone's
   dialer, else the phone's dialer with the number filled in), or at once over that VoIP number.
   Transfer to an emergency number is refused; "Add a call" to one follows the same rule.
-- **Options:** Clear number.
+- **Not allowed by the phone's MDM** (SimFone, `docs/MDM.md`): a match the list refuses reads
+  `Not allowed · Mobile · +15550198`; calling it (or a typed number it refuses) shows "Your
+  organization doesn't allow calls to this number." before Call from…. Emergency numbers and
+  voicemail always go through.
+- **Options:** Add to contacts (a typed number with a digit; not an emergency number, not while
+  transferring or adding a call; New contact / Existing contact, owner 2026-12-16) · Clear number.
 
 ## S3 Contacts (`contacts/ContactsActivity`)
 - **Shows:** the phone's contacts with a number, by name: `Name` / `Mobile · +15550198 · +1 more`.
@@ -186,9 +193,11 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   Options › Allow contacts".
 
 ## Blocked calls (`blocking/BlockedActivity`) — Home › Options › Blocked calls
-- **Shows:** each blocked call, newest first: name/number / `reason · Ohio · to <number> · <time>`
+- **Shows:** each blocked call, newest first, in Home's row: name/number with the time beside it /
+  `reason · Ohio · to <number>`
   (where the number is from, when known)
-  (Spam, Hidden number, Fake number, Your blocked list, Not in contacts). "No blocked calls." when empty.
+  (Spam, Hidden number, Fake number, Your blocked list, Not in contacts, Not allowed by your
+  organization). "No blocked calls." when empty.
 - **OK:** Unblock (this caller always rings from now on) · Call back · Delete.
 - A blocked call doesn't ring, isn't a missed call, and has no notification (upstream may show a
   short "blocked" toast).
@@ -201,6 +210,10 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   (green, focused), **Decline** (red); hint "CALL answers · END declines · BACK silences".
 - **Keys:** CALL / headset = answer → S5. END = decline, then the system's own END action.
   Outer END = decline. BACK = silence the ringer only.
+- **Outer display (Kyocera):** "Anna Becker · Office", scrolling, for as long as the call rings,
+  whatever the main screen is doing (this screen turns it on even under a closed flip).
+- A caller the phone's MDM list refuses (SimFone, `docs/MDM.md`) never rings: it goes to Blocked
+  calls as "Not allowed by your organization".
 - Closes itself if the call stops ringing (cancelled → Recent shows it missed; answered elsewhere → S5).
 - **Softkey:** "Home" (the phone's home screen; the call keeps ringing). No Options menu.
 

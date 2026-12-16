@@ -192,7 +192,7 @@ class ViewModelsTest {
         assertEquals(TimeLabel.MinutesAgo(59), TimeText.label(now - 59 * 60_000, now, zone))
         val morning = now - 3 * 3_600_000
         assertEquals(TimeLabel.Today(morning), TimeText.label(morning, now, zone))
-        assertEquals(TimeLabel.Yesterday, TimeText.label(now - 20 * 3_600_000, now, zone))
+        assertEquals(TimeLabel.Yesterday(now - 20 * 3_600_000), TimeText.label(now - 20 * 3_600_000, now, zone))
         val old = now - 5L * 24 * 3_600_000
         assertEquals(TimeLabel.OnDate(old), TimeText.label(old, now, zone))
     }

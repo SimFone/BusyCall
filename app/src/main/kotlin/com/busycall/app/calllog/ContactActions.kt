@@ -18,12 +18,14 @@ object ContactActions {
     /** The number to put in a contact: `+13782343189` or `3782343189`. */
     fun numberOf(peerUri: String): String = PeerName.phoneNumber(peerUri) ?: PeerName.userPart(peerUri)
 
-    fun addToContacts(activity: Activity, peerUri: String) {
+    fun addToContacts(activity: Activity, peerUri: String) = addNumberToContacts(activity, numberOf(peerUri))
+
+    /** Add [number] (as typed, e.g. in the Dialer) to a new or existing contact. */
+    fun addNumberToContacts(activity: Activity, number: String) {
         if (!Bridges.current.hasContactsPermission(activity)) {
             Toast.makeText(activity, R.string.bc_contacts_off, Toast.LENGTH_LONG).show()
             return
         }
-        val number = numberOf(peerUri)
         Menus.show(
             activity, activity.getString(R.string.bc_details_add_contact),
             listOf(
