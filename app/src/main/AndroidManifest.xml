@@ -79,6 +79,11 @@
         tools:remove="android:appComponentFactory"
         tools:targetApi="33">
 
+        <!-- BusyCall: managed configuration from SimFone MDM (bridge/MdmPolicy). -->
+        <meta-data
+            android:name="android.content.APP_RESTRICTIONS"
+            android:resource="@xml/bc_app_restrictions" />
+
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|keyboardHidden|screenSize"
