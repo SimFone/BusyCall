@@ -40,6 +40,48 @@ the keys. Still to test: incoming calls, CALL/END (S2), idle re-registration (S3
 Android 7 support is out of scope for now; the notes above stay as the starting
 point if it comes back.
 
+### Android 7 with VoIP off: phone (SIM) calls and blocking only (analysis, 2026-12-17)
+
+Asked by the owner: basic calling and call blocking on Android 7 (E4610); VoIP may be off there.
+Measured, not guessed: the build at `minSdk 24` with lint `NewApi`/`InlinedApi` only, plus a read
+of the SIM call path. Nothing below is built yet.
+
+**The path already exists, minus the native library.** SIM calls run through upstream's
+`InCallService` → `BaresipService.handleExternalCall` on a *virtual* Mobile account
+(`Account(0L, "sip:mobile@pstn")`, no native handle). The call log (`CallHistory`), blocked
+calls (`Blocked`, `BlockRule`) and BusyCall's `CallFilter` / `BlockScreeningService` are plain
+Kotlin. Android 7 has everything they need: default dialer (`TelecomManager`, API 23),
+`InCallService` (23), `CallScreeningService` (24; on 24–28 Android calls it only for the default
+dialer, which BusyCall is in this mode).
+
+**What stops it today, in order:**
+
+| # | Blocker | Fix | Where |
+|---|---|---|---|
+| 1 | `libbaresip.so` links AAudio (API 26): `System.loadLibrary` throws at app start, so the app dies before any screen | Don't load it below API 26; VoIP off there | `BaresipApp` (upstream, ~3 lines) |
+| 2 | `BaresipService` assumes the library: `baresipStart` thread, `registerPhoneAccount` (self-managed, 26), `isNativeReady` | A "no VoIP" start: skip those, still add the virtual Mobile account | `BaresipService` (upstream, ~15 lines) |
+| 3 | `isNativeReady` also gates **saving** `CallHistory`, `Blocked`, `BlockRule`, `Message`: without native, SIM calls and blocks would never be saved | A separate "storage ready" flag, true once files are read | 4 upstream files, 1 line each |
+| 4 | 61 newer-API calls in upstream: 24 `NotificationChannel`, 8 `RoleManager` (already behind `hasRole`), `VibrationEffect`, `ImageDecoder` (28), USSD callback, `Connection` 25/26, `setShowWhenLocked`/`setTurnScreenOn` (27) in MainActivity | `SDK_INT` guards; most are one-liners, channels need one guarded block | `BaresipService`, `ConnectionService`, `MainActivity`, `Utils` |
+| 5 | `org.fossify:mmslib` declares `minSdk 26` | `tools:overrideLibrary`, and never reach MMS below 26 (BusyCall sends texts through the default SMS app) | Manifest (1 line) |
+| 6 | BusyCall: 35 `java.time` uses (call times, business hours), `startForegroundService` (26), `clearPrimaryClip` (28) | Core library desugaring (1 Gradle setting + 1 dependency); 2 guards | `gradle/`, `bridge/`, `numbers/` |
+| 7 | BusyCall's SIP screens (Numbers, setup codes, Call from… SIP rows) would offer VoIP that can't run | `Bridge.voipAvailable()`; hide SIP rows and "Add a number" below 26, Phone (SIM) is the only number | `bridge/`, Numbers, Dialer |
+
+**Unknowns to test on the E4610 first** (a half-day spike before any of the above):
+- Kyocera Android 7 lets a third-party app become the default dialer, and its CALL/END keys still
+  reach it.
+- Who rings: `IN_CALL_SERVICE_RINGING` may not apply on 7, so Android's Telecom may ring itself.
+  Blocking still works (the screening service rejects before ringing), but the per-number Silent
+  switch and business hours (`RingRule`) may not silence SIM calls there.
+- Emergency calls placed through `TelecomManager.placeCall` as default dialer (S7 step 4).
+
+**Size:** about 100–150 changed lines in upstream files, every one marked `// BusyCall` and
+listed in UPSTREAM.md (merges get noisier, not harder), plus ~30 lines of ours. Roughly 3–5 days
+with the hardware tests. VoIP on Android 7 is the separate, much larger change in the table
+above (OpenSL ES audio and a non-Telecom SIP call path).
+
+**Needs the owner's say-so:** this reverses the 2026-11-04 decision (`minSdk 28`) and changes
+AGENTS.md §6 (Phone (SIM) is the only number below Android 8) and PLAN §4.1.
+
 ## S7 — BusyCall as the phone's dialer (E4810, Android 9)
 _Built 2026-11-20, not tested yet._ Settings › Use for phone (SIM) calls. Record:
 1. Android's prompt appears; BusyCall becomes the default dialer.
