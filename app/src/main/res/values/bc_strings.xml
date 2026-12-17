@@ -47,6 +47,8 @@
 
     <!-- Footer hint on Home. -->
     <string name="bc_home_hint">OK: details · CALL: call back</string>
+    <!-- Touch phones only (no number keys): the button on Home that opens the Dialer. -->
+    <string name="bc_home_new_call">New call</string>
     <string name="bc_home_starting">Starting the phone service…</string>
     <string name="bc_home_permissions_denied">BusyCall needs the microphone (and notifications) to make and receive calls. Press Retry to allow them.</string>
     <string name="bc_home_no_numbers">No numbers yet</string>
@@ -236,6 +238,10 @@
     <string name="bc_call_hold">Hold</string>
     <string name="bc_call_resume">Resume</string>
     <string name="bc_call_end">End call</string>
+    <!-- Touch phones only: shows the dial pad in a call, for keypad tones (voicemail PINs, menus). -->
+    <string name="bc_call_keypad">Keypad</string>
+    <!-- Touch phones only: hides the in-call dial pad and brings back the ring. -->
+    <string name="bc_call_keypad_hide">Hide keypad</string>
     <!-- Short label on the red key in the middle of the in-call ring. -->
     <string name="bc_call_end_short">End</string>
     <!-- The centre key while calling the park number: OK parks the held caller. -->
@@ -296,6 +302,9 @@
     <string name="bc_dialer_from_menu">Call from…</string>
     <string name="bc_dialer_call">Call</string>
     <string name="bc_dialer_clear">Clear number</string>
+    <!-- Touch phones only: the key beside the number that deletes its last digit (hold: all). Shown as ⌫. -->
+    <string name="bc_dialer_delete">Delete digit</string>
+    <string name="bc_dialer_delete_symbol" translatable="false">⌫</string>
     <!-- OK/CALL short = Call from…, held = the ★ number. -->
     <string name="bc_dialer_footer">OK: call from… · hold: ★</string>
     <string name="bc_dialer_type_number">Type a number first.</string>

@@ -19,6 +19,7 @@ import com.busycall.app.call.Calling
 import com.busycall.app.call.InCallActivity
 import com.busycall.app.keys.HoldTimer
 import com.busycall.app.keys.LogicalKey
+import com.busycall.app.ui.DialPad
 import com.busycall.app.ui.FlipBaseActivity
 import com.busycall.app.ui.MenuItem
 import com.busycall.app.ui.Rows
@@ -37,6 +38,9 @@ import java.util.concurrent.Executors
  * Under the number, up to 3 contacts whose number contains the digits or whose name the keys
  * spell (PLAN §3.3), the matched part underlined. ▼ moves into them; OK or CALL on one calls it.
  * The index is built once and queried off the main thread.
+ *
+ * On a phone with no number keys, the on-screen pad types instead (hold 0 for `+`), and ⌫ beside
+ * the number deletes a digit (hold: all of it).
  */
 class DialerActivity : FlipBaseActivity() {
 
@@ -86,6 +90,12 @@ class DialerActivity : FlipBaseActivity() {
         emergencyHint = findViewById(R.id.bc_dialer_emergency)
         callButton.paint.isFakeBoldText = true
         callButton.setOnClickListener { call(null, held = false) }
+        DialPad.attach(findViewById(R.id.bc_dialer_pad), onKey = ::typed, onPlus = { typed('+') })
+        if (DialPad.wanted(this)) findViewById<TextView>(R.id.bc_dialer_delete).apply {
+            visibility = View.VISIBLE
+            setOnClickListener { if (viewModel.delete()) render() }
+            setOnLongClickListener { viewModel.setNumber(""); render(); true }
+        }
         intent.getStringExtra(EXTRA_NUMBER)?.let { viewModel.setNumber(it) }
         render()
         number.post { if (currentFocus == null) number.requestFocus() }
@@ -143,6 +153,13 @@ class DialerActivity : FlipBaseActivity() {
     override fun onDigit(char: Char) {
         handler.removeCallbacks(holdFired)
         holdTimer.release(char)?.let { viewModel.type(it) }
+        error.visibility = View.GONE
+        render()
+    }
+
+    /** A key of the on-screen pad. */
+    private fun typed(char: Char) {
+        viewModel.type(char)
         error.visibility = View.GONE
         render()
     }

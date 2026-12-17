@@ -18,6 +18,8 @@ Menus and confirmations are `AlertDialog`s drawn as a rounded dark card with an 
 
 ## S1 Home (`home/HomeActivity`) — launcher, and the call log
 Home **is** the call log (owner, 2026-11-20); there is no separate Call log screen.
+- **Touch-only phones** (no number keys): a green full-width **New call** button above the footer
+  opens the Dialer, since there are no digits to start one with. Never on a keypad phone.
 - **Shows:** every call (the newest 200), newest first. Each row (min 52 dp): a **phone icon with
   an arrow**, green ↙ incoming, green ↗ outgoing, red ↙ missed (the name is red too); the name
   with **the time beside it** on the right, in a softer gray, never cut off (`9:42 AM`, `5 min ago`,
@@ -151,6 +153,9 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **Shows:** Number or name (a display: keys type into it, no keyboard; focused), up to 3
   **matches** under it, **Call** (green). No Call-from row (owner, 2026-11-20). Title "Add a call"
   when opened from a call's ▼ + Call.
+- **Touch-only phones** (`ui/DialPad`): a **⌫** beside the number (tap: delete a digit; hold:
+  clear), and a 3×4 **dial pad** between the matches and Call, each key with its letters
+  (2 ABC … 9 WXYZ, 0 +). Hold 0 types `+`. Keypad phones never draw either.
 - **Keys:** digits type; hold 0 = `+`; Clear/BACK deletes one digit, leaves when empty.
   **OK or CALL, short press → Call from… picker** (SIP numbers with status, ★ first, Phone (SIM)
   last; tip "hold OK or CALL to call from ★"); **held (700 ms) → calls from ★ at once**. With
@@ -261,4 +266,7 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   Tapping it opens In call; **Accept** ends this call and calls the target on the same number (the
   MDM list is checked first: refused, the call stays and a toast says why); Deny keeps the call.
 - If a placed call never appears within 10 s: "The call didn't start…" and the screen closes.
+- **Touch-only phones:** a full-width **Keypad** button under the ring swaps the ring for the 3×4
+  dial pad (each tap sends its tone). While the pad shows, the bar reads **Hide keypad** and a red
+  **End call** beside it, so the call can always be ended (AGENTS §0 rule 5).
 - **Softkey:** "Home" (the phone's home screen; the call carries on). No Options menu.

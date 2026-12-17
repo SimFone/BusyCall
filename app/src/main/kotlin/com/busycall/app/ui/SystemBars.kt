@@ -43,8 +43,8 @@ object SystemBars {
             android.util.Log.i("BusyCall", "Keypad phone: $it (config keyboard ${activity.resources.configuration.keyboard})")
         }
 
-    // Checked once per process: the keys don't change.
-    @Volatile private var keypad: Boolean? = null
+    // Checked once per process: the keys don't change. Tests reset it between phone shapes.
+    @Volatile internal var keypad: Boolean? = null
 
     @Suppress("DEPRECATION")
     private const val LEGACY_FLAGS =

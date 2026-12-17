@@ -24,6 +24,7 @@ import com.busycall.app.dialer.DialerActivity
 import com.busycall.app.home.HomeActivity
 import com.busycall.app.numbers.NumbersActivity
 import com.busycall.app.settings.SettingsActivity
+import com.busycall.app.ui.SystemBars
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -39,10 +40,10 @@ import java.time.Duration
 import kotlin.reflect.KClass
 
 /** A Kyocera-style flip: 240×320 mdpi, number keys and a D-pad. */
-private const val KEYPAD = "w240dp-h320dp-port-mdpi-keyshidden-12key-dpad"
+internal const val KEYPAD = "w240dp-h320dp-port-mdpi-keyshidden-12key-dpad"
 
 /** A touch-only phone: no number keys, so the on-screen dial pad shows. */
-private const val TOUCH = "w360dp-h640dp-port-hdpi-finger-nokeys-nonav"
+internal const val TOUCH = "w360dp-h640dp-port-hdpi-finger-nokeys-nonav"
 
 /**
  * Renders BusyCall's real screens from FakeBridge data into app/build/screenshots/
@@ -70,7 +71,7 @@ class ScreensTest {
         contacts += ContactUi("Maria Lopez", listOf(ContactNumberUi("Mobile", "tel:+15550123", "+15550123")))
     }
 
-    @Before fun setUp() { Bridges.override = bridge }
+    @Before fun setUp() { Bridges.override = bridge; SystemBars.keypad = null }
     @After fun tearDown() { Bridges.override = null }
 
     @Test fun keypadScreens() = renderAll("")
@@ -86,6 +87,9 @@ class ScreensTest {
         shoot("touch-dialer", DialerActivity::class, Intent().putExtra(DialerActivity.EXTRA_NUMBER, "266"))
         ringing(); shoot("touch-incoming", IncomingCallActivity::class, callIntent())
         talking(); shoot("touch-in-call", InCallActivity::class, callIntent())
+        shoot("touch-in-call-keypad", InCallActivity::class, callIntent()) {
+            it.findViewById<android.view.View>(com.tutpro.baresip.R.id.bc_call_keypad).performClick()
+        }
     }
 
     private fun renderAll(suffix: String) {
@@ -109,11 +113,13 @@ class ScreensTest {
 
     private fun callIntent() = Intent().putExtra(CallRouter.EXTRA_CALL_ID, CALL_ID)
 
-    private fun <T : Activity> shoot(name: String, screen: KClass<T>, extras: Intent = Intent()) {
+    private fun <T : Activity> shoot(name: String, screen: KClass<T>, extras: Intent = Intent(), before: (T) -> Unit = {}) {
         val intent = Intent(RuntimeEnvironment.getApplication(), screen.java).putExtras(extras)
         val controller = Robolectric.buildActivity(screen.java, intent).setup()
         // Dialer matching runs on a background thread, then posts to the main looper.
         repeat(5) { Thread.sleep(100); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100)) }
+        before(controller.get())
+        shadowOf(Looper.getMainLooper()).idle()
         val root = controller.get().window.decorView
         val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
         root.draw(Canvas(bitmap))

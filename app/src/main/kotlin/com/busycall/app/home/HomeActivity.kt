@@ -29,6 +29,7 @@ import com.busycall.app.numbers.NumberSetupActivity
 import com.busycall.app.numbers.NumbersActivity
 import com.busycall.app.settings.SettingsActivity
 import com.busycall.app.ui.EndKeySetup
+import com.busycall.app.ui.DialPad
 import com.busycall.app.ui.FlipBaseActivity
 import com.busycall.app.ui.RowList
 import com.busycall.app.ui.MenuItem
@@ -88,6 +89,11 @@ class HomeActivity : FlipBaseActivity() {
             bind = ::bindRow,
             onClick = ::open,
         )
+        if (DialPad.wanted(this)) findViewById<TextView>(R.id.bc_home_new_call).apply {
+            paint.isFakeBoldText = true
+            visibility = View.VISIBLE
+            setOnClickListener { startActivity(Intent(this@HomeActivity, DialerActivity::class.java)) }
+        }
         retry.setOnClickListener {
             viewModel.permissionsDenied = false
             Bridges.current.startService(this)

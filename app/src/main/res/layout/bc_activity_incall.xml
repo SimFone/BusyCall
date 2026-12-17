@@ -63,6 +63,7 @@
     </LinearLayout>
 
     <FrameLayout
+        android:id="@+id/bc_call_ring"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
@@ -117,6 +118,49 @@
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>
+
+    <!-- Touch phones only (ui/DialPad): the pad for keypad tones, in place of the ring. -->
+    <LinearLayout
+        android:id="@+id/bc_call_pad"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="bottom"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/bc_gutter"
+        android:paddingEnd="@dimen/bc_gutter"
+        android:visibility="gone" />
+
+    <!-- Touch phones only: Keypad shows the pad; while it shows, Hide keypad and a red End
+         (the ring's End is hidden with the ring, and a call can always be ended: AGENTS §0). -->
+    <LinearLayout
+        android:id="@+id/bc_call_pad_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/bc_gutter"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/bc_call_keypad"
+            style="@style/BcButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="@string/bc_call_keypad" />
+
+        <TextView
+            android:id="@+id/bc_call_pad_end"
+            style="@style/BcButton.End"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/bc_gutter"
+            android:layout_weight="1"
+            android:minHeight="48dp"
+            android:text="@string/bc_call_end"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <include layout="@layout/bc_footer" />
 </LinearLayout>

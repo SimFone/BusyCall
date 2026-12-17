@@ -99,6 +99,14 @@
         <item name="android:textColor">@color/bc_text_on_bar</item>
     </style>
 
+    <!-- On-screen dial pad key (ui/DialPad, touch-only phones): a digit over its letters. -->
+    <style name="BcButton.PadKey">
+        <item name="android:textSize">@dimen/bc_pad_digit</item>
+        <item name="android:minHeight">@dimen/bc_pad_key_height</item>
+        <item name="android:lineSpacingMultiplier">0.9</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
     <!-- In-call D-pad ring (bc_activity_incall): three rows of three cells. -->
     <style name="BcRingRow">
         <item name="android:layout_width">match_parent</item>
