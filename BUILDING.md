@@ -62,3 +62,23 @@ libraries instead of downloading.
 
 To download from somewhere other than GitHub releases, set
 `busycall.nativeLibsUrl=<url of distribution.zip>` in `gradle.properties`.
+
+## Version numbers
+
+Set them in `app/build.gradle.kts`, inside `defaultConfig { … }`:
+
+```
+versionCode = 582      // a whole number: raise it by 1 for every build you hand out
+versionName = "0.1.1"  // the text people see
+```
+
+Then press **Sync Now** and build. Android Studio's **Project Structure › Default Config**
+shows these fields empty: the file sets them inside `configure<ApplicationExtension> { … }`
+(upstream's style), which that dialog can't read. Don't type them there, edit the file.
+
+`versionCode` may only go up: a phone refuses an APK with a lower code than the one installed,
+unless BusyCall is uninstalled first, which loses its settings. To see what a phone has:
+
+```
+adb shell dumpsys package com.busycall.app | grep version
+```

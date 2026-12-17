@@ -9,7 +9,7 @@ This repo is built on [juha-h/baresip-studio](https://github.com/juha-h/baresip-
 | | |
 |---|---|
 | Upstream repo | https://github.com/juha-h/baresip-studio |
-| Upstream version | `94.1.5` (`app/build.gradle.kts` `versionName`) |
+| Upstream version | `94.1.5` (upstream's `versionName`; BusyCall's own is in `app/build.gradle.kts`) |
 | Upstream commit | `6db813f10740ca835d8f7fbdca9c837315974a6e` ("Submodule update", 2026-11-03) |
 | Native libraries | `libbaresip-android` submodule → https://github.com/juha-h/libbaresip-android (`master`, pinned at `bf8448d`). Built by `.github/workflows/native-libs.yml` and published as release `native-libs-<version>` (`native-libs.properties`); the build downloads it into `distribution/` |
 
@@ -42,6 +42,7 @@ upstream PR if one was offered. Keep each change as small as possible.
 | `app/src/main/res/values/strings.xml` | `app_name` `baresip` → `BusyCall` | Launcher, notification and phone-account name. The other "baresip" strings credit the library and stay. Untranslatable, so no translation files change. | No (fork-only) |
 | `app/src/main/kotlin/com/tutpro/baresip/BaresipService.kt` | The status notification's `setSmallIcon` (2 lines) uses `R.drawable.bc_ic_notification`; the two Telecom `PhoneAccount` icons use `R.mipmap.bc_ic_launcher`. 4 lines, each marked `// BusyCall` | Owner, 2026-12-16: no baresip symbols left. The status bar showed baresip's "b" logo, and Android's calling-accounts list showed baresip's launcher icon. | No (fork-only) |
 | `app/src/main/res/values/strings.xml` | `no_calls` (English only) "baresip needs…" → "Allow the \"Microphone\" permission for voice calls." | Owner, 2026-12-16: the service shows it as a toast, so it named baresip on screen. Neutral words, so a rename stays a one-file change (AGENTS §0a). Translations are upstream's, unchanged. | No (fork-only) |
+| `app/build.gradle.kts` | `versionCode` 581 → 582 and `versionName` 94.1.5 → 0.1.1, with a `// BusyCall` comment | Owner, 2026-12-17: BusyCall's own version numbers, so builds can be told apart and each one installs over the last. On an upstream merge keep BusyCall's lines; versionCode never goes below what phones have. | No (fork-only) |
 
 ## Notes
 
