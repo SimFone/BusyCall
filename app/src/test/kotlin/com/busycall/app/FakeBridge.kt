@@ -94,6 +94,7 @@ class FakeBridge(
     var parkNumbers = mutableMapOf<String, String>()
     override fun transfer(callId: Long, dial: String): Boolean { transfers.add(callId to dial); return transferWorks }
     var defaultPhoneApp = false
+    var voip = true
     val blockModes = mutableMapOf<String, com.busycall.app.bridge.BlockMode>()
     val blockedList = mutableListOf<com.busycall.app.bridge.BlockedUi>()
     val allowedCallers = mutableListOf<String>()
@@ -114,6 +115,7 @@ class FakeBridge(
     override fun blockCaller(peerUri: String) { blockedCallers.add(peerUri) }
     override fun deleteBlocked(item: com.busycall.app.bridge.BlockedUi) { blockedList.remove(item) }
     var simUi: com.busycall.app.bridge.SimUi? = null
+    override fun voipAvailable() = voip
     override fun isDefaultPhoneApp(ctx: android.content.Context) = defaultPhoneApp
     override fun askToBeDefaultPhoneApp(activity: Activity) {}
     override fun startSimCalls(activity: Activity): Boolean = true

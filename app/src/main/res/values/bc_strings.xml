@@ -52,6 +52,8 @@
     <string name="bc_home_starting">Starting the phone service…</string>
     <string name="bc_home_permissions_denied">BusyCall needs the microphone (and notifications) to make and receive calls. Press Retry to allow them.</string>
     <string name="bc_home_no_numbers">No numbers yet</string>
+    <!-- Home, phone-only (Android 7–8, no internet numbers): under "Use for phone (SIM) calls". -->
+    <string name="bc_home_set_up_sim">Make BusyCall the phone app</string>
     <string name="bc_home_no_recents">No calls yet. Type a number to call.</string>
     <!-- Home, a number that can't connect (only those are listed). %1$s = "Office · 104". -->
     <string name="bc_home_trouble">%1$s can\'t connect</string>

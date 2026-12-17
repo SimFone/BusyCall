@@ -44,7 +44,10 @@ point if it comes back.
 
 Asked by the owner: basic calling and call blocking on Android 7 (E4610); VoIP may be off there.
 Measured, not guessed: the build at `minSdk 24` with lint `NewApi`/`InlinedApi` only, plus a read
-of the SIM call path. Nothing below is built yet.
+of the SIM call path. **Built 2026-12-17 (owner: "Build Android 7 mode"), not tested on hardware
+yet.** Phone-only below Android 9 (`BaresipService.voip`), not 26 as in row 1: the library is
+built for API 28. Android 7 rings SIM calls itself (`METADATA_IN_CALL_SERVICE_RINGING` is API 24),
+so Silent and business hours still apply. USSD is off below Android 8.
 
 **The path already exists, minus the native library.** SIM calls run through upstream's
 `InCallService` → `BaresipService.handleExternalCall` on a *virtual* Mobile account
@@ -69,9 +72,8 @@ dialer, which BusyCall is in this mode).
 **Unknowns to test on the E4610 first** (a half-day spike before any of the above):
 - Kyocera Android 7 lets a third-party app become the default dialer, and its CALL/END keys still
   reach it.
-- Who rings: `IN_CALL_SERVICE_RINGING` may not apply on 7, so Android's Telecom may ring itself.
-  Blocking still works (the screening service rejects before ringing), but the per-number Silent
-  switch and business hours (`RingRule`) may not silence SIM calls there.
+- Who rings: `IN_CALL_SERVICE_RINGING` is API 24, so BusyCall should ring (and Silent / business
+  hours apply). Check that Kyocera's Telecom doesn't ring as well.
 - Emergency calls placed through `TelecomManager.placeCall` as default dialer (S7 step 4).
 
 **Size:** about 100–150 changed lines in upstream files, every one marked `// BusyCall` and
@@ -79,8 +81,7 @@ listed in UPSTREAM.md (merges get noisier, not harder), plus ~30 lines of ours. 
 with the hardware tests. VoIP on Android 7 is the separate, much larger change in the table
 above (OpenSL ES audio and a non-Telecom SIP call path).
 
-**Needs the owner's say-so:** this reverses the 2026-11-04 decision (`minSdk 28`) and changes
-AGENTS.md §6 (Phone (SIM) is the only number below Android 8) and PLAN §4.1.
+**Owner's say-so:** given 2026-12-17; AGENTS.md §6 and PLAN §4.1 updated.
 
 ## S7 — BusyCall as the phone's dialer (E4810, Android 9)
 _Built 2026-11-20, not tested yet._ Settings › Use for phone (SIM) calls. Record:

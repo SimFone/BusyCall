@@ -3,101 +3,112 @@
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 28): `android.app.role.RoleManager#ROLE_DIALER`"
+        message="Field requires API level 26 (current min is 24): `android.Manifest.permission#READ_PHONE_NUMBERS`"
+        errorLine1="            Manifest.permission.READ_PHONE_NUMBERS.takeIf { Build.VERSION.SDK_INT >= 26 },"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/bridge/BaresipBridge.kt"
+            line="754"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_DIALER`"
         errorLine1="                    val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9"
         errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="1032"
+            line="1033"
             column="49"/>
     </issue>
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 28): `android.app.role.RoleManager#ROLE_SMS`"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_SMS`"
         errorLine1="                    val hasSmsRole = hasRole(RoleManager.ROLE_SMS)"
         errorLine2="                                             ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="1033"
+            line="1034"
             column="46"/>
     </issue>
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 28): `android.app.role.RoleManager#ROLE_DIALER`"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_DIALER`"
         errorLine1="            val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9"
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2574"
+            line="2576"
             column="41"/>
     </issue>
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 28): `android.app.role.RoleManager#ROLE_SMS`"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_SMS`"
         errorLine1="            val hasSmsRole = hasRole(RoleManager.ROLE_SMS)"
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2575"
+            line="2577"
             column="38"/>
     </issue>
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 28): `android.app.role.RoleManager#ROLE_DIALER`"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_DIALER`"
         errorLine1="        val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9"
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2654"
+            line="2657"
             column="37"/>
     </issue>
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 28): `android.app.role.RoleManager#ROLE_SMS`"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_SMS`"
         errorLine1="        val hasSmsRole = hasRole(RoleManager.ROLE_SMS)"
         errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2655"
+            line="2658"
             column="34"/>
     </issue>
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 28): `android.app.role.RoleManager#ROLE_DIALER`"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_DIALER`"
         errorLine1="            val isDefaultDialer = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9"
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2701"
+            line="2704"
             column="43"/>
     </issue>
 
     <issue
         id="InlinedApi"
-        message="Field requires API level 29 (current min is 28): `android.app.role.RoleManager#ROLE_SMS`"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_SMS`"
         errorLine1="            val hasSmsRole = hasRole(RoleManager.ROLE_SMS)"
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2702"
+            line="2705"
             column="38"/>
     </issue>
 
     <issue
-        id="NewApi"
-        message="Call requires API level 29 (current min is 28): `getLine1Number`"
-        errorLine1="            mobileNumber = Utils.getLine1Number(this, voiceSubId) ?: &quot;&quot;"
-        errorLine2="                                 ~~~~~~~~~~~~~~">
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.telephony.SubscriptionManager#DEFAULT_SUBSCRIPTION_ID`"
+        errorLine1="    fun getLine1Number(ctx: Context, subscriptionId: Int = SubscriptionManager.DEFAULT_SUBSCRIPTION_ID): String? {"
+        errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2576"
-            column="34"/>
+            file="src/main/kotlin/com/tutpro/baresip/Utils.kt"
+            line="1529"
+            column="60"/>
     </issue>
 
     <issue
@@ -109,6 +120,17 @@
             file="build.gradle.kts"
             line="15"
             column="9"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val method: Method = wm.javaClass.getDeclaredMethod(&quot;isWifiApEnabled&quot;)"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/Utils.kt"
+            line="526"
+            column="34"/>
     </issue>
 
     <issue
@@ -129,7 +151,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="122"
+            line="126"
             column="13"/>
     </issue>
 
@@ -283,7 +305,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="173"
+            line="177"
             column="13"/>
     </issue>
 
@@ -327,7 +349,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="173"
+            line="177"
             column="13"/>
     </issue>
 
@@ -349,7 +371,7 @@
         errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/busycall/app/home/HomeActivity.kt"
-            line="293"
+            line="307"
             column="28"/>
     </issue>
 
@@ -360,7 +382,7 @@
         errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/busycall/app/home/HomeActivity.kt"
-            line="294"
+            line="308"
             column="29"/>
     </issue>
 
@@ -371,7 +393,7 @@
         errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/busycall/app/home/HomeActivity.kt"
-            line="295"
+            line="309"
             column="32"/>
     </issue>
 
@@ -437,7 +459,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/bc_activity_incall.xml"
-            line="83"
+            line="84"
             column="21"/>
     </issue>
 
@@ -448,7 +470,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/bc_activity_incall.xml"
-            line="92"
+            line="93"
             column="21"/>
     </issue>
 
@@ -459,7 +481,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/bc_activity_incall.xml"
-            line="98"
+            line="99"
             column="21"/>
     </issue>
 
@@ -470,7 +492,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/bc_activity_incall.xml"
-            line="99"
+            line="100"
             column="21"/>
     </issue>
 
@@ -481,7 +503,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/bc_activity_incall.xml"
-            line="105"
+            line="106"
             column="21"/>
     </issue>
 
@@ -492,7 +514,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/bc_activity_incall.xml"
-            line="114"
+            line="115"
             column="21"/>
     </issue>
 
@@ -657,7 +679,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="333"
+            line="344"
             column="5"/>
     </issue>
 
@@ -943,14 +965,14 @@
         errorLine2="                             ~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="71"
+            line="75"
             column="30"/>
     </issue>
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 28"
-        errorLine1="                    if (VERSION.SDK_INT >= 28) updateMobileStatus() // BusyCall: was 29"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="                    if (VERSION.SDK_INT >= 24) updateMobileStatus() // BusyCall: was 29 (Android 7: phone-only mode)"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
@@ -960,8 +982,8 @@
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 28"
-        errorLine1="                    if (VERSION.SDK_INT >= 28) { // BusyCall: was 29"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="                    if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
@@ -971,86 +993,68 @@
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 28"
-        errorLine1="            if (VERSION.SDK_INT >= 28 &amp;&amp; isNativeReady) { // BusyCall: was 29"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="            if (VERSION.SDK_INT >= 24 &amp;&amp; isNativeReady) { // BusyCall: was 29 (Android 7: phone-only mode)"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="980"
+            line="981"
             column="17"/>
     </issue>
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is never &lt; 28"
-        errorLine1="                if (VERSION.SDK_INT &lt; 28) { // BusyCall: was 29"
+        message="Unnecessary; `SDK_INT` is never &lt; 24"
+        errorLine1="                if (VERSION.SDK_INT &lt; 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="1027"
+            line="1028"
             column="21"/>
     </issue>
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 28"
-        errorLine1="                if (VERSION.SDK_INT >= 28) { // BusyCall: was 29"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="                if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="1058"
+            line="1059"
             column="21"/>
     </issue>
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 28"
-        errorLine1="            if (VERSION.SDK_INT >= 28) updateMobileStatus() // BusyCall: was 29"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="            if (VERSION.SDK_INT >= 24) updateMobileStatus() // BusyCall: was 29 (Android 7: phone-only mode)"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="1996"
+            line="1997"
             column="17"/>
     </issue>
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 28"
-        errorLine1="        if (VERSION.SDK_INT >= 28) { // BusyCall: was 29"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="        if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2570"
+            line="2572"
             column="13"/>
     </issue>
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 28"
-        errorLine1="    @RequiresApi(Build.VERSION_CODES.P) // BusyCall: was Q"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2652"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 28"
-        errorLine1="        if (VERSION.SDK_INT >= 28) { // BusyCall: was 29"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="        if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
-            line="2698"
+            line="2701"
             column="13"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="This folder configuration (`v26`) is unnecessary; `minSdkVersion` is 28. Merge all the resources in this folder into `mipmap-anydpi`.">
-        <location
-            file="src/main/res/mipmap-anydpi-v26"/>
     </issue>
 
     <issue
@@ -1093,7 +1097,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/bc_activity_dialer.xml"
-            line="8"
+            line="9"
             column="5"/>
     </issue>
 
@@ -1203,18 +1207,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="217"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.bc_call_end` appears to be unused"
-        errorLine1="    &lt;string name=&quot;bc_call_end&quot;>End call&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/bc_strings.xml"
-            line="238"
+            line="221"
             column="13"/>
     </issue>
 
@@ -1225,7 +1218,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="269"
+            line="277"
             column="13"/>
     </issue>
 
@@ -1236,7 +1229,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="270"
+            line="278"
             column="13"/>
     </issue>
 
@@ -1247,7 +1240,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="271"
+            line="279"
             column="13"/>
     </issue>
 
@@ -1258,7 +1251,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="272"
+            line="280"
             column="13"/>
     </issue>
 
@@ -1269,7 +1262,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="273"
+            line="281"
             column="13"/>
     </issue>
 
@@ -1280,7 +1273,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="293"
+            line="301"
             column="13"/>
     </issue>
 
@@ -1291,7 +1284,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="295"
+            line="303"
             column="13"/>
     </issue>
 
@@ -1302,7 +1295,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="296"
+            line="304"
             column="13"/>
     </issue>
 
@@ -1313,7 +1306,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="335"
+            line="346"
             column="13"/>
     </issue>
 
@@ -1378,7 +1371,7 @@
         errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
         errorLine2="^">
         <location
-            file="src/main/res/mipmap-anydpi/ic_launcher.xml"
+            file="src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
             line="2"
             column="1"/>
     </issue>
@@ -1400,7 +1393,7 @@
         errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
         errorLine2="^">
         <location
-            file="src/main/res/mipmap-anydpi/ic_launcher_round.xml"
+            file="src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"
             line="2"
             column="1"/>
     </issue>
@@ -1731,7 +1724,7 @@
         errorLine2="         ~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/bc_activity_incall.xml"
-            line="70"
+            line="71"
             column="10"/>
     </issue>
 
@@ -2028,7 +2021,7 @@
         errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/bc_strings.xml"
-            line="466"
+            line="477"
             column="34"/>
     </issue>
 
@@ -2089,7 +2082,7 @@
         errorLine2="                         ~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/busycall/app/bridge/BaresipBridge.kt"
-            line="549"
+            line="551"
             column="26"/>
     </issue>
 
@@ -2111,7 +2104,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/busycall/app/home/HomeActivity.kt"
-            line="246"
+            line="255"
             column="42"/>
     </issue>
 
@@ -2122,7 +2115,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/busycall/app/numbers/NumbersActivity.kt"
-            line="145"
+            line="147"
             column="37"/>
     </issue>
 
@@ -2133,7 +2126,7 @@
         errorLine2="                                                     ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/kotlin/com/busycall/app/numbers/NumbersActivity.kt"
-            line="258"
+            line="261"
             column="54"/>
     </issue>
 
@@ -2266,6 +2259,28 @@
         <location
             file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
             line="131"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="KeyboardInaccessibleWidget"
+        message="&apos;clickable&apos; attribute found, please also add &apos;focusable&apos;"
+        errorLine1="            android:clickable=&quot;true&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_scan.xml"
+            line="25"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="KeyboardInaccessibleWidget"
+        message="&apos;clickable&apos; attribute found, please also add &apos;focusable&apos;"
+        errorLine1="        android:clickable=&quot;true&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_footer.xml"
+            line="34"
             column="9"/>
     </issue>
 

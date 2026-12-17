@@ -16,6 +16,8 @@ data class HomeState(
     val trouble: List<HomeNumberRow> = emptyList(),
     /** No numbers at all: show "+ Add a number". */
     val noNumbers: Boolean = false,
+    /** Phone-only (below Android 9) and BusyCall isn't the phone app yet: show "Use for phone (SIM) calls". */
+    val setUpSim: Boolean = false,
     val calls: List<HomeCallRow> = emptyList(),
 )
 

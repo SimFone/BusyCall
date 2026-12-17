@@ -6,6 +6,10 @@ dependencies {
     // dependencies, works offline, no Google services (guide §5). Only QRCodeReader is used.
     "implementation"("com.google.zxing:core:3.5.3")
 
+    // java.time on Android 7–7.1 (minSdk 24, gradle/busycall-android.gradle). Google's backport,
+    // compiled into the APK at build time; no runtime service.
+    "coreLibraryDesugaring"("com.android.tools:desugar_jdk_libs:2.1.5")
+
     // JVM unit tests for BusyCall code (app/src/test/kotlin). They never touch Android or baresip.
     "testImplementation"("junit:junit:4.13.2")
     // Screenshots of the real screens at 240×320 from FakeBridge data (AGENTS.md §11), on the JVM:

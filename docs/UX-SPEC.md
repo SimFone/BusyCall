@@ -28,7 +28,7 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   yet. Type a number to call." when empty.
 - **Above the log, only when needed:** a red row for each number that **can't connect**
   ("Office · 104 can't connect" / the reason in plain words, or "OK to try again"): OK opens Edit
-  for a refused password, else retries. No numbers at all: one "+ Add a number" row.
+  for a refused password, else retries. No numbers at all: one "+ Add a number" row. Below Android 9 (phone-only) instead: "Use for phone (SIM) calls" until BusyCall is the phone app; OK opens Settings.
 - **Problems:** "Starting the phone service…" until baresip is up; if permissions were refused,
   a plain message and **Retry**.
 - **Fast start** (owner, 2026-11-26): Home draws first, then starts the phone service. Until the
@@ -55,7 +55,7 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **Shows:** hint "★ = the number the Dialer calls from"; each number `★ Name · ext` (★ on the
   default) with a status dot and `server · connection · status` (the S10 reason instead, in red,
   while it can't connect); **Phone (SIM)** "Opens the
-  phone's dialer" (only with telephony); **+ Add a number**.
+  phone's dialer" (only with telephony); **+ Add a number** (not below Android 9: phone-only).
 - **OK on a number:** menu Edit · **Silence calls / Ring again** · **Business hours…** ·
   Make default ★ (not on the default) · Retry (when not registered) · Delete (confirm).
   On the right of the row: **Silent** (switch on) or **Closed** (outside business hours).

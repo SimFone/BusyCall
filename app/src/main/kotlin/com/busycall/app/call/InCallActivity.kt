@@ -66,6 +66,7 @@ class InCallActivity : FlipBaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CallScreens.showOverLock(this, turnScreenOn = false)
         setContentView(R.layout.bc_activity_incall)
         viewModel.callId = intent.getLongExtra(CallRouter.EXTRA_CALL_ID, 0L).takeIf { it != 0L }
         title = findViewById(R.id.bc_title)

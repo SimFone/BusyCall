@@ -26,11 +26,13 @@ import com.busycall.app.numbers.NumbersActivity
 import com.busycall.app.settings.SettingsActivity
 import com.busycall.app.ui.SystemBars
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.android.controller.ActivityController
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -92,6 +94,36 @@ class ScreensTest {
         }
     }
 
+    /** Android 7 (E4610): phone-only, Phone (SIM) the only number (SPIKES S1). Pictures at API 36. */
+    @Test fun phoneOnlyScreens() {
+        phoneOnly()
+        shoot("phone-only-home", HomeActivity::class)
+        shoot("phone-only-numbers", NumbersActivity::class)
+    }
+
+    /** The same on Android 7 itself: every screen opens, and Home offers phone (SIM) calls. */
+    @Test @Config(sdk = [24]) @GraphicsMode(GraphicsMode.Mode.LEGACY)
+    fun android7ScreensOpen() {
+        phoneOnly()
+        val home = open(HomeActivity::class)
+        val want = home.getString(com.tutpro.baresip.R.string.bc_settings_phone_dialer)
+        assertTrue("Home shows \"$want\"", want in texts(home.window.decorView))
+        listOf(DialerActivity::class, ContactsActivity::class, NumbersActivity::class, SettingsActivity::class).forEach { open(it) }
+        ringing(); open(IncomingCallActivity::class, callIntent())
+        talking(); open(InCallActivity::class, callIntent())
+    }
+
+    private fun phoneOnly() {
+        bridge.voip = false
+        bridge.numbers.clear()
+    }
+
+    private fun texts(view: android.view.View): List<String> = when (view) {
+        is android.view.ViewGroup -> (0 until view.childCount).flatMap { texts(view.getChildAt(it)) }
+        is android.widget.TextView -> listOf(view.text.toString())
+        else -> emptyList()
+    }
+
     private fun renderAll(suffix: String) {
         shoot("home$suffix", HomeActivity::class)
         shoot("dialer$suffix", DialerActivity::class, Intent().putExtra(DialerActivity.EXTRA_NUMBER, "266"))
@@ -113,11 +145,23 @@ class ScreensTest {
 
     private fun callIntent() = Intent().putExtra(CallRouter.EXTRA_CALL_ID, CALL_ID)
 
-    private fun <T : Activity> shoot(name: String, screen: KClass<T>, extras: Intent = Intent(), before: (T) -> Unit = {}) {
+    /** Opens a screen and lets its background work settle; the caller closes it. */
+    private fun <T : Activity> start(screen: KClass<T>, extras: Intent): ActivityController<T> {
         val intent = Intent(RuntimeEnvironment.getApplication(), screen.java).putExtras(extras)
         val controller = Robolectric.buildActivity(screen.java, intent).setup()
         // Dialer matching runs on a background thread, then posts to the main looper.
         repeat(5) { Thread.sleep(100); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100)) }
+        return controller
+    }
+
+    /** Opens a screen, closes it, and returns the activity (for checks after it ran). */
+    private fun <T : Activity> open(screen: KClass<T>, extras: Intent = Intent()): T {
+        val controller = start(screen, extras)
+        return controller.get().also { controller.pause().stop().destroy() }
+    }
+
+    private fun <T : Activity> shoot(name: String, screen: KClass<T>, extras: Intent = Intent(), before: (T) -> Unit = {}) {
+        val controller = start(screen, extras)
         before(controller.get())
         shadowOf(Looper.getMainLooper()).idle()
         val root = controller.get().window.decorView

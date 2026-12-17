@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import com.busycall.app.keys.LogicalKey
+import com.busycall.app.ui.CallScreens
 import com.busycall.app.ui.FlipBaseActivity
 import com.busycall.app.ui.MenuItem
 import com.busycall.app.ui.Menus
@@ -45,6 +46,7 @@ class IncomingCallActivity : FlipBaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CallScreens.showOverLock(this, turnScreenOn = true)
         setContentView(R.layout.bc_activity_incoming)
         findViewById<TextView>(R.id.bc_title).setText(R.string.bc_incoming_title)
         viewModel.callId = intent.getLongExtra(CallRouter.EXTRA_CALL_ID, 0L).takeIf { it != 0L }

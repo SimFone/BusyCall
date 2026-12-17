@@ -14,7 +14,14 @@ android {
     defaultConfig {
         versionCode 900
         versionName "0.9.0"
+        // Android 7 and 8 run phone-only (BaresipService.voip): SIM calls and blocking, no SIP.
+        // The native library still targets Android 9 (it links AAudio) and is never loaded below it.
+        minSdk 24
+        externalNativeBuild.cmake.arguments "-DANDROID_PLATFORM=android-28"
     }
+
+    // java.time (RingRule, call log times) on Android 7.
+    compileOptions.coreLibraryDesugaringEnabled true
 
     // BusyCall ships in English; upstream's partial translations aren't a release blocker.
     // Known findings in upstream code sit in app/lint-baseline.xml; anything new fails the build.
