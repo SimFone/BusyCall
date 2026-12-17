@@ -8,6 +8,9 @@ dependencies {
 
     // JVM unit tests for BusyCall code (app/src/test/kotlin). They never touch Android or baresip.
     "testImplementation"("junit:junit:4.13.2")
+    // Screenshots of the real screens at 240×320 from FakeBridge data (AGENTS.md §11), on the JVM:
+    // no emulator needed. Test-only, never in the APK.
+    "testImplementation"("org.robolectric:robolectric:4.18.1")
 }
 
 // The offline setup page ships in assets/, copied from tools/setup-code/ on every build
@@ -22,3 +25,6 @@ val copySetupPage by tasks.registering(Copy::class) {
 tasks.matching { it.name == "preBuild" || it.name.startsWith("lint") }.configureEach {
     if (name != copySetupPage.name) dependsOn(copySetupPage)
 }
+
+// Version, release signing and test options: the android {} block (gradle/busycall-android.gradle).
+apply(from = rootProject.file("gradle/busycall-android.gradle"))

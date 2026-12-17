@@ -25,10 +25,10 @@ does nothing unless you tick **rebuild**.
 
 1. Clone the repo **with its submodule**, e.g. in Android Studio:
    **File › New › Project from Version Control**, URL
-   `https://github.com/Ben-Showalter/BusyCall.git`, then check out your branch.
+   `https://github.com/SimFone/BusyCall.git`, then check out your branch.
    From a terminal:
    ```
-   git clone --recurse-submodules https://github.com/Ben-Showalter/BusyCall.git
+   git clone --recurse-submodules https://github.com/SimFone/BusyCall.git
    ```
 2. In **Settings › Languages & Frameworks › Android SDK › SDK Tools**, tick
    **Show Package Details** and install:
@@ -62,3 +62,25 @@ libraries instead of downloading.
 
 To download from somewhere other than GitHub releases, set
 `busycall.nativeLibsUrl=<url of distribution.zip>` in `gradle.properties`.
+
+## Release builds
+
+GitHub's **App** workflow (`.github/workflows/app.yml`) runs on every push: unit tests,
+240×320 screenshots of the real screens (artifact `screenshots`), lint and the release APK
+(artifact `apk`). Push a tag `v0.9.0` to publish the signed APK as a GitHub release, which
+phones update from.
+
+- **Version:** `versionName` / `versionCode` live in `gradle/busycall-android.gradle`, not in
+  upstream's build file. Raise `versionCode` on every release.
+- **Signing:** make one keystore and keep it safe; every update must be signed with it.
+  ```
+  keytool -genkeypair -v -keystore busycall-release.jks -alias busycall -keyalg RSA -keysize 4096 -validity 10000
+  ```
+  Add the repo secrets `BUSYCALL_KEYSTORE_BASE64` (`base64 -w0 busycall-release.jks`),
+  `BUSYCALL_KEYSTORE_PASSWORD`, `BUSYCALL_KEY_ALIAS` and `BUSYCALL_KEY_PASSWORD`. To sign
+  locally, put `busycall.keystore=…` and the matching `busycall.keystorePassword`,
+  `busycall.keyAlias`, `busycall.keyPassword` in `~/.gradle/gradle.properties`, never in git.
+  Without a keystore the build makes `app-release-unsigned.apk`.
+- **Native libraries** are checked against `sha256` in `native-libs.properties`; after
+  publishing new ones, copy the SHA-256 from the release notes there.
+- **Lint** fails on anything new; known findings in upstream code are in `app/lint-baseline.xml`.

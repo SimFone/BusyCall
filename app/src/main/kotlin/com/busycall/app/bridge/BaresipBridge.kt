@@ -1,6 +1,7 @@
 package com.busycall.app.bridge
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -727,6 +728,8 @@ object BaresipBridge : Bridge {
         }
     }
 
+    // Only as the default phone app, which holds CALL_PHONE; a SecurityException is caught below.
+    @SuppressLint("MissingPermission")
     override fun placeEmergencyCall(activity: Activity, dial: String): Boolean {
         if (!isDefaultPhoneApp(activity)) return false
         val number = Emergency.digitsOf(dial)
