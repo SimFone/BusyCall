@@ -66,6 +66,10 @@
         android:name="android.hardware.camera.autofocus"
         android:required="false" />
 
+    <!-- BusyCall: minSdk 24 (phone-only below Android 9). mmslib asks for 26; it serves upstream's
+         SIP messages only, which never run below Android 9. -->
+    <uses-sdk tools:overrideLibrary="com.klinker.android.send_message" />
+
     <application
         android:name=".BaresipApp"
         android:allowBackup="false"

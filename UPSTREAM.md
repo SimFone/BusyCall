@@ -44,11 +44,20 @@ upstream PR if one was offered. Keep each change as small as possible.
 | `app/src/main/res/values/strings.xml` | `app_name` `baresip` → `BusyCall` | Launcher, notification and phone-account name. The other "baresip" strings credit the library and stay. Untranslatable, so no translation files change. | No (fork-only) |
 | `app/src/main/kotlin/com/tutpro/baresip/BaresipService.kt` | The status notification's `setSmallIcon` (2 lines) uses `R.drawable.bc_ic_notification`; the two Telecom `PhoneAccount` icons use `R.mipmap.bc_ic_launcher`. 4 lines, each marked `// BusyCall` | Owner, 2026-12-16: no baresip symbols left. The status bar showed baresip's "b" logo, and Android's calling-accounts list showed baresip's launcher icon. | No (fork-only) |
 | `app/src/main/res/values/strings.xml` | `no_calls` (English only) "baresip needs…" → "Allow the \"Microphone\" permission for voice calls." | Owner, 2026-12-16: the service shows it as a toast, so it named baresip on screen. Neutral words, so a rename stays a one-file change (AGENTS §0a). Translations are upstream's, unchanged. | No (fork-only) |
+| `app/src/main/kotlin/com/tutpro/baresip/BaresipService.kt` | Phone-only below Android 9: `BaresipService.voip` (`SDK_INT >= 28`, `@ChecksSdkIntAtLeast`). Without it the start skips `baresipStart` and calls `started()` itself; Stop, `updateNetwork`, `setMicMute`, `net_debug` and the SIP phone account skip native code. SDK guards for notification channels (26), USSD (26), `ImageDecoder` (28), `VibrationEffect` (26), ringtone looping (28; a 1 s replay timer below), audio focus requests (26), `getDeviceId`. The Mobile-account gates go from 28 to 24. Each line marked `// BusyCall` | Owner, 2026-12-17: basic calling and blocking on Android 7 (E4610), VoIP off there. The native library needs Android 9 (AAudio). | No (fork-only) |
+| `app/src/main/kotlin/com/tutpro/baresip/BaresipApp.kt` | `System.loadLibrary` only when `BaresipService.voip` | The library can't load below Android 9 (above). | No (fork-only) |
+| `app/src/main/kotlin/com/tutpro/baresip/ConnectionService.kt` | `PROPERTY_SELF_MANAGED` only with `voip` (2 lines); `setOutput` returns below 26 | Phone-only (above): self-managed connections are API 26 and SIP-only. | No (fork-only) |
+| `app/src/main/kotlin/com/tutpro/baresip/MainActivity.kt` | `setShowWhenLocked`/`setTurnScreenOn` only on 27+ | Phone-only on Android 7–8 (above). | Could be offered |
+| `app/src/main/kotlin/com/tutpro/baresip/Utils.kt` | `requestDismissKeyguard` returns below 26; no `@RequiresApi(29)` on `getLine1Number` (it uses API 24 calls below 33) | Phone-only on Android 7–8 (above). | Could be offered |
+| `app/src/main/res/mipmap-anydpi/ic_launcher(_round).xml` | Moved to `mipmap-anydpi-v26/` | Adaptive icons need Android 8; the build refuses them at minSdk 24. Nothing references them now (BusyCall uses `bc_ic_launcher`). | No (fork-only) |
+| `app/src/main/AndroidManifest.xml` | `<uses-sdk tools:overrideLibrary="com.klinker.android.send_message" />` | mmslib declares `minSdk 26`; it only serves SIP messages, which never run below Android 9. | No (fork-only) |
 
 ## Notes
 
-- `minSdk` stays **28**, as upstream (owner's decision, 2026-11-04). See
-  `docs/SPIKES.md` S1 for what going lower would take.
+- `minSdk` is **24** (owner, 2026-12-17; set in `gradle/busycall-android.gradle`, upstream's
+  build file still says 28). Below Android 9 BusyCall runs **phone-only**: no native library,
+  no SIP numbers, Phone (SIM) calls and blocking through upstream's InCallService.
+  `docs/SPIKES.md` S1.
 - Hard-coded `com.tutpro.baresip…` strings (intent actions, notification
   channel IDs, wakelock tags) are only names, so they keep working under the
   new `applicationId`. `BaresipService.onCreate` sets an `intent` with

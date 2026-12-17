@@ -73,8 +73,10 @@ class MainActivity : ComponentActivity() {
         BaresipService.darkTheme.value = Utils.isThemeDark(this)
 
         // Must be done after view has been created
-        this.setShowWhenLocked(Call.inCall())
-        this.setTurnScreenOn(Call.inCall())
+        if (Build.VERSION.SDK_INT >= 27) { // BusyCall: MainActivity only hands off to BusyCall's screens
+            this.setShowWhenLocked(Call.inCall())
+            this.setTurnScreenOn(Call.inCall())
+        } // BusyCall
 
         nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         am = getSystemService(AUDIO_SERVICE) as AudioManager
@@ -121,7 +123,7 @@ class MainActivity : ComponentActivity() {
             override fun onReceive(contxt: Context, intent: Intent) {
                 if (kgm.isKeyguardLocked) {
                     Log.d(TAG, "Screen on when locked")
-                    this@MainActivity.setShowWhenLocked(Call.inCall())
+                    if (Build.VERSION.SDK_INT >= 27) this@MainActivity.setShowWhenLocked(Call.inCall()) // BusyCall
                 }
             }
         }
@@ -365,8 +367,10 @@ class MainActivity : ComponentActivity() {
         // BusyCall: call events go to BusyCall's own call screens (UPSTREAM.md).
         if (com.busycall.app.call.CallRouter.route(this, intent)) { finish(); return }
 
-        this.setShowWhenLocked(Call.inCall())
-        this.setTurnScreenOn(Call.inCall())
+        if (Build.VERSION.SDK_INT >= 27) { // BusyCall: MainActivity only hands off to BusyCall's screens
+            this.setShowWhenLocked(Call.inCall())
+            this.setTurnScreenOn(Call.inCall())
+        } // BusyCall
 
         Log.d(TAG, "onNewIntent action/type/data: ${intent.action}/${intent.type}/${intent.data}")
 
