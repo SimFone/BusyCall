@@ -5,14 +5,14 @@
         <shape android:shape="rectangle">
             <solid android:color="@color/bc_call" />
             <corners android:radius="@dimen/bc_corner" />
-            <stroke android:width="@dimen/bc_focus_stroke" android:color="@color/bc_text_on_bar" />
+            <stroke android:width="@dimen/bc_focus_stroke" android:color="@color/bc_text_on_color" />
         </shape>
     </item>
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
             <solid android:color="@color/bc_call" />
             <corners android:radius="@dimen/bc_corner" />
-            <stroke android:width="@dimen/bc_focus_stroke" android:color="@color/bc_text_on_bar" />
+            <stroke android:width="@dimen/bc_focus_stroke" android:color="@color/bc_text_on_color" />
         </shape>
     </item>
     <item>

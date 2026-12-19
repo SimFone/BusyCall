@@ -96,9 +96,9 @@
                     style="@style/BcPetal"
                     android:background="@drawable/bc_petal_end"
                     android:drawableTop="@drawable/bc_ic_call_end"
-                    android:drawableTint="@color/bc_text_on_bar"
+                    android:drawableTint="@color/bc_text_on_color"
                     android:text="@string/bc_call_end_short"
-                    android:textColor="@color/bc_text_on_bar" />
+                    android:textColor="@color/bc_text_on_color" />
                 <TextView
                     android:id="@+id/bc_call_hold"
                     style="@style/BcPetal"

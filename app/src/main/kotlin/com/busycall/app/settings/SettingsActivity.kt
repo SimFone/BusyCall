@@ -10,6 +10,7 @@ import com.busycall.app.bridge.Bridges
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.busycall.app.data.Prefs
+import com.busycall.app.data.ThemeChoice
 import com.busycall.app.keys.KeyLog
 import com.busycall.app.keys.LoggedKey
 import com.busycall.app.ui.EndKeySetup
@@ -38,7 +39,7 @@ class SettingsActivity : FlipBaseActivity() {
         list.getChildAt(0)?.let { first -> first.post { if (currentFocus == null) first.requestFocus() } }
     }
 
-    private enum class Item { DefaultFrom, PhoneDialer, DeclineTexts, EndKey, KeyLog, OptionsSide, About }
+    private enum class Item { DefaultFrom, PhoneDialer, DeclineTexts, EndKey, KeyLog, OptionsSide, Theme, About }
 
     override fun onResume() {
         super.onResume()
@@ -99,6 +100,25 @@ class SettingsActivity : FlipBaseActivity() {
                 Toast.makeText(this, getString(R.string.bc_default_set,
                     if (c.id == null || c.isSim) getString(R.string.bc_sim_title) else c.label), Toast.LENGTH_SHORT).show()
                 render()
+            }
+        })
+    }
+
+    private fun themeLabel(t: ThemeChoice): String = getString(when (t) {
+        ThemeChoice.System -> if (android.os.Build.VERSION.SDK_INT >= 29) R.string.bc_theme_system else R.string.bc_theme_system_old
+        ThemeChoice.Light -> R.string.bc_theme_light
+        ThemeChoice.Dark -> R.string.bc_theme_dark
+    })
+
+    /** Settings › Theme (owner, 2026-12-19): this screen redraws now, the others when they come back. */
+    private fun chooseTheme() {
+        val current = Prefs.theme(this)
+        Menus.show(this, getString(R.string.bc_settings_theme), ThemeChoice.values().map { t ->
+            MenuItem(if (t == current) getString(R.string.bc_theme_current, themeLabel(t)) else themeLabel(t)) {
+                if (t != current) {
+                    Prefs.setTheme(this, t)
+                    recreate()
+                }
             }
         })
     }
@@ -190,6 +210,12 @@ class SettingsActivity : FlipBaseActivity() {
                         placeOptionsLabel()
                         render()
                     }
+                }
+                Item.Theme -> {
+                    Rows.setText(title, getString(R.string.bc_settings_theme))
+                    Rows.setText(subtitle, themeLabel(Prefs.theme(this)))
+                    Rows.tone(subtitle, RowTone.Muted)
+                    row.setOnClickListener { chooseTheme() }
                 }
                 Item.About -> {
                     Rows.setText(title, getString(R.string.bc_settings_about))

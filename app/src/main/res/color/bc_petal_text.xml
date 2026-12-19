@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Petal label and icon: black on the lit (activated) petal, else the body text colour. -->
+<!-- Petal label and icon: bc_text_on_accent on the lit (activated) petal, else the body text colour. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_activated="true" android:color="#FF000000" />
+    <item android:state_activated="true" android:color="@color/bc_text_on_accent" />
     <item android:color="@color/bc_text" />
 </selector>

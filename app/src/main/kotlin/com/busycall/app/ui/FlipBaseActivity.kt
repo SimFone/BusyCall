@@ -1,7 +1,9 @@
 package com.busycall.app.ui
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -150,6 +152,26 @@ abstract class FlipBaseActivity : Activity() {
         }
     }
 
+    /** The light/dark choice this screen was drawn with (Settings › Theme, AGENTS §9). */
+    private var drawnNight = false
+
+    private fun wantsNight(ctx: Context): Boolean {
+        val sys = ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        // Android 9 and older have no dark-mode setting: "Follow system" is light there.
+        val systemNight = if (android.os.Build.VERSION.SDK_INT >= 29) sys == Configuration.UI_MODE_NIGHT_YES else null
+        return ThemeMode.night(Prefs.theme(ctx), systemNight)
+    }
+
+    /** Draws the screen light or dark by Settings › Theme: picks values/ or values-night/ colours. */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        drawnNight = wantsNight(newBase)
+        val override = Configuration()
+        override.uiMode = (newBase.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+            (if (drawnNight) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
+        applyOverrideConfiguration(override)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Prefs.init(this)
@@ -191,6 +213,11 @@ abstract class FlipBaseActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        // Theme changed while this screen was behind Settings: redraw it. Never a live call screen.
+        if (!isCallScreen && wantsNight(baseContext) != drawnNight) {
+            recreate()
+            return
+        }
         openingOnPurpose = false
         SystemBars.hideNavigation(this)
         placeOptionsLabel()

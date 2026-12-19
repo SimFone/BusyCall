@@ -461,6 +461,16 @@
     <string name="bc_settings_options_side">Options key</string>
     <string name="bc_settings_side_right">Right softkey (OK to change)</string>
     <string name="bc_settings_side_left">Left softkey (OK to change)</string>
+    <!-- Settings › Theme: the look of every screen (light gray or black). -->
+    <string name="bc_settings_theme">Theme</string>
+    <!-- Theme choice: light or dark as the phone's own dark-mode setting says. -->
+    <string name="bc_theme_system">Follow system</string>
+    <!-- Under "Follow system" on phones (Android 9 and older) that have no dark-mode setting. -->
+    <string name="bc_theme_system_old">Follow system (light on this phone)</string>
+    <string name="bc_theme_light">Light</string>
+    <string name="bc_theme_dark">Dark</string>
+    <!-- The current choice in the Theme list. %1$s: Follow system, Light or Dark. -->
+    <string name="bc_theme_current">✓ %1$s</string>
     <string name="bc_settings_about">About</string>
     <string name="bc_settings_about_sub">Version, licenses</string>
     <string name="bc_about_text">BusyCall is built on baresip-studio, Copyright (c) 2018 TutPro Inc., and the baresip library. Distributed under the BSD-3-Clause license. Area codes from libphonenumber (Apache License 2.0); map shapes from Natural Earth (public domain).</string>

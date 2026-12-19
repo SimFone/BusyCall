@@ -19,11 +19,12 @@ object Prefs {
     private const val KEY_SILENT = "silent:"
     private const val KEY_HOURS = "hours:"
     private const val KEY_SIM_DEFAULT = "sim_default"
+    private const val KEY_THEME = "theme"
     const val LIST_ALLOWED = "callers_allowed"
     const val LIST_BLOCKED = "callers_blocked"
 
     private fun prefs(ctx: Context): SharedPreferences =
-        ctx.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        (ctx.applicationContext ?: ctx).getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     /** The app's context, for code with no Activity at hand (the bridge). Set by FlipBaseActivity. */
     @Volatile
@@ -129,5 +130,15 @@ object Prefs {
 
     fun setSeenMenuKey(ctx: Context) {
         prefs(ctx).edit().putBoolean(KEY_MENU_KEY_SEEN, true).apply()
+    }
+
+    /** Settings › Theme (owner, 2026-12-19): follow the system (default), light or dark. */
+    fun theme(ctx: Context): ThemeChoice =
+        ThemeChoice.fromKey(prefs(ctx).getString(KEY_THEME, null))
+
+    fun setTheme(ctx: Context, choice: ThemeChoice) {
+        prefs(ctx).edit().apply {
+            if (choice == ThemeChoice.System) remove(KEY_THEME) else putString(KEY_THEME, choice.key)
+        }.apply()
     }
 }

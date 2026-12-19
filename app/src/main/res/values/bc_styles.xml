@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Theme for BusyCall's own screens (plain framework theme: no AppCompat, nothing grabs MENU). -->
-    <style name="Theme.BusyCall" parent="android:Theme.Material.NoActionBar">
+    <!-- Theme for BusyCall's own screens (plain framework theme: no AppCompat, nothing grabs MENU; light or dark by bc_themes.xml + Settings › Theme). -->
+    <style name="Theme.BusyCall" parent="BcBase">
         <item name="android:windowBackground">@color/bc_background</item>
         <item name="android:colorBackground">@color/bc_background</item>
         <item name="android:colorPrimary">@color/bc_bar</item>
@@ -16,7 +16,7 @@
     </style>
 
     <!-- Upstream's MainActivity only hands notifications and dial requests to BusyCall's screens:
-         black and without animation, so the hand-off is invisible (no Material purple bar). -->
+         the page colour and without animation, so the hand-off is invisible (no Material purple bar). -->
     <style name="Theme.BusyCall.Handoff">
         <item name="android:statusBarColor">@color/bc_background</item>
         <item name="android:windowAnimationStyle">@null</item>
@@ -24,7 +24,7 @@
     </style>
 
     <!-- Menus and confirmations: D-pad works on AlertDialog lists and buttons as they are. -->
-    <style name="BcDialog" parent="android:Theme.Material.Dialog.Alert">
+    <style name="BcDialog" parent="BcDialogBase">
         <item name="android:colorAccent">@color/bc_accent</item>
         <item name="android:colorBackground">@color/bc_surface_dialog</item>
         <item name="android:textColorPrimary">@color/bc_text</item>
@@ -91,12 +91,12 @@
 
     <style name="BcButton.End">
         <item name="android:background">@drawable/bc_button_end</item>
-        <item name="android:textColor">@color/bc_text_on_bar</item>
+        <item name="android:textColor">@color/bc_text_on_color</item>
     </style>
 
     <style name="BcButton.Call">
         <item name="android:background">@drawable/bc_button_call</item>
-        <item name="android:textColor">@color/bc_text_on_bar</item>
+        <item name="android:textColor">@color/bc_text_on_color</item>
     </style>
 
     <!-- In-call D-pad ring (bc_activity_incall): three rows of three cells. -->

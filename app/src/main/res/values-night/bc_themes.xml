@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The framework parents of BusyCall's themes, DARK. See values/bc_themes.xml. -->
+<resources>
+    <style name="BcBase" parent="android:Theme.Material.NoActionBar" />
+
+    <style name="BcDialogBase" parent="android:Theme.Material.Dialog.Alert" />
+</resources>
