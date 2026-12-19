@@ -1,7 +1,6 @@
-// BusyCall's own `android {}` settings (version, release signing, unit-test resources), applied
-// from gradle/busycall.gradle.kts in Groovy because that script can't see the Android plugin's
-// types. Upstream's build file never changes for a release. versionCode stays above upstream's 581,
-// which earlier test builds used.
+// BusyCall's own `android {}` settings (release signing, lint, unit-test resources, Android 7
+// support), applied from gradle/busycall.gradle.kts in Groovy because that script can't see the
+// Android plugin's types. Version numbers and minSdk are in app/build.gradle.kts (BUILDING.md).
 //
 // Signing comes from the environment (CI secrets) or ~/.gradle/gradle.properties, never from
 // git. Without a keystore, assembleRelease builds an unsigned APK.
@@ -12,11 +11,8 @@ def setting(String env, String prop) {
 
 android {
     defaultConfig {
-        versionCode 900
-        versionName "0.9.0"
-        // Android 7 and 8 run phone-only (BaresipService.voip): SIM calls and blocking, no SIP.
+        // minSdk is 24 (app/build.gradle.kts): Android 7 and 8 run phone-only (BaresipService.voip).
         // The native library still targets Android 9 (it links AAudio) and is never loaded below it.
-        minSdk 24
         externalNativeBuild.cmake.arguments "-DANDROID_PLATFORM=android-28"
     }
 

@@ -9,7 +9,7 @@ This repo is built on [juha-h/baresip-studio](https://github.com/juha-h/baresip-
 | | |
 |---|---|
 | Upstream repo | https://github.com/juha-h/baresip-studio |
-| Upstream version | `94.1.5` (`app/build.gradle.kts` `versionName`) |
+| Upstream version | `94.1.5` (upstream's `versionName`; BusyCall's own is in `app/build.gradle.kts`) |
 | Upstream commit | `6db813f10740ca835d8f7fbdca9c837315974a6e` ("Submodule update", 2026-11-03) |
 | Native libraries | `libbaresip-android` submodule → https://github.com/juha-h/libbaresip-android (`master`, pinned at `bf8448d`). Built by `.github/workflows/native-libs.yml` and published as release `native-libs-<version>` (`native-libs.properties`); the build downloads it into `distribution/` |
 
@@ -51,11 +51,11 @@ upstream PR if one was offered. Keep each change as small as possible.
 | `app/src/main/kotlin/com/tutpro/baresip/Utils.kt` | `requestDismissKeyguard` returns below 26; no `@RequiresApi(29)` on `getLine1Number` (it uses API 24 calls below 33) | Phone-only on Android 7–8 (above). | Could be offered |
 | `app/src/main/res/mipmap-anydpi/ic_launcher(_round).xml` | Moved to `mipmap-anydpi-v26/` | Adaptive icons need Android 8; the build refuses them at minSdk 24. Nothing references them now (BusyCall uses `bc_ic_launcher`). | No (fork-only) |
 | `app/src/main/AndroidManifest.xml` | `<uses-sdk tools:overrideLibrary="com.klinker.android.send_message" />` | mmslib declares `minSdk 26`; it only serves SIP messages, which never run below Android 9. | No (fork-only) |
+| `app/build.gradle.kts` | `versionCode` 581 → 582 and `versionName` 94.1.5 → 0.1.1, with a `// BusyCall` comment; `minSdk` 28 → 24 (owner, 2026-12-17: Android 7 phone-only mode, below) | Owner, 2026-12-17: BusyCall's own version numbers, so builds can be told apart and each one installs over the last. On an upstream merge keep BusyCall's lines; versionCode never goes below what phones have. | No (fork-only) |
 
 ## Notes
 
-- `minSdk` is **24** (owner, 2026-12-17; set in `gradle/busycall-android.gradle`, upstream's
-  build file still says 28). Below Android 9 BusyCall runs **phone-only**: no native library,
+- `minSdk` is **24** (owner, 2026-12-17; set in `app/build.gradle.kts`). Below Android 9 BusyCall runs **phone-only**: no native library,
   no SIP numbers, Phone (SIM) calls and blocking through upstream's InCallService.
   `docs/SPIKES.md` S1.
 - Hard-coded `com.tutpro.baresip…` strings (intent actions, notification
