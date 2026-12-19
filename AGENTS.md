@@ -315,12 +315,20 @@ BusyCall additions:
 - **Text is larger than the guide's minimums** (owner, 2026-11-20): body 18 sp, labels 16 sp,
   metadata 14 sp, headers 20 sp (`bc_dimens.xml`); ring labels 12 sp so they fit.
 
-- **Black with gray accents** (owner, 2026-11-20). Background `#000000`; title and
-  softkey bars `#121214` with a 1 dp `#3A3A3E` divider; focus = 2 dp ring `#BDBDBD`
-  over a `#2A2A2E` tint (the guide's `list_row_selector`, recolored); accent text
-  `#D0D0D0`, `#E0E0E0`; footer hints `#C8C8C8`. Names live in `bc_colors.xml`
-  (`bc_bar`, `bc_focus_ring`, `bc_focus_tint`, `bc_accent`, `bc_accent_soft`), never
-  raw hex in layouts. `ui/PaletteTest` checks text stays ≥ 7:1.
+- **Two themes, light by default** (owner, 2026-12-19). Settings › Theme: Follow system
+  (default) · Light · Dark (`data/ThemeChoice`, `ui/ThemeMode`, applied as a uiMode override in
+  `FlipBaseActivity.attachBaseContext`). Android 9 has no dark-mode setting, so Follow system is
+  light there. A call screen is never redrawn mid-call (`uiMode` in its `configChanges`).
+  - **Light** (`values/bc_colors.xml`): the dark palette inverted. Background light gray
+    `#E4E4E6`, bars `#D4D4D8`, black text, dark-gray accents, muted text and focus ring
+    (`#2E2E32`–`#3A3A3E`) over a `#C4C4C8` tint; darker green/red/amber for dots and icons.
+  - **Dark** (`values-night/bc_colors.xml`, owner 2026-11-20): background `#000000`; bars
+    `#121214` with a 1 dp `#3A3A3E` divider; focus = 2 dp ring `#BDBDBD` over a `#2A2A2E` tint;
+    accent text `#D0D0D0`, `#E0E0E0`; footer hints `#C8C8C8`.
+  - Both files define the same names (`bc_bar`, `bc_focus_ring`, `bc_accent`, …; white on the
+    green/red buttons is `bc_text_on_color`), never raw hex in layouts. The framework theme
+    parents are in `bc_themes.xml` (light) and `values-night/bc_themes.xml`. `ui/PaletteTest`
+    checks text stays ≥ 7:1 in both.
 - Color only where it means something: Call/Answer green `#1E7A34`, Decline/End red
   `#C62828` (always with an icon and a label), status dots, red for missed calls
   and errors.

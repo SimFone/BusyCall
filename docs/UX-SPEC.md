@@ -4,7 +4,8 @@ The contract for each screen that exists in code. `PLAN.md §5` is the full list
 not); the previews are the visual reference. Update this file in the same change as any
 screen, key or label (AGENTS.md §12).
 
-Look (owner, 2026-11-20): black with gray accents; green Call/Answer, red End/Decline. Options
+Look: light gray with black and dark-gray accents by default, or black with gray accents
+(Settings › Theme, owner 2026-12-19); green Call/Answer, red End/Decline. Options
 holds only what isn't on screen. Callers that are phone numbers show as the number
 (`(378) 234-3189`) or the contact's name, whatever server they came through (`bridge/PeerName`).
 
@@ -13,7 +14,7 @@ Everywhere (`ui/FlipBaseActivity`): while a call is active, an **"On call · 03:
 MENU press, or Settings › Options key). The footer's "Options" label is also tappable.
 OK activates the focused row or button. BACK goes back (Clear is BACK on Kyocera). Unknown
 keys show "Unhandled key N (scan M)". Actions fire on key UP.
-Menus and confirmations are `AlertDialog`s drawn as a rounded dark card with an accent title
+Menus and confirmations are `AlertDialog`s drawn as a rounded card (light or dark by the theme) with an accent title
 (and an optional question under it); the selected row gets the focus ring, drawn behind its text.
 
 ## S1 Home (`home/HomeActivity`) — launcher, and the call log
@@ -145,7 +146,11 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   When off, the status notification shows BusyCall's D-pad icon (`bc_ic_notification`).
 - **Key log:** the last 8 keys BusyCall saw (e.g. "BACK 4 · scan 158 · screen"), newest on the
   row, all of them on OK. Digits show only as "digit". Used to learn what a phone sends for END.
-- Options key: Right/Left softkey (OK toggles). About: baresip-studio and license notice.
+- Options key: Right/Left softkey (OK toggles).
+- **Theme:** Follow system (default) · Light · Dark, in a card with ✓ on the current one. The row
+  says "Follow system (light on this phone)" on Android 9, which has no dark mode. Settings redraws
+  at once; other screens when you return to them; a call screen never mid-call.
+- About: baresip-studio and license notice.
 
 ## S2 Dialer (`dialer/DialerActivity`)
 - **Shows:** Number or name (a display: keys type into it, no keyboard; focused), up to 3

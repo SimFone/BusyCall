@@ -213,7 +213,7 @@ Each screen fits about one 240×320 screen. Previews:
 | S7c | **Make a setup code** | Step 1: **Save setup page to phone** button + result line; steps 2–4: "Move busycall-setup.html to a computer over USB, Bluetooth, or SD card", open it and fill it in, then come back and scan (§5.1) | Save again · Save to SD card · Send by Bluetooth |
 | S7a | **Setup code found** | After a paste or scan: Name, Server, Extension · Password (hidden), Connection; OK on a line edits it; **Save and connect** | — |
 | S8 | **Number setup** (Type it in) | Name (e.g. "Office"), Server, Extension, Auth ID, Password, Transport, "Test connection"; a "More options…" row (the guide §3: Options may not work while typing) | Advanced (codecs, DTMF mode, voicemail number) |
-| S9 | **Settings** | Audio · Advanced (Options on left, check for updates) · About (licenses) | — |
+| S9 | **Settings** | Theme (Follow system · Light · Dark) · Audio · Advanced (Options on left, check for updates) · About (licenses) | — |
 | S10 | **Problem** | Plain-language reason ("Wrong extension or password", "Can't reach pbx.example.com") and Retry | — |
 
 ### 5.1 Setup codes: paste a link or scan a QR code
