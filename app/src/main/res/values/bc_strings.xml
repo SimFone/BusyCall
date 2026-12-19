@@ -374,6 +374,14 @@
     <string name="bc_blocked_title">Blocked calls</string>
     <string name="bc_blocked_footer">OK: details · CALL: call back</string>
     <string name="bc_blocked_empty">No blocked calls.</string>
+    <!-- Call blocking (top of Blocked calls, and Settings): the block mode of every number. -->
+    <string name="bc_blocking_title">Call blocking</string>
+    <!-- Call blocking's summary when the numbers have different modes. -->
+    <string name="bc_blocking_mixed">Different for each number</string>
+    <!-- Title of the Off / Known spam / Not in contacts menu. %1$s: a number, e.g. "Office · 104". -->
+    <string name="bc_blocking_for">Block calls · %1$s</string>
+    <!-- Toast: no number can block yet. -->
+    <string name="bc_blocking_none">Nothing to block yet. Add a number, or turn on Settings › Use for phone (SIM) calls.</string>
     <!-- A blocked call's second line. %1$s why, %2$s "to Office". The time is beside the name. -->
     <string name="bc_blocked_line">%1$s · %2$s</string>
     <!-- A blocked call with where the number is from. %1$s why, %2$s "Ohio", %3$s "to Office". -->

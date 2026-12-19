@@ -138,6 +138,8 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   OK → card "Default for new calls" with every number (the Call from… list, ★ first); picking one
   makes it ★, toast "New calls go out from Office". No numbers: "Add a number first", OK opens
   Numbers. Before the phone service is up: "Starting the phone service…".
+- **Call blocking** (second row; owner, 2026-12-19): the same row and menus as at the top of
+  Blocked calls.
 - **Decline messages** (phones with a SIM): "Phone (SIM) calls · your phone's quick responses".
   OK opens Android's quick-responses editor (`ACTION_SHOW_RESPOND_VIA_SMS_SETTINGS`); if the
   phone has none, a toast: "Open the phone's own Phone app › Settings › Quick responses".
@@ -210,6 +212,11 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   Options › Allow contacts".
 
 ## Blocked calls (`blocking/BlockedActivity`) — Home › Options › Blocked calls
+- **First row, Call blocking** (owner, 2026-12-19): "Known spam" when every number blocks the
+  same way, else "Different for each number". OK with one number: the card "Block calls · Office ·
+  104" (Off · Known spam · Not in contacts). With several (Phone (SIM) included while SIM calls
+  use BusyCall): a card listing each number with its mode, then that card. No number yet: a toast
+  "Nothing to block yet…". The same choice stays in Numbers (Edit, and Phone (SIM) › Block calls…).
 - **Shows:** each blocked call, newest first, in Home's row: name/number with the time beside it /
   `reason · Ohio · to <number>`
   (where the number is from, when known)

@@ -22,12 +22,13 @@ import com.tutpro.baresip.R
  * Blocked calls (owner, 2026-11-20): every call BusyCall's blocking rejected, newest first.
  * Works like Home's call log (owner, 2026-12-02): a red blocked-phone icon, the name, then
  * `Spam · Ohio · to Office · 9:42`; OK opens Blocked details, CALL (or holding OK) calls back
- * from the number it was to. A rejected caller normally reached voicemail.
+ * from the number it was to. A rejected caller normally reached voicemail. The first row is
+ * Call blocking (owner, 2026-12-19), where each number's block mode is set.
  */
 class BlockedActivity : FlipBaseActivity() {
 
     private val viewModel = BlockedViewModel()
-    private lateinit var list: RowList<BlockedRow>
+    private lateinit var list: RowList<BlockedItem>
     private lateinit var hint: TextView
     private val blockedIcon by lazy { getDrawable(R.drawable.bc_ic_call_blocked) }
 
@@ -40,18 +41,15 @@ class BlockedActivity : FlipBaseActivity() {
         hint = findViewById(R.id.bc_list_hint)
         list = RowList(
             findViewById(R.id.bc_listview),
-            listOf(R.layout.bc_call_row),
-            layoutOf = { R.layout.bc_call_row },
-            bind = { row, item ->
-                row.findViewById<ImageView>(R.id.bc_call_row_icon).apply {
-                    setImageDrawable(blockedIcon)
-                    contentDescription = getString(R.string.bc_reason_blocked)
+            listOf(R.layout.bc_row, R.layout.bc_call_row),
+            layoutOf = { if (it is BlockedItem.Call) R.layout.bc_call_row else R.layout.bc_row },
+            bind = ::bindRow,
+            onClick = {
+                when (it) {
+                    BlockedItem.Setting -> CallBlockingMenu.open(this, onChanged = ::render)
+                    is BlockedItem.Call -> BlockedDetailsActivity.open(this, it.row.item)
                 }
-                row.findViewById<TextView>(R.id.bc_call_row_name).text = item.item.peerName
-                row.findViewById<TextView>(R.id.bc_call_row_time).text = Words.time(this, item.time)
-                row.findViewById<TextView>(R.id.bc_call_row_line).text = BlockedText.line(this, item)
             },
-            onClick = { BlockedDetailsActivity.open(this, it.item) },
         )
         setFooterHint(getString(R.string.bc_blocked_footer))
     }
@@ -63,7 +61,7 @@ class BlockedActivity : FlipBaseActivity() {
 
     /** CALL or a held OK calls back; a short OK opens details (the row's click). */
     override fun onCallOrOk(held: Boolean, callKey: Boolean): Boolean {
-        val row = list.selected() ?: return false
+        val row = (list.selected() as? BlockedItem.Call)?.row ?: return false
         if (!held && !callKey) return false
         val (fromId, dial) = viewModel.callBackTarget(row)
         Calling.start(this, dial, row.item.peerName, held = false, callBackFrom = fromId)
@@ -74,9 +72,35 @@ class BlockedActivity : FlipBaseActivity() {
         val rows = viewModel.rows()
         hint.text = if (rows.isEmpty()) getString(R.string.bc_blocked_empty) else ""
         hint.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
-        list.submit(rows)
+        list.submit(listOf(BlockedItem.Setting) + rows.map { BlockedItem.Call(it) })
         list.focusIfNothingFocused(currentFocus)
     }
+
+    private fun bindRow(row: View, item: BlockedItem) {
+        when (item) {
+            BlockedItem.Setting -> {
+                Rows.setText(row.findViewById(R.id.bc_row_title), getString(R.string.bc_blocking_title))
+                Rows.setText(row.findViewById(R.id.bc_row_subtitle), CallBlockingMenu.summary(this))
+                Rows.tone(row.findViewById(R.id.bc_row_subtitle), RowTone.Muted)
+                Rows.setText(row.findViewById(R.id.bc_row_trailing), null)
+            }
+            is BlockedItem.Call -> {
+                row.findViewById<ImageView>(R.id.bc_call_row_icon).apply {
+                    setImageDrawable(blockedIcon)
+                    contentDescription = getString(R.string.bc_reason_blocked)
+                }
+                row.findViewById<TextView>(R.id.bc_call_row_name).text = item.row.item.peerName
+                row.findViewById<TextView>(R.id.bc_call_row_time).text = Words.time(this, item.row.time)
+                row.findViewById<TextView>(R.id.bc_call_row_line).text = BlockedText.line(this, item.row)
+            }
+        }
+    }
+}
+
+/** Blocked calls' rows: Call blocking, then the blocked calls. */
+sealed class BlockedItem {
+    object Setting : BlockedItem()
+    data class Call(val row: BlockedRow) : BlockedItem()
 }
 
 /** "Spam · Ohio · to Office" (the place left out when unknown); the time is beside the name. */

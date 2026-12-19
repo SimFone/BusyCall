@@ -71,6 +71,9 @@ class ScreensTest {
         contacts += ContactUi("Anna Becker", listOf(ContactNumberUi("Mobile", "tel:+15550198", "+15550198")))
         contacts += ContactUi("Connor Diaz", listOf(ContactNumberUi("Work", "sip:221@pbx.school.org", "221")))
         contacts += ContactUi("Maria Lopez", listOf(ContactNumberUi("Mobile", "tel:+15550123", "+15550123")))
+        blockedList += com.busycall.app.bridge.BlockedUi("sip:104@pbx.school.org", "Office", "tel:+15550111",
+            "+1 555 0111", System.currentTimeMillis() - 40 * 60_000, com.busycall.app.bridge.BlockReason.Spam)
+        setBlockMode("sip:104@pbx.school.org", com.busycall.app.bridge.BlockMode.KnownSpam)
     }
 
     @Before fun setUp() { Bridges.override = bridge; SystemBars.keypad = null }
@@ -130,6 +133,7 @@ class ScreensTest {
         shoot("contacts$suffix", ContactsActivity::class)
         shoot("numbers$suffix", NumbersActivity::class)
         shoot("settings$suffix", SettingsActivity::class)
+        shoot("blocked$suffix", com.busycall.app.blocking.BlockedActivity::class)
         ringing(); shoot("incoming$suffix", IncomingCallActivity::class, callIntent())
         talking(); shoot("in-call$suffix", InCallActivity::class, callIntent())
     }
