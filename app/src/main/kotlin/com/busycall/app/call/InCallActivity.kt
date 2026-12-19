@@ -14,6 +14,7 @@ import com.busycall.app.keys.EndAction
 import com.busycall.app.keys.EndKeyDecision
 import com.busycall.app.keys.LogicalKey
 import com.busycall.app.ui.CallScreens
+import com.busycall.app.ui.DialPad
 import com.busycall.app.ui.FlipBaseActivity
 import com.busycall.app.ui.MenuItem
 import com.tutpro.baresip.R
@@ -30,6 +31,8 @@ import com.tutpro.baresip.R
  * - The softkey is "Home": the phone's home screen, the call carries on (the On-call bar and
  *   notification bring it back). BACK leaves the screen the same way. There's no End call bar
  *   and no Options menu in a call: the red centre key ends it (AGENTS §0 rule 5).
+ * - On a phone with no number keys, a Keypad button swaps the ring for the on-screen pad (tones
+ *   go out per tap); a red End call sits beside Hide keypad while the pad shows.
  */
 class InCallActivity : FlipBaseActivity() {
 
@@ -63,6 +66,7 @@ class InCallActivity : FlipBaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        CallScreens.showOverLock(this, turnScreenOn = false)
         setContentView(R.layout.bc_activity_incall)
         viewModel.callId = intent.getLongExtra(CallRouter.EXTRA_CALL_ID, 0L).takeIf { it != 0L }
         title = findViewById(R.id.bc_title)
@@ -84,8 +88,30 @@ class InCallActivity : FlipBaseActivity() {
         hold.setOnClickListener { act(RingKey.Right) }
         add.setOnClickListener { act(RingKey.Down) }
         end.setOnClickListener { act(RingKey.Center) }
+        setUpPad()
         setFooterHint(getString(R.string.bc_incall_footer))
         end.post { end.requestFocus() }
+    }
+
+    /** Touch-only phones: the Keypad button and the pad it shows in place of the ring. */
+    private fun setUpPad() {
+        if (!DialPad.wanted(this)) return
+        val ring = findViewById<View>(R.id.bc_call_ring)
+        val pad = findViewById<android.widget.LinearLayout>(R.id.bc_call_pad)
+        val toggle = findViewById<TextView>(R.id.bc_call_keypad)
+        val padEnd = findViewById<TextView>(R.id.bc_call_pad_end)
+        DialPad.attach(pad, onKey = { if (viewModel.digit(it)) refresh() })
+        pad.visibility = View.GONE
+        findViewById<View>(R.id.bc_call_pad_bar).visibility = View.VISIBLE
+        padEnd.paint.isFakeBoldText = true
+        padEnd.setOnClickListener { hangUp(); lastState = null; refresh() }
+        toggle.setOnClickListener {
+            val showPad = pad.visibility != View.VISIBLE
+            pad.visibility = if (showPad) View.VISIBLE else View.GONE
+            ring.visibility = if (showPad) View.GONE else View.VISIBLE
+            padEnd.visibility = pad.visibility
+            toggle.setText(if (showPad) R.string.bc_call_keypad_hide else R.string.bc_call_keypad)
+        }
     }
 
     /** A second call placed from "+ Call" comes back here: show the newest call. */
@@ -179,15 +205,17 @@ class InCallActivity : FlipBaseActivity() {
                 ConnectStep.NoReplaces -> toast(R.string.bc_transfer_no_replaces)
                 ConnectStep.Failed -> toast(R.string.bc_transfer_failed)
             }
-            InCallAction.HangUp -> {
-                viewModel.callId?.let { Bridges.current.hangup(this, it) }
-                // The on-screen End stays in the app: back to the other call, else the screen before.
-                if (!viewModel.followOther()) finish()
-            }
+            InCallAction.HangUp -> hangUp()
             InCallAction.Nothing -> {}
         }
         lastState = null
         refresh()
+    }
+
+    /** The on-screen End stays in the app: back to the other call, else the screen before. */
+    private fun hangUp() {
+        viewModel.callId?.let { Bridges.current.hangup(this, it) }
+        if (!viewModel.followOther()) finish()
     }
 
     private fun toast(text: Int) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()

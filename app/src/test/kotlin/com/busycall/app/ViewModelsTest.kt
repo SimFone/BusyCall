@@ -99,7 +99,16 @@ class ViewModelsTest {
         assertTrue(HomeViewModel(FakeBridge(numbers = mutableListOf(office))).state().trouble.isEmpty())
         val empty = HomeViewModel(FakeBridge()).state()
         assertTrue(empty.noNumbers)
+        assertFalse(empty.setUpSim)
         assertTrue(empty.calls.isEmpty())
+    }
+
+    @Test fun `home below Android 9 offers phone (SIM) calls until BusyCall is the phone app, never a number`() {
+        val phoneOnly = FakeBridge().apply { voip = false }
+        val before = HomeViewModel(phoneOnly, phoneApp = { false }).state()
+        assertFalse(before.noNumbers)
+        assertTrue(before.setUpSim)
+        assertFalse(HomeViewModel(phoneOnly, phoneApp = { true }).state().setUpSim)
     }
 
     // ---- Numbers ----

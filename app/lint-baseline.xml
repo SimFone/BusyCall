@@ -1,0 +1,2309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.5.0" type="baseline" client="gradle" dependencies="false" name="AGP (9.5.0)" variant="all" version="9.5.0">
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 26 (current min is 24): `android.Manifest.permission#READ_PHONE_NUMBERS`"
+        errorLine1="            Manifest.permission.READ_PHONE_NUMBERS.takeIf { Build.VERSION.SDK_INT >= 26 },"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/bridge/BaresipBridge.kt"
+            line="754"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_DIALER`"
+        errorLine1="                    val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="1033"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_SMS`"
+        errorLine1="                    val hasSmsRole = hasRole(RoleManager.ROLE_SMS)"
+        errorLine2="                                             ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="1034"
+            column="46"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_DIALER`"
+        errorLine1="            val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9"
+        errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="2576"
+            column="41"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_SMS`"
+        errorLine1="            val hasSmsRole = hasRole(RoleManager.ROLE_SMS)"
+        errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="2577"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_DIALER`"
+        errorLine1="        val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="2657"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_SMS`"
+        errorLine1="        val hasSmsRole = hasRole(RoleManager.ROLE_SMS)"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="2658"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_DIALER`"
+        errorLine1="            val isDefaultDialer = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9"
+        errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="2704"
+            column="43"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.app.role.RoleManager#ROLE_SMS`"
+        errorLine1="            val hasSmsRole = hasRole(RoleManager.ROLE_SMS)"
+        errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="2705"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="InlinedApi"
+        message="Field requires API level 29 (current min is 24): `android.telephony.SubscriptionManager#DEFAULT_SUBSCRIPTION_ID`"
+        errorLine1="    fun getLine1Number(ctx: Context, subscriptionId: Int = SubscriptionManager.DEFAULT_SUBSCRIPTION_ID): String? {"
+        errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/Utils.kt"
+            line="1529"
+            column="60"/>
+    </issue>
+
+    <issue
+        id="OldTargetApi"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details."
+        errorLine1="        targetSdk = 36"
+        errorLine2="        ~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle.kts"
+            line="15"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="PrivateApi"
+        message="Accessing internal APIs via reflection is not supported and may not work on all devices or in the future"
+        errorLine1="            val method: Method = wm.javaClass.getDeclaredMethod(&quot;isWifiApEnabled&quot;)"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/Utils.kt"
+            line="526"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="InflateParams"
+        message="Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout&apos;s root element)"
+        errorLine1="        val view = LayoutInflater.from(activity).inflate(R.layout.bc_menu_title, null)"
+        errorLine2="                                                                                 ~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/ui/Menus.kt"
+            line="144"
+            column="82"/>
+    </issue>
+
+    <issue
+        id="RedundantLabel"
+        message="Redundant label can be removed"
+        errorLine1="            android:label=&quot;@string/app_name&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="126"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="AndroidGradlePluginVersion"
+        message="A newer version of com.android.tools.build:gradle than 9.5.0 is available: 9.5.3"
+        errorLine1="gradleVersion = &quot;9.5.0&quot;"
+        errorLine2="                ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="8"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose:compose-bom than 2026.09.00 is available: 2026.12.00"
+        errorLine1="composeBom = &quot;2026.09.00&quot;"
+        errorLine2="             ~~~~~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="4"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.core:core-ktx than 1.19.1 is available: 1.20.0"
+        errorLine1="coreKtx = &quot;1.19.1&quot;"
+        errorLine2="          ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="5"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.fragment:fragment-ktx than 1.9.1 is available: 1.9.2"
+        errorLine1="fragmentKtx = &quot;1.9.1&quot;"
+        errorLine2="              ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="7"
+            column="15"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-process than 2.11.0 is available: 2.11.1"
+        errorLine1="lifecycleProcess = &quot;2.11.0&quot;"
+        errorLine2="                   ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="14"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.11.0 is available: 2.11.1"
+        errorLine1="lifecycleRuntimeCompose = &quot;2.11.0&quot;"
+        errorLine2="                          ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="15"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.lifecycle:lifecycle-viewmodel-ktx than 2.11.0 is available: 2.11.1"
+        errorLine1="lifecycleViewmodelKtx = &quot;2.11.0&quot;"
+        errorLine2="                        ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="16"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose.ui:ui than 1.12.1 is available: 1.13.1"
+        errorLine1="ui = &quot;1.12.1&quot;"
+        errorLine2="     ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="20"
+            column="6"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose.foundation:foundation-android than 1.12.1 is available: 1.13.1"
+        errorLine1="foundationAndroid = &quot;1.12.1&quot;"
+        errorLine2="                    ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="21"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose.runtime:runtime-livedata than 1.12.1 is available: 1.13.1"
+        errorLine1="runtimeLivedata = &quot;1.12.1&quot;"
+        errorLine2="                  ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="22"
+            column="19"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose.material3:material3 than 1.4.0 is available: 1.5.0"
+        errorLine1="composeMaterial3 = &quot;1.4.0&quot;"
+        errorLine2="                   ~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="23"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose.runtime:runtime than 1.12.1 is available: 1.13.1"
+        errorLine1="runtime = &quot;1.12.1&quot;"
+        errorLine2="          ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="26"
+            column="11"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of androidx.compose.ui:ui-text than 1.12.1 is available: 1.13.1"
+        errorLine1="uiText = &quot;1.12.1&quot;"
+        errorLine2="         ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="27"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="LockedOrientationActivity"
+        message="Expecting `android:screenOrientation=&quot;unspecified&quot;` or `&quot;fullSensor&quot;` for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices"
+        errorLine1="            android:screenOrientation=&quot;portrait&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="177"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlin.plugin.compose than 2.4.21 is available: 2.5.0"
+        errorLine1="kotlin = &quot;2.4.21&quot;"
+        errorLine2="         ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="9"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlin.plugin.serialization than 2.4.21 is available: 2.5.0"
+        errorLine1="kotlinSerializationPlugin = &quot;2.4.21&quot;"
+        errorLine2="                            ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="11"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of org.jetbrains.kotlinx:kotlinx-serialization-json than 1.12.0 is available: 1.13.0"
+        errorLine1="kotlinxSerializationJson = &quot;1.12.0&quot;"
+        errorLine2="                           ~~~~~~~~">
+        <location
+            file="../gradle/libs.versions.toml"
+            line="13"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="DiscouragedApi"
+        message="Fixed screen orientations will be ignored in most cases, starting from Android 16. Android is moving toward a model where apps are expected to adapt to various orientations, display sizes, and aspect ratios."
+        errorLine1="            android:screenOrientation=&quot;portrait&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="177"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="    private val blockedIcon by lazy { getDrawable(R.drawable.bc_ic_call_blocked) }"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/blocking/BlockedActivity.kt"
+            line="32"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="            CallIcon.In to getDrawable(R.drawable.bc_ic_call_in),"
+        errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/home/HomeActivity.kt"
+            line="307"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="            CallIcon.Out to getDrawable(R.drawable.bc_ic_call_out),"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/home/HomeActivity.kt"
+            line="308"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="            CallIcon.Missed to getDrawable(R.drawable.bc_ic_call_missed),"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/home/HomeActivity.kt"
+            line="309"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="            selector = activity.getDrawable(R.drawable.bc_focus_row)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/ui/Menus.kt"
+            line="60"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="            selector = activity.getDrawable(R.drawable.bc_focus_row)"
+        errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/ui/Menus.kt"
+            line="60"
+            column="24"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="        list.selector = list.context.getDrawable(R.drawable.bc_focus_row)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/ui/RowList.kt"
+            line="50"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="        list.selector = list.context.getDrawable(R.drawable.bc_focus_row)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/ui/RowList.kt"
+            line="50"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="UseCompatLoadingForDrawables"
+        message="Use `AppCompatResources.getDrawable()`"
+        errorLine1="        val dot: Drawable? = view.context.getDrawable(R.drawable.bc_dot)?.mutate()"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/ui/Words.kt"
+            line="101"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableTopCompat` instead of `android:drawableTop`"
+        errorLine1="                    android:drawableTop=&quot;@drawable/bc_ic_speaker&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incall.xml"
+            line="84"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableTopCompat` instead of `android:drawableTop`"
+        errorLine1="                    android:drawableTop=&quot;@drawable/bc_ic_mute&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incall.xml"
+            line="93"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableTopCompat` instead of `android:drawableTop`"
+        errorLine1="                    android:drawableTop=&quot;@drawable/bc_ic_call_end&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incall.xml"
+            line="99"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableTint` instead of `android:drawableTint`"
+        errorLine1="                    android:drawableTint=&quot;@color/bc_text_on_bar&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incall.xml"
+            line="100"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableTopCompat` instead of `android:drawableTop`"
+        errorLine1="                    android:drawableTop=&quot;@drawable/bc_ic_hold&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incall.xml"
+            line="106"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="UseCompatTextViewDrawableXml"
+        message="Use `app:drawableTopCompat` instead of `android:drawableTop`"
+        errorLine1="                    android:drawableTop=&quot;@drawable/bc_ic_add_call&quot;"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incall.xml"
+            line="115"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;usuario&quot; is a common misspelling; did you mean &quot;usuário&quot; or &quot;utilizador&quot;?"
+        errorLine1="    &lt;string name=&quot;invalid_aor&quot;>usuario@dominio[:porta][;transport=udp|tcp|tls] inválido \&apos;%1$s\&apos;&lt;/string>"
+        errorLine2="                               ~~~~~~~">
+        <location
+            file="src/main/res/values-pt/strings.xml"
+            line="69"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;media&quot; is a common misspelling; did you mean &quot;medier&quot;?"
+        errorLine1="    &lt;string name=&quot;about_text&quot;>&lt;![CDATA[&lt;h1>Baresip-bibliotek basert på SIP-brukeragent&lt;/h1> &lt;p>Juha Heinanen &lt;jh@tutpro.com>&lt;/p> &lt;p>Version %1$s&lt;/p> &lt;h2>Brukshint&lt;/h2> &lt;ul> &lt;li>Sjekk at oppsettets forvalgte verdier passer for deg (klikk på elementtitlene for hjelp).&lt;/li>&lt;li>Registreringstatus for konto vises med en fargelagt prikk: Grønn (vellykket registrering, gul (registrering underveis), rød (mislykket registrering), hvit (registrering har ikke blitt aktivert).&lt;/li> &lt;li>Opprett så én eller flere kontoer (igjen, klikk på elementtitlene for hjelp).&lt;/li> &lt;li>Likemenn i samtaler og meldinger kan legges til ved lange trykk.&lt;/li> &lt;li>Lange trykk kan også brukes til å fjerne samtaler, sludringer, meldinger, og kontakter.&lt;/li> &lt;li>Trykk/langt trykk på kontaktikon kan brukes for å installere/fjerne billedavatar.&lt;/li> &lt;li>Klikk når ringeren ikke er angitt for å ringe opp forrige samtalepartner.&lt;/li> &lt;li>Hvis du ikke kan høre motparten, prøv å øke media-lydstyrken.&lt;/li> &lt;/ul> &lt;h2>Kjente problemer&lt;/h2> &lt;ul> &lt;li>På grunn av en biblioteksbegrensning, støtter ikke baresip flerfoldige samtidige nettverksgrensesnitt.&lt;/li> &lt;/ul> &lt;h2>Kildekode&lt;/h2> Tilgjengelig på &lt;a href=https://github.com/juha-h/baresip-studio>GitHub&lt;/a>, der feil også kan innrapporteres.]]&gt;&lt;/string>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ~~~~~">
+        <location
+            file="src/main/res/values-nb-rNO/strings.xml"
+            line="84"
+            column="956"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;Media&quot; is a common misspelling; did you mean &quot;Medier&quot;?"
+        errorLine1="    &lt;string name=&quot;media_nat&quot;>Media NAT-gjennomgang&lt;/string>"
+        errorLine2="                             ~~~~~">
+        <location
+            file="src/main/res/values-nb-rNO/strings.xml"
+            line="90"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;media&quot; is a common misspelling; did you mean &quot;medier&quot;?"
+        errorLine1="    &lt;string name=&quot;media_nat_help&quot;>Velger media NAT-gjennomgangsprotokoll (hvis noen). Mulige valg er STUN (øktgjennomgangsverktøy for NAT, RFC 5389) og ICE (interaktivt tilkoblingstilknytning, RFC 5245).&lt;/string>"
+        errorLine2="                                         ~~~~~">
+        <location
+            file="src/main/res/values-nb-rNO/strings.xml"
+            line="91"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;ausgeschalten&quot; is a common misspelling; did you mean &quot;ausgeschaltet&quot;?"
+        errorLine1="    &lt;string name=&quot;rec_in_call&quot;>Aufnahme kann nur ein- oder ausgeschalten werden wenn der Ruf nicht verbunden ist&lt;/string>"
+        errorLine2="                                                           ~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="119"
+            column="60"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;usuario&quot; is a common misspelling; did you mean &quot;usuário&quot; or &quot;utilizador&quot;?"
+        errorLine1="    &lt;string name=&quot;invalid_aor&quot;>usuario@dominio[:porta][;transport=udp|tcp|tls] inválido \&apos;%1$s\&apos;&lt;/string>"
+        errorLine2="                               ~~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/strings.xml"
+            line="122"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;muß&quot; is a common misspelling; did you mean &quot;muss&quot;?"
+        errorLine1="    &lt;string name=&quot;restored&quot;>Anwendungsdaten wurden wiederhergestellt und baresip muß neugestartet werden. Neustarten?&lt;/string>"
+        errorLine2="                                                                                 ~~~">
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="171"
+            column="82"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;própia&quot; is a common misspelling; did you mean &quot;própria&quot;?"
+        errorLine1="    &lt;string name=&quot;about_text_plus&quot;>&lt;![CDATA[\n \u0020 \u0020 \u0020 \u0020&lt;h1>Biblioteca Baresip baseado em agente de usuário SIP com vídeo chamadas&lt;/h1>\n \u0020 \u0020 \u0020 \u0020&lt;p>Juha Heinanen &amp;lt;jh@tutpro.com&amp;gt;&lt;/p>\n \u0020 \u0020 \u0020 \u0020&lt;p>Versão %1$s&lt;/p>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Dicas de uso&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Verifique se os valores padrão nas configurações do baresip+ atendem às suas necessidades\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020(toque nos títulos dos itens para obter ajuda).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Então em Contas, crie uma ou mais contas (novamente clique nos títulos para ajuda).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O estado de uma conta é mostrado com um ponto colorido: verde (registro\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020bem sucedido), amarelo (registro em progresso), vermelho (registro falhou), branco\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020(registro não foi ativado).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Toque nos três pontos para ir direto para a configuração da conta.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O gesto de deslizar para baixo causa o novo registro da conta exibida no momento.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Um toque longo na conta exibida no momento ativa ou desativa o registro da conta.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Gestos para a esquerda/direita alternam as contas.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O participante da chamada anterior pode ser selecionado novamente tocando no ícone\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020de chamada quando o \&quot;Callee\&quot; estiver vazio.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Os pares de chamadas e mensagens podem ser adicionados aos contatos por meio de toques longos.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Os toques longos também podem ser usados para remover chamadas, bate-papos, mensagens e contatos.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Toque/toque longo no ícone do contato pode ser usado para instalar/remover o avatar da imagem.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Consulte a &lt;a href=&quot;https://github.com/juha-h/baresip-studio/wiki&quot;>Wiki&lt;/a> para obter\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020mais informações.&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Problemas conhecidos&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Nas chamadas com vídeo, o dispositivo precisa ser mantido no modo paisagem,\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020girado 90 graus para a esquerda em relação à orientação retrato.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>A própia visualização automática não é exibida corretamente quando o\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020fluxo de vídeo é somente envio.&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Política de privacidade&lt;/h2>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020A política de privacidade está disponível &lt;a href=&quot;https://raw.githubusercontent.com/juha-h/baresip-studio/video/PrivacyPolicy.txt&quot;>aqui&lt;/a>.\n \u0020 \u0020 \u0020 \u0020&lt;h2>Código fonte&lt;/h2>\n \u0020 \u0020 \u0020 \u0020O código fonte está disponível no &lt;a href=&quot;https://github.com/juha-h/baresip-studio&quot;>GitHub&lt;/a>,\n \u0020 \u0020 \u0020 \u0020onde os problemas encontrados também podem ser reportados.\n \u0020 \u0020 \u0020 \u0020&lt;h2>Licenças&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>Cláusula BSD-3&lt;/b> exceto os seguintes:&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>Apache 2.0&lt;/b>, codecs AMR e segurança TLS&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>AGPLv4&lt;/b>, criptografia de mídia ZRTP&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU LGPL 2.1&lt;/b> G.722, G.726, e codecs Codec2&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU GPLv3&lt;/b> codec G.729&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU GPLv2&lt;/b> codecs H.264 e H.265&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>AOMedia&lt;/b> codec AV1&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020]]&gt;&lt;/string>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/strings.xml"
+            line="188"
+            column="2905"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;video&quot; is a common misspelling; did you mean &quot;vídeo&quot;?"
+        errorLine1="    &lt;string name=&quot;about_text_plus&quot;>&lt;![CDATA[\n \u0020 \u0020 \u0020 \u0020&lt;h1>Biblioteca Baresip baseado em agente de usuário SIP com vídeo chamadas&lt;/h1>\n \u0020 \u0020 \u0020 \u0020&lt;p>Juha Heinanen &amp;lt;jh@tutpro.com&amp;gt;&lt;/p>\n \u0020 \u0020 \u0020 \u0020&lt;p>Versão %1$s&lt;/p>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Dicas de uso&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Verifique se os valores padrão nas configurações do baresip+ atendem às suas necessidades\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020(toque nos títulos dos itens para obter ajuda).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Então em Contas, crie uma ou mais contas (novamente clique nos títulos para ajuda).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O estado de uma conta é mostrado com um ponto colorido: verde (registro\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020bem sucedido), amarelo (registro em progresso), vermelho (registro falhou), branco\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020(registro não foi ativado).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Toque nos três pontos para ir direto para a configuração da conta.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O gesto de deslizar para baixo causa o novo registro da conta exibida no momento.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Um toque longo na conta exibida no momento ativa ou desativa o registro da conta.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Gestos para a esquerda/direita alternam as contas.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O participante da chamada anterior pode ser selecionado novamente tocando no ícone\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020de chamada quando o \&quot;Callee\&quot; estiver vazio.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Os pares de chamadas e mensagens podem ser adicionados aos contatos por meio de toques longos.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Os toques longos também podem ser usados para remover chamadas, bate-papos, mensagens e contatos.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Toque/toque longo no ícone do contato pode ser usado para instalar/remover o avatar da imagem.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Consulte a &lt;a href=&quot;https://github.com/juha-h/baresip-studio/wiki&quot;>Wiki&lt;/a> para obter\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020mais informações.&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Problemas conhecidos&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Nas chamadas com vídeo, o dispositivo precisa ser mantido no modo paisagem,\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020girado 90 graus para a esquerda em relação à orientação retrato.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>A própia visualização automática não é exibida corretamente quando o\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020fluxo de vídeo é somente envio.&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Política de privacidade&lt;/h2>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020A política de privacidade está disponível &lt;a href=&quot;https://raw.githubusercontent.com/juha-h/baresip-studio/video/PrivacyPolicy.txt&quot;>aqui&lt;/a>.\n \u0020 \u0020 \u0020 \u0020&lt;h2>Código fonte&lt;/h2>\n \u0020 \u0020 \u0020 \u0020O código fonte está disponível no &lt;a href=&quot;https://github.com/juha-h/baresip-studio&quot;>GitHub&lt;/a>,\n \u0020 \u0020 \u0020 \u0020onde os problemas encontrados também podem ser reportados.\n \u0020 \u0020 \u0020 \u0020&lt;h2>Licenças&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>Cláusula BSD-3&lt;/b> exceto os seguintes:&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>Apache 2.0&lt;/b>, codecs AMR e segurança TLS&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>AGPLv4&lt;/b>, criptografia de mídia ZRTP&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU LGPL 2.1&lt;/b> G.722, G.726, e codecs Codec2&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU GPLv3&lt;/b> codec G.729&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU GPLv2&lt;/b> codecs H.264 e H.265&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>AOMedia&lt;/b> codec AV1&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020]]&gt;&lt;/string>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/strings.xml"
+            line="188"
+            column="3313"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;muß&quot; is a common misspelling; did you mean &quot;muss&quot;?"
+        errorLine1="    &lt;string name=&quot;outbound_proxies_help&quot;>SIP URI von einem oder zwei Proxies, die beim Senden von Anfragen verwendet werden müssen. Wenn zwei angegeben sind werden REGISTER Anfragen an beide gesendet, andere Anfragen an den ersten antwortenden. Wenn keine Proxies für ausgehende Verbindungen angegeben sind, werden Verbindungen basiert auf DNS NAPTR/SRV/A record lookup des hostparts der URI der Rufadresse gesendet. Wenn der hostpart der SIP URI eine IPv6 Adresse ist, muß diese in eckigen Klammern geschrieben werden []. \nBeispiele: \n • sip:example.com:5061;transport=tls \n • sip:[2001:67c:223:777::10];transport=tcp \n • sip:192.168.43.50:443;transport=wss&lt;/string>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~">
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="191"
+            column="471"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;muß&quot; is a common misspelling; did you mean &quot;muss&quot;?"
+        errorLine1="    &lt;string name=&quot;about_text_plus&quot;>&lt;![CDATA[&quot;\&quot;\&quot;\&quot;\n        &lt;h1>SIP User Agent basierend auf der baresip Bibliothek &lt;/h1>\n        &lt;br>\n        &lt;p>Juha Heinanen &amp;lt;jh@tutpro.com&amp;gt;&lt;/p>\n        &lt;p>Version %1$s&lt;/p>\n        &lt;br>\n        &lt;h2>Benutzerhinweise&lt;/h2>\n        &lt;ul>\n            &lt;li>Überprüfen Sie, dass die Einstellungen in baresip+ Ihren Bedürfnissen entsprechen (tippen Sie auf die Überschriften für Hilfe).&lt;/li>\n            &lt;li>Unter Konten, erstellen Sie mindestens eines (tippen Sie für Hilfe auf die einzelnen Punkte).&lt;/li>\n            &lt;li>Der Registrierungsstatus eines Kontos wird mit einem farbigen Punkt markiert: grün (Registrierung erfolgreich), gelb (Registrierung im Gange), rot (Registrierung fehlgeschlagen), weiß (Konto ist nicht aktiviert).&lt;/li>\n            &lt;li>Tippen auf den Status-Punkt öffnet direkt die Kontokonfiguration.&lt;/li>\n            &lt;li>Ein langes Antippen der Navigationssymbole zeigt weitere Informationen zu den Symbolen an.&lt;/li>\n            &lt;li>Nach-unten-Wischen registriert das aktuelle Konto erneut.&lt;/li>\n            &lt;li>Langes Drücken auf das gegenwärtige Konto aktiviert/ deaktiviert die Registrierung.&lt;/li>\n            &lt;li>Links/Rechts-Wischen schaltet durch die verschiedenen Konten.&lt;/li>\n            &lt;li>Durch Berühren des Anruf-Symbols kann der letzte Anrufer erneut gewählt werden, wenn das Anruffeld leer ist.&lt;/li>\n            &lt;li>Anrufer und Absender von Nachrichten können durch langes Drücken zu den Kontakten hinzugefügt werden.&lt;/li>\n            &lt;li>Langes Drücken kann ebenfalls verwendet werden um Anrufe, Chats, Nachrichten und Kontakte zu löschen.&lt;/li>\n            &lt;li>Drücken/langes Drücken eines Kontaktfotos kann benutzt werden, um das Bild zu installieren/ entfernen.&lt;/li>\n            &lt;li>Langes Drücken eines Audio-/ Videocodecs kann den Codec aktivieren/ deaktivieren.&lt;/li>\n            &lt;li>Im &lt;a href=\&quot;https://github.com/juha-h/baresip-studio/wiki\&quot;>Wiki&lt;/a> finden sich mehr Informationen.&lt;/li>\n        &lt;/ul>\n        &lt;h2>Bekannte Probleme&lt;/h2>\n            &lt;ul>\n                &lt;li>Bei Videoanrufen muß das Gerät quer gehalten werden, um 90 Grad nach links geneigt, von der Hochkantposition betrachtet.&lt;/li>\n                &lt;li>Das eigene Bild wird nicht richtig gezeigt, wenn Video auf Nursenden eingestellt ist.&lt;/li>\n            &lt;/ul>\n        &lt;h2>Datenschutzerklärung&lt;/h2>\n            &lt;p>Die Datenschutzerklärung ist &lt;a href=\&quot;https://raw.githubusercontent.com/juha-h/baresip-studio/master/PrivacyPolicy.txt\&quot;>hier&lt;/a> (Englisch) zu finden.&lt;/p>\n        &lt;br>\n        &lt;h2>Quellcode&lt;/h2>\n            &lt;p>Der Quellcode ist auf &lt;a href=\&quot;https://github.com/juha-h/baresip-studio\&quot;>GitHub&lt;/a> verfügbar,\n            wo auch Fehler gemeldet werden können.&lt;/p>\n        &lt;br>\n        &lt;h2>Lizenzen&lt;/h2>\n        &lt;ul>\n            &lt;li>&lt;b>BSD-3-Clause&lt;/b> außer Folgendem:&lt;/li>\n            &lt;li>&lt;b>Apache 2.0&lt;/b> AMR-Codecs und TLS-Sicherheit&lt;/li>\n            &lt;li>&lt;b>AGPLv4&lt;/b> ZRTP-Medienverschlüsselung&lt;/li>\n            &lt;li>&lt;b>GNU LGPL 2.1&lt;/b> G.722, G.726, und Codec2 Codecs&lt;/li>\n            &lt;li>&lt;b>GNU GPLv3&lt;/b> G.729 Codec&lt;/li>\n            &lt;li>&lt;b>GNU GPLv2&lt;/b> H.264 und H.265 Codecs&lt;/li>\n            &lt;li>&lt;b>AOMedia&lt;/b> AV1 Codec&lt;/li>\n        &lt;/ul>\n        \&quot;\&quot;\&quot;&quot;]]&gt;&lt;/string>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ~~~">
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="202"
+            column="2093"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;própia&quot; is a common misspelling; did you mean &quot;própria&quot;?"
+        errorLine1="    &lt;string name=&quot;about_text_plus&quot;>&lt;![CDATA[\n \u0020 \u0020 \u0020 \u0020&lt;h1>Biblioteca Baresip baseado em agente de utilizador SIP com vídeo chamadas&lt;/h1>\n \u0020 \u0020 \u0020 \u0020&lt;p>Juha Heinanen &amp;lt;jh@tutpro.com&amp;gt;&lt;/p>\n \u0020 \u0020 \u0020 \u0020&lt;p>Versão %1$s&lt;/p>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Dicas de uso&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Verifique se os valores padrão nas configurações do baresip+ atendem às as suas necessidades\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020(toque nos títulos dos elementos para obter ajuda).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Então em Contas, crie uma ou mais contas (novamente clique nos títulos para ajuda).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O estado de uma conta é mostrado com um ponto colorido: verde (registo\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020bem sucedido), amarelo (registo em progresso), vermelho (registo falhou), branco\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020(registo não foi ativado).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Toque nos três pontos para ir direto para a configuração da conta.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O gesto de deslizar para baixo causa o novo registo da conta exibida no momento.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Um toque longo na conta exibida no momento ativa ou desativa o registo da conta.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Gestos para a esquerda/direita alternam as contas.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O participante da chamada anterior pode ser selecionado novamente tocando no ícone\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020de chamada quando o \&quot;Callee\&quot; estiver vazio.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Os pares de chamadas e mensagens podem ser adicionados aos contatos por meio de toques longos.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Os toques longos também podem ser usados para remover chamadas, bate-papos, mensagens e contatos.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Toque/toque longo no ícone do contato pode ser usado para instalar/remover o avatar da imagem.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Consulte a &lt;a href=&quot;https://github.com/juha-h/baresip-studio/wiki&quot;>Wiki&lt;/a> para obter\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020mais informações.&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Problemas conhecidos&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Nas chamadas com vídeo, o dispositivo precisa ser mantido no modo paisagem,\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020girado 90 graus para a esquerda em relação à orientação retrato.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>A própia visualização automática não é exibida corretamente quando o\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020fluxo de vídeo é somente envio.&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Política de privacidade&lt;/h2>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020A política de privacidade está disponível &lt;a href=&quot;https://raw.githubusercontent.com/juha-h/baresip-studio/video/PrivacyPolicy.txt&quot;>aqui&lt;/a>.\n \u0020 \u0020 \u0020 \u0020&lt;h2>Código fonte&lt;/h2>\n \u0020 \u0020 \u0020 \u0020O código fonte está disponível no &lt;a href=&quot;https://github.com/juha-h/baresip-studio&quot;>GitHub&lt;/a>,\n \u0020 \u0020 \u0020 \u0020onde os problemas encontrados também podem ser reportados.\n \u0020 \u0020 \u0020 \u0020&lt;h2>Licenças&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>Cláusula BSD-3&lt;/b> exceto os seguintes:&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>Apache 2.0&lt;/b>, codecs AMR e segurança TLS&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>AGPLv4&lt;/b>, criptografia de média ZRTP&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU LGPL 2.1&lt;/b> G.722, G.726 e codecs Codec2&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU GPLv3&lt;/b> codec G.729&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU GPLv2&lt;/b> codecs H.264 e H.265&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>AOMedia&lt;/b> codec AV1&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020]]&gt;&lt;/string>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ~~~~~~">
+        <location
+            file="src/main/res/values-pt/strings.xml"
+            line="202"
+            column="2909"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;video&quot; is a common misspelling; did you mean &quot;vídeo&quot;?"
+        errorLine1="    &lt;string name=&quot;about_text_plus&quot;>&lt;![CDATA[\n \u0020 \u0020 \u0020 \u0020&lt;h1>Biblioteca Baresip baseado em agente de utilizador SIP com vídeo chamadas&lt;/h1>\n \u0020 \u0020 \u0020 \u0020&lt;p>Juha Heinanen &amp;lt;jh@tutpro.com&amp;gt;&lt;/p>\n \u0020 \u0020 \u0020 \u0020&lt;p>Versão %1$s&lt;/p>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Dicas de uso&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Verifique se os valores padrão nas configurações do baresip+ atendem às as suas necessidades\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020(toque nos títulos dos elementos para obter ajuda).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Então em Contas, crie uma ou mais contas (novamente clique nos títulos para ajuda).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O estado de uma conta é mostrado com um ponto colorido: verde (registo\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020bem sucedido), amarelo (registo em progresso), vermelho (registo falhou), branco\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020(registo não foi ativado).&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Toque nos três pontos para ir direto para a configuração da conta.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O gesto de deslizar para baixo causa o novo registo da conta exibida no momento.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Um toque longo na conta exibida no momento ativa ou desativa o registo da conta.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Gestos para a esquerda/direita alternam as contas.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>O participante da chamada anterior pode ser selecionado novamente tocando no ícone\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020de chamada quando o \&quot;Callee\&quot; estiver vazio.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Os pares de chamadas e mensagens podem ser adicionados aos contatos por meio de toques longos.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Os toques longos também podem ser usados para remover chamadas, bate-papos, mensagens e contatos.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Toque/toque longo no ícone do contato pode ser usado para instalar/remover o avatar da imagem.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Consulte a &lt;a href=&quot;https://github.com/juha-h/baresip-studio/wiki&quot;>Wiki&lt;/a> para obter\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020mais informações.&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Problemas conhecidos&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>Nas chamadas com vídeo, o dispositivo precisa ser mantido no modo paisagem,\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020girado 90 graus para a esquerda em relação à orientação retrato.&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>A própia visualização automática não é exibida corretamente quando o\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020 \u0020fluxo de vídeo é somente envio.&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020&lt;h2>Política de privacidade&lt;/h2>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020A política de privacidade está disponível &lt;a href=&quot;https://raw.githubusercontent.com/juha-h/baresip-studio/video/PrivacyPolicy.txt&quot;>aqui&lt;/a>.\n \u0020 \u0020 \u0020 \u0020&lt;h2>Código fonte&lt;/h2>\n \u0020 \u0020 \u0020 \u0020O código fonte está disponível no &lt;a href=&quot;https://github.com/juha-h/baresip-studio&quot;>GitHub&lt;/a>,\n \u0020 \u0020 \u0020 \u0020onde os problemas encontrados também podem ser reportados.\n \u0020 \u0020 \u0020 \u0020&lt;h2>Licenças&lt;/h2>\n \u0020 \u0020 \u0020 \u0020&lt;ul>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>Cláusula BSD-3&lt;/b> exceto os seguintes:&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>Apache 2.0&lt;/b>, codecs AMR e segurança TLS&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>AGPLv4&lt;/b>, criptografia de média ZRTP&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU LGPL 2.1&lt;/b> G.722, G.726 e codecs Codec2&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU GPLv3&lt;/b> codec G.729&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>GNU GPLv2&lt;/b> codecs H.264 e H.265&lt;/li>\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020&lt;li>&lt;b>AOMedia&lt;/b> codec AV1&lt;/li>\n \u0020 \u0020 \u0020 \u0020&lt;/ul>\n \u0020 \u0020 \u0020 \u0020]]&gt;&lt;/string>"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~">
+        <location
+            file="src/main/res/values-pt/strings.xml"
+            line="202"
+            column="3317"/>
+    </issue>
+
+    <issue
+        id="Typos"
+        message="&quot;zustandekommt&quot; is a common misspelling; did you mean &quot;zustande kommt&quot; or &quot;zu Stande kommt&quot;?"
+        errorLine1="    &lt;string name=&quot;audio_delay_help&quot;>Zeit (in Millisekunden), um auf Ton vom Angerufenen zu warten, sobald eine Verbindung zustandekommt. Erhöhen Sie den Wert, wenn Tonverlust am Anfang des Telefonats auftritt.&lt;/string>"
+        errorLine2="                                                                                                                          ~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="237"
+            column="123"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;more&quot;): This should probably be a plural rather than a string"
+        errorLine1="    &lt;string name=&quot;bc_contacts_more&quot;>%1$s · +%2$d more&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="344"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Удалить %2$s из истории вызовов?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/strings.xml"
+            line="21"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Vill du ta bort %2$s från samtalshistoriken?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-sv/strings.xml"
+            line="23"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Chcete odstranit %2$s z historie hovorů?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-cs/strings.xml"
+            line="47"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>¿Quiere borrar la %2$s desde el historial de llamada?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-es/strings.xml"
+            line="64"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>您要从通话记录中删除 %2$s 吗？&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCN/strings.xml"
+            line="96"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Apakah Anda ingin menghapus %2$s dari riwayat panggilan?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-in/strings.xml"
+            line="110"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Do you want to delete %2$s from call history?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="310"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="StringFormatCount"
+        message="Formatting string &apos;`calls_delete_question`&apos; is not referencing numbered arguments [1]"
+        errorLine1="    &lt;string name=&quot;calls_delete_question&quot;>Haluatko poistaa %2$s:n puheluhistoriasta?&lt;/string>"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-fi/strings.xml"
+            line="315"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="DataExtractionRules"
+        message="The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
+        errorLine1="        android:allowBackup=&quot;false&quot;"
+        errorLine2="                             ~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="75"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="                    if (VERSION.SDK_INT >= 24) updateMobileStatus() // BusyCall: was 29 (Android 7: phone-only mode)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="315"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="                    if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="331"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="            if (VERSION.SDK_INT >= 24 &amp;&amp; isNativeReady) { // BusyCall: was 29 (Android 7: phone-only mode)"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="981"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is never &lt; 24"
+        errorLine1="                if (VERSION.SDK_INT &lt; 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="1028"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="                if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="1059"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="            if (VERSION.SDK_INT >= 24) updateMobileStatus() // BusyCall: was 29 (Android 7: phone-only mode)"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="1997"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="        if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="2572"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ObsoleteSdkInt"
+        message="Unnecessary; `SDK_INT` is always >= 24"
+        errorLine1="        if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/tutpro/baresip/BaresipService.kt"
+            line="2701"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields (static reference to `Prefs` which has field `app` pointing to `Context`); this is a memory leak"
+        errorLine1="/** BusyCall&apos;s own small settings. Upstream keeps its settings elsewhere. */"
+        errorLine2="^">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="6"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="StaticFieldLeak"
+        message="Do not place Android context classes in static fields; this is a memory leak"
+        errorLine1="    /** The app&apos;s context, for code with no Activity at hand (the bridge). Set by FlipBaseActivity. */"
+        errorLine2="    ^">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="28"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_call_details.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_dialer.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_home.xml"
+            line="6"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incall.xml"
+            line="9"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incoming.xml"
+            line="6"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_list.xml"
+            line="6"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_listview.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_number_setup.xml"
+            line="7"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_scan.xml"
+            line="6"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        message="Possible overdraw: Root element paints background `@color/bc_background` with a theme that also paints a background (inferred theme is `@style/Theme_BusyCall`)"
+        errorLine1="    android:background=&quot;@color/bc_background&quot;"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_setup_help.xml"
+            line="6"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.plurals.bc_voicemail_count` appears to be unused"
+        errorLine1="    &lt;plurals name=&quot;bc_voicemail_count&quot;>"
+        errorLine2="             ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="43"
+            column="14"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_call_silence` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_call_silence&quot;>Silence ringer&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="221"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_call_speaker_on` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_call_speaker_on&quot;>Speaker on&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="277"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_call_speaker_off` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_call_speaker_off&quot;>Speaker off&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="278"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_call_unmute` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_call_unmute&quot;>Unmute&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="279"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_call_hang_up` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_call_hang_up&quot;>Hang up&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="280"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_incall_hint` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_incall_hint&quot;>0–9 send tones · END hangs up&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="281"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_dialer_from_label` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_dialer_from_label&quot;>Call from&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="301"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_dialer_from_arrows` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_dialer_from_arrows&quot;>◀ %1$s ▶&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="303"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_dialer_from_menu` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_dialer_from_menu&quot;>Call from…&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="304"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.bc_contacts_call_number` appears to be unused"
+        errorLine1="    &lt;string name=&quot;bc_contacts_call_number&quot;>Call %1$s&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="346"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.style.BcText_Section` appears to be unused"
+        errorLine1="    &lt;style name=&quot;BcText.Section&quot;>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_styles.xml"
+            line="52"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.colorSecondary` appears to be unused"
+        errorLine1="    &lt;color name=&quot;colorSecondary&quot;>#00B9A1&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="4"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.colorError` appears to be unused"
+        errorLine1="    &lt;color name=&quot;colorError&quot;>#BA1A1A&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="5"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.colorWhite` appears to be unused"
+        errorLine1="    &lt;color name=&quot;colorWhite&quot;>#ffffff&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="6"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.color.ic_launcher_background` appears to be unused"
+        errorLine1="    &lt;color name=&quot;ic_launcher_background&quot;>#FFFFFF&lt;/color>"
+        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/colors.xml"
+            line="10"
+            column="12"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.mipmap.ic_launcher` appears to be unused"
+        errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/mipmap-anydpi-v26/ic_launcher.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_launcher_foreground` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_launcher_foreground.xml"
+            line="1"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.mipmap.ic_launcher_round` appears to be unused"
+        errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.drawable.ic_notification_b` appears to be unused"
+        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/drawable/ic_notification_b.xml"
+            line="1"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.xml.keep` appears to be unused"
+        errorLine1="&lt;resources xmlns:tools=&quot;http://schemas.android.com/tools&quot;"
+        errorLine2="^">
+        <location
+            file="src/main/res/xml/keep.xml"
+            line="2"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.app_name_plus` appears to be unused"
+        errorLine1="    &lt;string name=&quot;app_name_plus&quot; translatable=&quot;false&quot;>baresip+&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="4"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.about_title_plus` appears to be unused"
+        errorLine1="    &lt;string name=&quot;about_title_plus&quot;>About baresip+&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="7"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.about_text_plus` appears to be unused"
+        errorLine1="    &lt;string name=&quot;about_text_plus&quot;>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="60"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.missed_calls` appears to be unused"
+        errorLine1="    &lt;string name=&quot;missed_calls&quot;>Missed calls&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="269"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.missed_calls_count` appears to be unused"
+        errorLine1="    &lt;string name=&quot;missed_calls_count&quot; tools:ignore=&quot;PluralsCandidate&quot;>%1$d missed calls&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="270"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.peer` appears to be unused"
+        errorLine1="    &lt;string name=&quot;peer&quot;>Peer&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="302"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.failed_to_load_module` appears to be unused"
+        errorLine1="    &lt;string name=&quot;failed_to_load_module&quot;>Failed to load module.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="419"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.invalid_microphone_gain` appears to be unused"
+        errorLine1="    &lt;string name=&quot;invalid_microphone_gain&quot;>Invalid Microphone Gain value&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="424"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.invalid_opus_bitrate` appears to be unused"
+        errorLine1="    &lt;string name=&quot;invalid_opus_bitrate&quot;>Invalid Opus bitrate&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="432"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.invalid_opus_packet_loss` appears to be unused"
+        errorLine1="    &lt;string name=&quot;invalid_opus_packet_loss&quot;>Invalid Opus Packet Loss Percentage&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="433"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.invalid_audio_delay` appears to be unused"
+        errorLine1="    &lt;string name=&quot;invalid_audio_delay&quot;>Invalid Audio Delay \&apos;%1$s\&apos;. Valid values are from 100 to 3000.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="437"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.video_size` appears to be unused"
+        errorLine1="    &lt;string name=&quot;video_size&quot;>Video Frame Size&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="453"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.video_size_help` appears to be unused"
+        errorLine1="    &lt;string name=&quot;video_size_help&quot;>Size of transmitted video frames (width x height)&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="454"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.video_fps` appears to be unused"
+        errorLine1="    &lt;string name=&quot;video_fps&quot;>Video Frames Per Second&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="455"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.video_fps_help` appears to be unused"
+        errorLine1="    &lt;string name=&quot;video_fps_help&quot;>Video frame rate that will be offered during the SDP handshake."
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="456"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.invalid_fps` appears to be unused"
+        errorLine1="    &lt;string name=&quot;invalid_fps&quot;>Invalid Frames Per Second \&apos;%1$d\&apos;&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="458"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.contacts_help` appears to be unused"
+        errorLine1="    &lt;string name=&quot;contacts_help&quot;>Chooses if baresip contacts, Android contacts, or both are used."
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="464"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.edit` appears to be unused"
+        errorLine1="    &lt;string name=&quot;edit&quot;>Edit&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="542"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.copy_uri` appears to be unused"
+        errorLine1="    &lt;string name=&quot;copy_uri&quot;>Copy URI&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="543"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.video_call` appears to be unused"
+        errorLine1="    &lt;string name=&quot;video_call&quot;>Video call&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="570"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.video_request` appears to be unused"
+        errorLine1="    &lt;string name=&quot;video_request&quot;>Video Request&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="571"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.allow_video` appears to be unused"
+        errorLine1="    &lt;string name=&quot;allow_video&quot;>Accept sending and receiving video with \&apos;%1$s\&apos;?&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="572"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.allow_video_send` appears to be unused"
+        errorLine1="    &lt;string name=&quot;allow_video_send&quot;>Accept sending of video to \&apos;%1$s\&apos;?&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="573"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.allow_video_recv` appears to be unused"
+        errorLine1="    &lt;string name=&quot;allow_video_recv&quot;>Accept receiving video from \&apos;%1$s\&apos;?&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="574"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.no_video_calls` appears to be unused"
+        errorLine1="    &lt;string name=&quot;no_video_calls&quot;>Grant \&quot;Camera\&quot; permission to make or answer video calls.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="650"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.no_cameras` appears to be unused"
+        errorLine1="    &lt;string name=&quot;no_cameras&quot;>No supported video cameras!&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="655"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UnusedResources"
+        message="The resource `R.string.audio_and_video_permissions` appears to be unused"
+        errorLine1="    &lt;string name=&quot;audio_and_video_permissions&quot;>baresip+ needs \&quot;Microphone\&quot; permission"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="667"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="UselessParent"
+        message="This `LinearLayout` layout or its `FrameLayout` parent is unnecessary; transfer the `background` attribute to the other view"
+        errorLine1="        &lt;LinearLayout"
+        errorLine2="         ~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_incall.xml"
+            line="71"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_packet_loss_help&quot;>Esperada percentagem de perda de pacotes do fluxo de áudio do Opus, de 0-100. Por padrão o valor é 1. O valor 0 desativa o Opus Forward Error Correction (FEC).&lt;/string>"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt/strings.xml"
+            line="9"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;default_call_volume_help&quot;>Если установлено громкость вызова 1-10.&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/strings.xml"
+            line="37"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_packet_loss_help&quot;>Esperada porcentagem de perda de pacotes do fluxo de áudio do Opus, de 0-100. Por padrão o valor é 1. O valor 0 desativa o Opus Forward Error Correction (FEC).&lt;/string>"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/strings.xml"
+            line="74"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Taxa de bits máxima média usada pelo fluxo de áudio do Opus. Os valores válidos são 6000-510000. O padrão de fábrica é 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/strings.xml"
+            line="76"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;dtmf_mode_help&quot;>Vybírá způsob odesílání tónů DTMF 0-9, #, * a A-D.&lt;/string>"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-cs/strings.xml"
+            line="82"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Taxa de bits máxima média usada pelo fluxo de áudio do Opus. Os valores válidos são 6000-510000. A predefinição de fábrica é 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt/strings.xml"
+            line="104"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Gjennomsnittlig maksimal bitrate ved bruk av Opus-lydstrøm. Gyldig verdi er 6000-510000. Fabrikksforvalg er 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-nb-rNO/strings.xml"
+            line="110"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Průměrná maximální přenosová rychlost používaná zvukovým tokem Opus. Platné hodnoty jsou 6000-510000. Výchozí hodnota je 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-cs/strings.xml"
+            line="114"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;default_call_volume_help&quot;>Setter samtalelydstyrken på en skala fra 1-10.&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-nb-rNO/strings.xml"
+            line="114"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;dtmf_mode_help&quot;>בוחר כיצד יישלחו צלילי DTMF עבור הספרות 0-9 והתווים #, *, ו־A-D.&lt;/string>"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-iw/strings.xml"
+            line="116"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;default_call_volume_help&quot;>Pokud je nastaveno, je výchozí hlasitost zvuku hovoru na stupnici 1-10.&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-cs/strings.xml"
+            line="124"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Rata medie maximă de biți utilizată de fluxul audio Opus. Valorile valide sunt 6000-510000. Valoarea implicită din fabrică este 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ro/strings.xml"
+            line="130"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Средняя максимальная скорость передачи данных, используемая в аудиопотоке Opus. Допустимые значения: 6000-510000. Значение по умолчанию - 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/strings.xml"
+            line="151"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Opus 音频流使用的平均最大比特率。有效值为 6000-510000。出厂默认为 28000。&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCN/strings.xml"
+            line="153"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>ஓபச் ஆடியோ ச்ட்ரீம் பயன்படுத்தும் சராசரி அதிகபட்ச பிட் வீதம். செல்லுபடியாகும் மதிப்புகள் 6000-510000. தொழிற்சாலை இயல்புநிலை 28000 ஆகும்.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ta/strings.xml"
+            line="155"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Débit binaire maximal moyen utilisé par le flux audio Opus. Les valeurs valides sont 6000-510000. La valeur par défaut est 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-fr/strings.xml"
+            line="176"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>קצב הסיביות המרבי הממוצע המשמש את זרם השמע מסוג Opus. ערכים חוקיים הם בטווח 6000-510000. ברירת המחדל של היצרן היא 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-iw/strings.xml"
+            line="194"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_packet_loss_help&quot;>אחוז אובדן המנות הצפוי בזרם השמע מסוג Opus, בטווח 0-100. ערך ברירת המחדל של היצרן הוא 1. הערך 0 גם מבטל את מנגנון תיקון השגיאות קדימה (FEC) של Opus.&lt;/string>"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-iw/strings.xml"
+            line="195"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;dtmf_mode_help&quot;>Выбирает способ отправки сигналов DTMF 0-9, #, * и A-D.&lt;/string>"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/strings.xml"
+            line="197"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;default_call_volume_help&quot;>אם מוגדר ערך, זוהי עוצמת השמע המוגדרת כברירת מחדל לשיחה, בסולם של 1-10.&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-iw/strings.xml"
+            line="201"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;dtmf_mode_help&quot;>Selecciona cómo se envían los tonos DTMF 0-9, #, * y A-D.&lt;/string>"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-es/strings.xml"
+            line="220"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;opus_bit_rate_help&quot;>Durchschnittliche maximale Bitrate, die vom Opus Audiostream genutzt wird. Gültige Werte sind 6000-510000. Die Werkseinstellung beträgt 28000.&lt;/string>"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="233"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="TypographyDashes"
+        message="Replace &quot;-&quot; with an &quot;en dash&quot; character (–, &amp;#8211;) ?"
+        errorLine1="    &lt;string name=&quot;default_call_volume_help&quot;>Falls aktiviert, liegt die standardmäßige Anruflautstärke auf einer Skala von 1-10.&lt;/string>"
+        errorLine2="                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="282"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="TypographyEllipsis"
+        message="Replace &quot;...&quot; with ellipsis character (…, &amp;#8230;) ?"
+        errorLine1="    &lt;string name=&quot;numeric_keypad_help&quot;>Při zapnutí této volby se při zaměření pole \&quot;Zavolat na ...\&quot; zobrazí numerická klávesnice.&lt;/string>"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-cs/strings.xml"
+            line="280"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="TypographyEllipsis"
+        message="Replace &quot;...&quot; with ellipsis character (…, &amp;#8230;) ?"
+        errorLine1="    &lt;string name=&quot;numeric_keypad_help&quot;>Если флажок установлен, цифровая клавиатура отображается, когда выделено поле \&apos;Позвонить на ...\&apos;.&lt;/string>"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/strings.xml"
+            line="295"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="TypographyEllipsis"
+        message="Replace &quot;...&quot; with ellipsis character (…, &amp;#8230;) ?"
+        errorLine1="    &lt;string name=&quot;numeric_keypad_help&quot;>Falls angekreuzt, wird der Ziffernblock angezeigt, sobald das \&quot;Anruf an ...\&quot;- Feld fokussiert wird.&lt;/string>"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-de/strings.xml"
+            line="297"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="TypographyOther"
+        message="Replace (c) with copyright symbol © (&amp;#169;) ?"
+        errorLine1="    &lt;string name=&quot;bc_about_text&quot;>BusyCall is built on baresip-studio, Copyright (c) 2018 TutPro Inc., and the baresip library. Distributed under the BSD-3-Clause license. Area codes from libphonenumber (Apache License 2.0); map shapes from Natural Earth (public domain).&lt;/string>"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/bc_strings.xml"
+            line="477"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="IconColors"
+        message="Notification icons must be entirely white">
+        <location
+            file="src/main/res/drawable-nodpi/bc_cover_call.png"/>
+        <location
+            file="src/main/kotlin/com/busycall/app/ui/OuterDisplay.kt"
+            line="114"
+            column="27"
+            message="Icon used in notification here"/>
+    </issue>
+
+    <issue
+        id="MonochromeLauncherIcon"
+        message="The application adaptive icon is missing a monochrome tag"
+        errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/mipmap-anydpi-v26/bc_ic_launcher.xml"
+            line="3"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="MonochromeLauncherIcon"
+        message="The application adaptive roundIcon is missing a monochrome tag"
+        errorLine1="&lt;adaptive-icon xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;>"
+        errorLine2="^">
+        <location
+            file="src/main/res/mipmap-anydpi-v26/bc_ic_launcher_round.xml"
+            line="3"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="TextFields"
+        message="The view name (`@+id/bc_setup_voicemail`) suggests this is an e-mail address, but it does not include &apos;`textEmail`&apos; in the `inputType`"
+        errorLine1="                android:inputType=&quot;phone&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_number_setup.xml"
+            line="292"
+            column="17"/>
+        <location
+            file="src/main/res/layout/bc_activity_number_setup.xml"
+            line="287"
+            column="17"
+            message="id defined here"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="            tm.placeCall(Uri.parse(uri), extras)"
+        errorLine2="                         ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/bridge/BaresipBridge.kt"
+            line="551"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="        launch(activity, Intent(Intent.ACTION_VIEW, Uri.parse(uri)))"
+        errorLine2="                                                    ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/calllog/ContactActions.kt"
+            line="67"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension property `View.isVisible` instead?"
+        errorLine1="        else if (currentFocus == null &amp;&amp; retry.visibility == View.VISIBLE) retry.post { retry.requestFocus() }"
+        errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/home/HomeActivity.kt"
+            line="255"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `ViewGroup.isNotEmpty` instead?"
+        errorLine1="        if (currentFocus == null &amp;&amp; list.childCount > 0) {"
+        errorLine2="                                    ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/numbers/NumbersActivity.kt"
+            line="147"
+            column="37"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `String.toUri` instead?"
+        errorLine1="            startActivity(Intent(Intent.ACTION_DIAL, Uri.parse(&quot;tel:&quot;)))"
+        errorLine2="                                                     ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/numbers/NumbersActivity.kt"
+            line="261"
+            column="54"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(ctx).edit().putBoolean(KEY_CONTACTS_ASKED, true).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="40"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(ctx).edit().putBoolean(KEY_END_KEY_ASKED, true).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="47"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        p.edit().apply { if (key == null) remove(KEY_BLOCK_MODE + aor) else putString(KEY_BLOCK_MODE + aor, key) }.apply()"
+        errorLine2="        ~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="61"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        p.edit().apply { if (on) putBoolean(KEY_SILENT + aor, true) else remove(KEY_SILENT + aor) }.apply()"
+        errorLine2="        ~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="69"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        p.edit().apply { if (on) putBoolean(KEY_SIM_DEFAULT, true) else remove(KEY_SIM_DEFAULT) }.apply()"
+        errorLine2="        ~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="77"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        p.edit().apply { if (encoded == null) remove(KEY_HOURS + aor) else putString(KEY_HOURS + aor, encoded) }.apply()"
+        errorLine2="        ~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="85"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        p.edit().putStringSet(list, now).apply()"
+        errorLine2="        ~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="95"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        app?.let { prefs(it) }?.edit()?.putString(KEY_BLOCK_REASON + key, reason)?.apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="102"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        p.edit().apply { if (number == null) remove(KEY_PARK + aor) else putString(KEY_PARK + aor, number) }.apply()"
+        errorLine2="        ~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="110"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        p.edit().apply {"
+        errorLine2="        ~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="115"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(ctx).edit().putBoolean(KEY_OPTIONS_ON_LEFT, left).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="125"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="UseKtx"
+        message="Use the KTX extension function `SharedPreferences.edit` instead?"
+        errorLine1="        prefs(ctx).edit().putBoolean(KEY_MENU_KEY_SEEN, true).apply()"
+        errorLine2="        ~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/kotlin/com/busycall/app/data/Prefs.kt"
+            line="131"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="KeyboardInaccessibleWidget"
+        message="&apos;clickable&apos; attribute found, please also add &apos;focusable&apos;"
+        errorLine1="            android:clickable=&quot;true&quot;"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_scan.xml"
+            line="25"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="KeyboardInaccessibleWidget"
+        message="&apos;clickable&apos; attribute found, please also add &apos;focusable&apos;"
+        errorLine1="        android:clickable=&quot;true&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_footer.xml"
+            line="34"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="RtlSymmetry"
+        message="When you define `paddingStart` you should probably also define `paddingEnd` for right-to-left symmetry"
+        errorLine1="        android:paddingStart=&quot;@dimen/bc_gutter&quot;"
+        errorLine2="        ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_home.xml"
+            line="39"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="RtlSymmetry"
+        message="When you define `paddingStart` you should probably also define `paddingEnd` for right-to-left symmetry"
+        errorLine1="                android:paddingStart=&quot;@dimen/bc_gutter&quot;"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/layout/bc_activity_list.xml"
+            line="34"
+            column="17"/>
+    </issue>
+
+</issues>

@@ -29,6 +29,7 @@ import com.busycall.app.numbers.NumberSetupActivity
 import com.busycall.app.numbers.NumbersActivity
 import com.busycall.app.settings.SettingsActivity
 import com.busycall.app.ui.EndKeySetup
+import com.busycall.app.ui.DialPad
 import com.busycall.app.ui.FlipBaseActivity
 import com.busycall.app.ui.PlaceMapView
 import com.busycall.app.ui.RowList
@@ -48,7 +49,7 @@ import java.util.concurrent.Executors
  */
 class HomeActivity : FlipBaseActivity() {
 
-    private val viewModel = HomeViewModel()
+    private val viewModel = HomeViewModel(phoneApp = { Bridges.current.isDefaultPhoneApp(this) })
     private val handler = Handler(Looper.getMainLooper())
     private var lastState: HomeState? = null
     private var resumed = false
@@ -89,6 +90,11 @@ class HomeActivity : FlipBaseActivity() {
             bind = ::bindRow,
             onClick = ::open,
         )
+        if (DialPad.wanted(this)) findViewById<TextView>(R.id.bc_home_new_call).apply {
+            paint.isFakeBoldText = true
+            visibility = View.VISIBLE
+            setOnClickListener { startActivity(Intent(this@HomeActivity, DialerActivity::class.java)) }
+        }
         retry.setOnClickListener {
             viewModel.permissionsDenied = false
             Bridges.current.startService(this)
@@ -238,7 +244,10 @@ class HomeActivity : FlipBaseActivity() {
         // Only what can't connect, with its reason (AGENTS §6: never hidden; PLAN S10), then the log.
         val items = buildList<HomeItem> {
             state.trouble.forEach { add(HomeItem.Trouble(it)) }
-            if (state.noNumbers && state.problem == null) add(HomeItem.AddNumber)
+            if (state.problem == null) {
+                if (state.noNumbers) add(HomeItem.AddNumber)
+                if (state.setUpSim) add(HomeItem.SetUpSim)
+            }
             state.calls.forEach { add(HomeItem.Call(it)) }
         }
         list.submit(items)
@@ -254,6 +263,7 @@ class HomeActivity : FlipBaseActivity() {
         when (item) {
             is HomeItem.Call -> if (startedOrSay()) CallDetailsActivity.open(this, item.row.recent)
             HomeItem.AddNumber -> startActivity(Intent(this, NumbersActivity::class.java))
+            HomeItem.SetUpSim -> startActivity(Intent(this, SettingsActivity::class.java))
             is HomeItem.Trouble -> {
                 val n = item.row
                 if (n.problem == NumberProblem.WrongPassword) {
@@ -278,16 +288,20 @@ class HomeActivity : FlipBaseActivity() {
                 Rows.tone(subtitle, RowTone.Alert)
                 Rows.setText(row.findViewById(R.id.bc_row_trailing), null)
             }
-            HomeItem.AddNumber -> {
-                val title = row.findViewById<TextView>(R.id.bc_row_title)
-                Rows.setText(title, getString(R.string.bc_numbers_add))
-                title.setCompoundDrawables(null, null, null, null)
-                Rows.tone(title, RowTone.Accent)
-                Rows.setText(row.findViewById(R.id.bc_row_subtitle), getString(R.string.bc_home_no_numbers))
-                Rows.tone(row.findViewById(R.id.bc_row_subtitle), RowTone.Muted)
-                Rows.setText(row.findViewById(R.id.bc_row_trailing), null)
-            }
+            HomeItem.AddNumber -> bindSetup(row, R.string.bc_numbers_add, R.string.bc_home_no_numbers)
+            HomeItem.SetUpSim -> bindSetup(row, R.string.bc_settings_phone_dialer, R.string.bc_home_set_up_sim)
         }
+    }
+
+    /** A "get started" row: accent title, muted hint. */
+    private fun bindSetup(row: View, titleRes: Int, subtitleRes: Int) {
+        val title = row.findViewById<TextView>(R.id.bc_row_title)
+        Rows.setText(title, getString(titleRes))
+        title.setCompoundDrawables(null, null, null, null)
+        Rows.tone(title, RowTone.Accent)
+        Rows.setText(row.findViewById(R.id.bc_row_subtitle), getString(subtitleRes))
+        Rows.tone(row.findViewById(R.id.bc_row_subtitle), RowTone.Muted)
+        Rows.setText(row.findViewById(R.id.bc_row_trailing), null)
     }
 
     // Built once: rows share these instead of inflating a vector per row.
@@ -349,5 +363,6 @@ class HomeActivity : FlipBaseActivity() {
 sealed class HomeItem {
     data class Trouble(val row: HomeNumberRow) : HomeItem()
     object AddNumber : HomeItem()
+    object SetUpSim : HomeItem()
     data class Call(val row: HomeCallRow) : HomeItem()
 }

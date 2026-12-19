@@ -72,7 +72,6 @@ import android.view.View
 import android.widget.RemoteViews
 import android.widget.Toast
 import androidx.annotation.Keep
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -138,6 +137,7 @@ class BaresipService: Service() {
     private val pendingMessages = mutableListOf<PendingMessage>()
 
     private var vbTimer: Timer? = null
+    private var ringRepeat: Timer? = null // BusyCall: replays the ringtone below Android 9
     private var origVolume = mutableMapOf<Int, Int>()
     private var linkAddresses = mutableMapOf<String, String>()
     private var activeNetwork: Network? = null
@@ -312,7 +312,7 @@ class BaresipService: Service() {
                 if (intent.action == Intent.ACTION_AIRPLANE_MODE_CHANGED) {
                     val isAirplaneModeOn = intent.getBooleanExtra("state", false)
                     Log.d(TAG, "Airplane mode changed: $isAirplaneModeOn")
-                    if (VERSION.SDK_INT >= 28) updateMobileStatus() // BusyCall: was 29
+                    if (VERSION.SDK_INT >= 24) updateMobileStatus() // BusyCall: was 29 (Android 7: phone-only mode)
                 }
             }
         }
@@ -328,7 +328,7 @@ class BaresipService: Service() {
             override fun onReceive(ctx: Context, intent: Intent) {
                 if (intent.action == "android.intent.action.SIM_STATE_CHANGED") {
                     Log.d(TAG, "SIM state changed")
-                    if (VERSION.SDK_INT >= 28) { // BusyCall: was 29
+                    if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)
                         if (isSimReady())
                             Handler(Looper.getMainLooper()).postDelayed({
                                 addMobileUserAgent()
@@ -876,6 +876,7 @@ class BaresipService: Service() {
                 updateStatusNotification()
                 cleanService()
                 if (isServiceRunning) {
+                    if (!voip) { stopped(""); return START_NOT_STICKY } // BusyCall: nothing native to stop
                     baresipStop(false)
                     quitTimer.start()
                 }
@@ -960,12 +961,12 @@ class BaresipService: Service() {
                     "baresip v${BuildConfig.VERSION_NAME} " +
                             "(Android ${VERSION.RELEASE}/${System.getProperty("os.arch") ?: "?"})"
 
-                baresipStart(
+                if (voip) baresipStart( // BusyCall: phone-only below Android 9
                     filesPath,
                     addresses.removePrefix(";"),
                     logLevel,
                     software
-                )
+                ) else started() // BusyCall
             }.start()
 
             isServiceRunning = true
@@ -979,7 +980,7 @@ class BaresipService: Service() {
 
             if (!aecAvailable) toast(getString(R.string.no_aec), Toast.LENGTH_LONG)
 
-            if (VERSION.SDK_INT >= 28 && isNativeReady) { // BusyCall: was 29
+            if (VERSION.SDK_INT >= 24 && isNativeReady) { // BusyCall: was 29 (Android 7: phone-only mode)
                 addMobileUserAgent()
             }
         }
@@ -1026,7 +1027,7 @@ class BaresipService: Service() {
 
             var removeMobile = false
             if (ua.account.isMobile) {
-                if (VERSION.SDK_INT < 28) { // BusyCall: was 29
+                if (VERSION.SDK_INT < 24) { // BusyCall: was 29 (Android 7: phone-only mode)
                     Log.d(TAG, "Removing Mobile account on API < 28")
                     removeMobile = true
                 }
@@ -1057,7 +1058,7 @@ class BaresipService: Service() {
 
             ua.status = if (ua.account.isMobile) {
                 val isAirplaneModeOn = Utils.isAirplaneModeOn(this)
-                if (VERSION.SDK_INT >= 28) { // BusyCall: was 29
+                if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)
                     if (isAirplaneModeOn)
                         R.drawable.circle_white
                     else
@@ -1995,7 +1996,7 @@ class BaresipService: Service() {
             Message.save()
             Blocked.save()
             BlockRule.save()
-            if (VERSION.SDK_INT >= 28) updateMobileStatus() // BusyCall: was 29
+            if (VERSION.SDK_INT >= 24) updateMobileStatus() // BusyCall: was 29 (Android 7: phone-only mode)
 
             val mobileUa = uas.value.find { it.account.isMobile }
             if (mobileUa != null)
@@ -2034,7 +2035,7 @@ class BaresipService: Service() {
         }
 
         registerTelephony()
-        Api.net_debug()
+        if (voip) Api.net_debug() // BusyCall
         postServiceEvent(ServiceEvent("started", arrayListOf(callActionUri, callActionType), System.nanoTime()))
         callActionUri = ""
         callActionType = ""
@@ -2075,6 +2076,7 @@ class BaresipService: Service() {
     }
 
     private fun createNotificationChannels() {
+        if (VERSION.SDK_INT < 26) return // BusyCall: no channels below Android 8
         val lowChannel = NotificationChannel(
             LOW_CHANNEL_ID, "No sound, no vibrate",
             NotificationManager.IMPORTANCE_LOW
@@ -2571,7 +2573,7 @@ class BaresipService: Service() {
     }
 
     fun addMobileUserAgent() {
-        if (VERSION.SDK_INT >= 28) { // BusyCall: was 29
+        if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)
 
             val isSimReady = isSimReady()
             val voiceSubId = SubscriptionManager.getDefaultVoiceSubscriptionId()
@@ -2643,7 +2645,8 @@ class BaresipService: Service() {
     private fun getDeviceId(context: Context): String {
         val tm = context.getSystemService(TELEPHONY_SERVICE) as TelephonyManager
         return try {
-            tm.imei ?: tm.meid ?: "N/A"
+            if (VERSION.SDK_INT >= 26) tm.imei ?: tm.meid ?: "N/A" // BusyCall
+            else @Suppress("DEPRECATION") tm.deviceId ?: "N/A" // BusyCall
         } catch (_: SecurityException) {
             getString(R.string.permission_denied)
         }
@@ -2653,7 +2656,7 @@ class BaresipService: Service() {
         Handler(Looper.getMainLooper()).post { Toast.makeText(this, message, length).show() }
     }
 
-    @RequiresApi(Build.VERSION_CODES.P) // BusyCall: was Q
+    // BusyCall: no @RequiresApi (was Q): every call here is API 24
     private fun updateMobileStatus(newStatus: Int? = null) {
         val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9
         val hasSmsRole = hasRole(RoleManager.ROLE_SMS)
@@ -2699,7 +2702,7 @@ class BaresipService: Service() {
     private fun updateMobileStatusFromServiceState(state: Int) {
         if (state == previousMobileServiceState) return
         previousMobileServiceState = state
-        if (VERSION.SDK_INT >= 28) { // BusyCall: was 29
+        if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)
             val isAirplaneModeOn = Utils.isAirplaneModeOn(this)
             val isSimReady = isSimReady()
             val isDefaultDialer = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9
@@ -2727,6 +2730,7 @@ class BaresipService: Service() {
 
     @SuppressLint("MissingPermission")
     private fun sendUssd(ussdCode: String) {
+        if (VERSION.SDK_INT < 26) return // BusyCall: USSD requests need Android 8
         val uap = uas.value.find { it.account.isMobile }?.uap ?: 0L
         val tm = getSystemService(TELEPHONY_SERVICE) as TelephonyManager
         try {
@@ -2859,10 +2863,14 @@ class BaresipService: Service() {
         else if (contact is Contact.AndroidContact)
             if (contact.thumbnailUri != null)
                 try {
-                    val source = ImageDecoder.createSource(contentResolver, contact.thumbnailUri!!)
-                    val bitmap = ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
-                        decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-                    }
+                    val bitmap = if (VERSION.SDK_INT >= 28) { // BusyCall
+                        val source = ImageDecoder.createSource(contentResolver, contact.thumbnailUri!!)
+                        ImageDecoder.decodeBitmap(source) { decoder, _, _ ->
+                            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                        }
+                    } else contentResolver.openInputStream(contact.thumbnailUri!!).use { // BusyCall
+                        android.graphics.BitmapFactory.decodeStream(it) // BusyCall
+                    } ?: throw IllegalStateException("No avatar") // BusyCall
                     icon = IconCompat.createWithBitmap(bitmap.toCircle())
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to load Android contact avatar: $e")
@@ -2872,16 +2880,20 @@ class BaresipService: Service() {
 
     private fun startRinging() {
         am.mode = AudioManager.MODE_RINGTONE
-        rt?.isLooping = true
+        if (VERSION.SDK_INT >= 28) rt?.isLooping = true // BusyCall
         rt?.play()
+        // BusyCall: Ringtone can't loop below Android 9 (phone-only SIM calls on Android 7): replay it.
+        if (VERSION.SDK_INT < 28) ringRepeat = Timer().apply { // BusyCall
+            schedule(object : TimerTask() { override fun run() { if (rt?.isPlaying == false) rt?.play() } }, 1000L, 1000L) // BusyCall
+        } // BusyCall
         if (shouldVibrate()) {
-            val effect = VibrationEffect.createOneShot(500, VibrationEffect.DEFAULT_AMPLITUDE)
+            val effect = if (VERSION.SDK_INT >= 26) VibrationEffect.createOneShot(500, VibrationEffect.DEFAULT_AMPLITUDE) else null // BusyCall
             vbTimer = Timer()
             vbTimer?.schedule(object : TimerTask() {
                 override fun run() {
                     if (VERSION.SDK_INT >= 33)
                         vibrator.vibrate(
-                            effect,
+                            effect!!, // BusyCall
                             android.os.VibrationAttributes.Builder()
                                 .setUsage(android.os.VibrationAttributes.USAGE_RINGTONE)
                                 .build()
@@ -2892,7 +2904,8 @@ class BaresipService: Service() {
                             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                             .build()
                         @Suppress("DEPRECATION")
-                        vibrator.vibrate(effect, attributes)
+                        if (VERSION.SDK_INT >= 26) vibrator.vibrate(effect!!, attributes) // BusyCall
+                        else vibrator.vibrate(500L, attributes) // BusyCall
                     }
                 }
             }, 500L, 2000L)
@@ -2902,8 +2915,8 @@ class BaresipService: Service() {
     private fun shouldStartRinging(callerNumber: String): Boolean {
         val currentFilter = nm.currentInterruptionFilter
         if (currentFilter <= NotificationManager.INTERRUPTION_FILTER_ALL) return true
-        val channel = nm.getNotificationChannel(HIGH_CHANNEL_ID)
-        return channel != null && channel.canBypassDnd() || isStarredContact(callerNumber)
+        val channel = if (VERSION.SDK_INT >= 26) nm.getNotificationChannel(HIGH_CHANNEL_ID) else null // BusyCall
+        return VERSION.SDK_INT >= 26 && channel != null && channel.canBypassDnd() || isStarredContact(callerNumber) // BusyCall
     }
 
     private fun shouldVibrate(): Boolean {
@@ -2951,6 +2964,8 @@ class BaresipService: Service() {
     }
 
     private fun stopRinging() {
+        ringRepeat?.cancel() // BusyCall
+        ringRepeat = null // BusyCall
         rt?.stop()
         if (vbTimer != null) {
             vbTimer?.cancel()
@@ -3151,7 +3166,7 @@ class BaresipService: Service() {
     }
 
     internal fun updateNetwork() {
-        if (!isNativeReady) return
+        if (!isNativeReady || !voip) return // BusyCall: no transports without VoIP
         if (Utils.isMmsInProgress) {
             Log.i(TAG, "Delaying transport reset because MMS is in progress")
             return
@@ -3297,6 +3312,7 @@ class BaresipService: Service() {
         val sipHandle = getPhoneAccountHandle(this, SIP_ACCOUNT_ID)
         val pstnHandle = getPhoneAccountHandle(this, PSTN_ACCOUNT_ID)
 
+        @SuppressLint("InlinedApi") // BusyCall: registered only with VoIP (Android 9+)
         val sipAccount = android.telecom.PhoneAccount.builder(sipHandle, getString(R.string.app_name))
             .setCapabilities(android.telecom.PhoneAccount.CAPABILITY_SELF_MANAGED)
             .setIcon(android.graphics.drawable.Icon.createWithResource(this, R.mipmap.bc_ic_launcher)) // BusyCall: own icon
@@ -3311,7 +3327,7 @@ class BaresipService: Service() {
             .build()
 
         try {
-            tm.registerPhoneAccount(sipAccount)
+            if (voip) tm.registerPhoneAccount(sipAccount) // BusyCall: self-managed needs Android 8; VoIP only
             tm.registerPhoneAccount(pstnAccount)
         } catch (e: Exception) {
             Log.w(TAG, "Failed to register phone accounts: $e")
@@ -3648,6 +3664,13 @@ class BaresipService: Service() {
         var instance: BaresipService? = null
         var isServiceRunning = false
         var isNativeReady = false
+        /**
+         * BusyCall: VoIP (the native library, built for API 28) runs on Android 9 and up. Below
+         * that BusyCall is phone-only: SIM calls, the call log and blocking, on the virtual Mobile
+         * account, with no native calls at all.
+         */
+        @androidx.annotation.ChecksSdkIntAtLeast(api = 28) // BusyCall
+        @JvmField val voip = VERSION.SDK_INT >= 28 // BusyCall
         var pendingCallIntent: Intent? = null
         var mobileNumber = ""
         var isStartReceived = false
@@ -3768,7 +3791,7 @@ class BaresipService: Service() {
                 am.isMicrophoneMute = mute
             }
             isMicMuted = mute
-            Api.calls_mute(mute)
+            if (voip) Api.calls_mute(mute) // BusyCall
         }
 
         fun postServiceEvent(event: ServiceEvent) {
@@ -3789,6 +3812,7 @@ class BaresipService: Service() {
                 Log.d(TAG, "Already focused")
                 return true
             }
+            if (VERSION.SDK_INT < 26) return true // BusyCall: VoIP only (Android 9+); phone calls' audio is Android's
             val am = ctx.getSystemService(AUDIO_SERVICE) as AudioManager
             val attributes = AudioAttributes.Builder()
                 .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
@@ -3810,6 +3834,7 @@ class BaresipService: Service() {
         }
 
         fun abandonAudioFocus(ctx: Context) {
+            if (VERSION.SDK_INT < 26) return // BusyCall
             if (audioFocusRequest != null) {
                 Log.d(TAG, "Abandoning audio focus")
                 val am = ctx.getSystemService(AUDIO_SERVICE) as AudioManager

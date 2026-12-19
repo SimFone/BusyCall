@@ -15,6 +15,9 @@ object AppIdentity {
     /** File name of the offline setup-code page (tools/setup-code/). */
     const val SETUP_PAGE_FILE = "busycall-setup.html"
 
-    /** GitHub repo checked for app updates (owner/name). */
-    const val UPDATE_REPO = "Ben-Showalter/BusyCall"
+    /**
+     * GitHub repo checked for app updates (owner/name). The build also downloads the native
+     * libraries from its releases (gradle/native-libs.gradle.kts reads this line).
+     */
+    const val UPDATE_REPO = "SimFone/BusyCall"
 }

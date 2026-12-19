@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light theme on Android 8.1+: dark navigation-bar icons too (API 27; minSdk is 24). The dark
+     parents in values-night/ win over this folder at night. -->
+<resources>
+    <style name="BcBase" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="BcDialogBase" parent="android:Theme.Material.Light.Dialog.Alert" />
+</resources>

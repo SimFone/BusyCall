@@ -328,6 +328,12 @@ interface Bridge {
     /** Deletes one call-log entry. */
     fun deleteRecent(recent: RecentUi)
 
+    /**
+     * False below Android 9, where BusyCall runs phone-only: no SIP numbers, only Phone (SIM)
+     * calls and blocking, with BusyCall as the phone's dialer.
+     */
+    fun voipAvailable(): Boolean
+
     // ---- BusyCall as the phone's dialer (SIM calls through upstream's InCallService) ----
 
     /** True when BusyCall is the phone's default dialer, so SIM calls run through it. */

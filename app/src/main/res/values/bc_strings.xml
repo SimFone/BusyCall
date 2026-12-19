@@ -47,9 +47,13 @@
 
     <!-- Footer hint on Home. -->
     <string name="bc_home_hint">OK: details · CALL: call back</string>
+    <!-- Touch phones only (no number keys): the button on Home that opens the Dialer. -->
+    <string name="bc_home_new_call">New call</string>
     <string name="bc_home_starting">Starting the phone service…</string>
     <string name="bc_home_permissions_denied">BusyCall needs the microphone (and notifications) to make and receive calls. Press Retry to allow them.</string>
     <string name="bc_home_no_numbers">No numbers yet</string>
+    <!-- Home, phone-only (Android 7–8, no internet numbers): under "Use for phone (SIM) calls". -->
+    <string name="bc_home_set_up_sim">Make BusyCall the phone app</string>
     <string name="bc_home_no_recents">No calls yet. Type a number to call.</string>
     <!-- Home, a number that can't connect (only those are listed). %1$s = "Office · 104". -->
     <string name="bc_home_trouble">%1$s can\'t connect</string>
@@ -236,6 +240,10 @@
     <string name="bc_call_hold">Hold</string>
     <string name="bc_call_resume">Resume</string>
     <string name="bc_call_end">End call</string>
+    <!-- Touch phones only: shows the dial pad in a call, for keypad tones (voicemail PINs, menus). -->
+    <string name="bc_call_keypad">Keypad</string>
+    <!-- Touch phones only: hides the in-call dial pad and brings back the ring. -->
+    <string name="bc_call_keypad_hide">Hide keypad</string>
     <!-- Short label on the red key in the middle of the in-call ring. -->
     <string name="bc_call_end_short">End</string>
     <!-- The centre key while calling the park number: OK parks the held caller. -->
@@ -296,6 +304,9 @@
     <string name="bc_dialer_from_menu">Call from…</string>
     <string name="bc_dialer_call">Call</string>
     <string name="bc_dialer_clear">Clear number</string>
+    <!-- Touch phones only: the key beside the number that deletes its last digit (hold: all). Shown as ⌫. -->
+    <string name="bc_dialer_delete">Delete digit</string>
+    <string name="bc_dialer_delete_symbol" translatable="false">⌫</string>
     <!-- OK/CALL short = Call from…, held = the ★ number. -->
     <string name="bc_dialer_footer">OK: call from… · hold: ★</string>
     <string name="bc_dialer_type_number">Type a number first.</string>
@@ -363,6 +374,14 @@
     <string name="bc_blocked_title">Blocked calls</string>
     <string name="bc_blocked_footer">OK: details · CALL: call back</string>
     <string name="bc_blocked_empty">No blocked calls.</string>
+    <!-- Call blocking (top of Blocked calls, and Settings): the block mode of every number. -->
+    <string name="bc_blocking_title">Call blocking</string>
+    <!-- Call blocking's summary when the numbers have different modes. -->
+    <string name="bc_blocking_mixed">Different for each number</string>
+    <!-- Title of the Off / Known spam / Not in contacts menu. %1$s: a number, e.g. "Office · 104". -->
+    <string name="bc_blocking_for">Block calls · %1$s</string>
+    <!-- Toast: no number can block yet. -->
+    <string name="bc_blocking_none">Nothing to block yet. Add a number, or turn on Settings › Use for phone (SIM) calls.</string>
     <!-- A blocked call's second line. %1$s why, %2$s "to Office". The time is beside the name. -->
     <string name="bc_blocked_line">%1$s · %2$s</string>
     <!-- A blocked call with where the number is from. %1$s why, %2$s "Ohio", %3$s "to Office". -->

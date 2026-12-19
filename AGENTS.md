@@ -212,6 +212,9 @@ The full key table is `PLAN.md §3.1`. In code:
 - An account that isn't registered is shown as such everywhere it appears, with
   the reason in plain words and Retry (guide §7). Never hide it.
 - Name numbers by the user's label ("Office") first, the extension or number second.
+- **Below Android 9 BusyCall is phone-only** (owner, 2026-12-17): `BaresipService.voip` is
+  false, the native library never loads, and Phone (SIM) is the only number (`Bridge.voipAvailable()`
+  hides "+ Add a number"; Home offers "Use for phone (SIM) calls" instead). minSdk 24.
 - **"Phone (SIM)" is one more entry in the same list** (PLAN §5.2), not a SIP
   account. By default, calling from it only fires `ACTION_DIAL` with a `tel:` URI
   on key UP, and stops there.

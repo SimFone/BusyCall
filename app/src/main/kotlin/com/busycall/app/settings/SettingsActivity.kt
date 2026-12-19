@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
+import com.busycall.app.blocking.CallBlockingMenu
 import com.busycall.app.bridge.Bridge
 import com.busycall.app.bridge.Bridges
 import android.widget.LinearLayout
@@ -39,7 +40,7 @@ class SettingsActivity : FlipBaseActivity() {
         list.getChildAt(0)?.let { first -> first.post { if (currentFocus == null) first.requestFocus() } }
     }
 
-    private enum class Item { DefaultFrom, PhoneDialer, DeclineTexts, EndKey, KeyLog, OptionsSide, Theme, About }
+    private enum class Item { DefaultFrom, Blocking, PhoneDialer, DeclineTexts, EndKey, KeyLog, OptionsSide, Theme, About }
 
     override fun onResume() {
         super.onResume()
@@ -170,6 +171,14 @@ class SettingsActivity : FlipBaseActivity() {
                             else -> chooseDefault(choices)
                         }
                     }
+                }
+                Item.Blocking -> {
+                    // Also at the top of Blocked calls (owner, 2026-12-19).
+                    val running = Bridges.current.isRunning()
+                    Rows.setText(title, getString(R.string.bc_blocking_title))
+                    Rows.setText(subtitle, if (running) CallBlockingMenu.summary(this) else getString(R.string.bc_home_starting))
+                    Rows.tone(subtitle, RowTone.Muted)
+                    row.setOnClickListener { if (running) CallBlockingMenu.open(this, onChanged = ::render) else render() }
                 }
                 Item.DeclineTexts -> {
                     // Android's own quick responses: the same list the phone's dialer edits (owner, 2026-12-16).

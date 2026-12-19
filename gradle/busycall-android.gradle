@@ -1,0 +1,47 @@
+// BusyCall's own `android {}` settings (release signing, lint, unit-test resources, Android 7
+// support), applied from gradle/busycall.gradle.kts in Groovy because that script can't see the
+// Android plugin's types. Version numbers and minSdk are in app/build.gradle.kts (BUILDING.md).
+//
+// Signing comes from the environment (CI secrets) or ~/.gradle/gradle.properties, never from
+// git. Without a keystore, assembleRelease builds an unsigned APK.
+
+def setting(String env, String prop) {
+    providers.environmentVariable(env).orElse(providers.gradleProperty(prop)).getOrNull()
+}
+
+android {
+    defaultConfig {
+        // minSdk is 24 (app/build.gradle.kts): Android 7 and 8 run phone-only (BaresipService.voip).
+        // The native library still targets Android 9 (it links AAudio) and is never loaded below it.
+        externalNativeBuild.cmake.arguments "-DANDROID_PLATFORM=android-28"
+    }
+
+    // java.time (RingRule, call log times) on Android 7.
+    compileOptions.coreLibraryDesugaringEnabled true
+
+    // BusyCall ships in English; upstream's partial translations aren't a release blocker.
+    // Known findings in upstream code sit in app/lint-baseline.xml; anything new fails the build.
+    lint {
+        disable "MissingTranslation"
+        baseline file("lint-baseline.xml")
+    }
+
+    // Robolectric screenshot tests (ScreensTest) need the merged resources.
+    testOptions.unitTests.includeAndroidResources = true
+
+    def keystore = setting("BUSYCALL_KEYSTORE", "busycall.keystore")
+    if (keystore) {
+        def required = { String env, String prop ->
+            setting(env, prop) ?: { throw new GradleException("$env (or $prop) is required with BUSYCALL_KEYSTORE") }()
+        }
+        signingConfigs {
+            release {
+                storeFile file(keystore)
+                storePassword required("BUSYCALL_KEYSTORE_PASSWORD", "busycall.keystorePassword")
+                keyAlias required("BUSYCALL_KEY_ALIAS", "busycall.keyAlias")
+                keyPassword required("BUSYCALL_KEY_PASSWORD", "busycall.keyPassword")
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.release
+    }
+}

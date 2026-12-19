@@ -1,6 +1,7 @@
 package com.busycall.app.bridge
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -86,6 +87,8 @@ object BaresipBridge : Bridge {
 
     /** The same runtime permissions upstream's MainActivity asks for before starting the service. */
     fun requiredPermissions(): Array<String> = when {
+        // Phone-only (below Android 9): no microphone of ours, no backups.
+        !BaresipService.voip -> emptyArray()
         Build.VERSION.SDK_INT >= 33 -> arrayOf(
             Manifest.permission.POST_NOTIFICATIONS, Manifest.permission.RECORD_AUDIO,
             Manifest.permission.BLUETOOTH_CONNECT,
@@ -118,7 +121,7 @@ object BaresipBridge : Bridge {
         val intent = Intent(activity, BaresipService::class.java)
         intent.action = "Start"
         try {
-            activity.startForegroundService(intent)
+            ContextCompat.startForegroundService(activity, intent)
         } catch (e: Exception) {
             startRequested = false
             Log.e(TAG, "Failed to start service: ${e.javaClass.simpleName}")
@@ -570,7 +573,7 @@ object BaresipBridge : Bridge {
         intent.putExtra("uap", call.ua.uap)
         intent.putExtra("callp", callId)
         try {
-            if (isRunning()) ctx.startService(intent) else ctx.startForegroundService(intent)
+            if (isRunning()) ctx.startService(intent) else ContextCompat.startForegroundService(ctx, intent)
         } catch (e: Exception) {
             Log.e(TAG, "$action failed: ${e.javaClass.simpleName}")
         }
@@ -736,6 +739,8 @@ object BaresipBridge : Bridge {
         }
     }
 
+    // Only as the default phone app, which holds CALL_PHONE; a SecurityException is caught below.
+    @SuppressLint("MissingPermission")
     override fun placeEmergencyCall(activity: Activity, dial: String): Boolean {
         if (!isDefaultPhoneApp(activity)) return false
         val number = Emergency.digitsOf(dial)
@@ -751,8 +756,14 @@ object BaresipBridge : Bridge {
 
     // ---- BusyCall as the phone's dialer ----
 
+    /** READ_PHONE_NUMBERS exists from Android 8; below that READ_PHONE_STATE covers it. */
     private val phonePermissions: Array<String>
-        get() = arrayOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.CALL_PHONE, Manifest.permission.READ_PHONE_NUMBERS)
+        get() = listOfNotNull(
+            Manifest.permission.READ_PHONE_STATE, Manifest.permission.CALL_PHONE,
+            Manifest.permission.READ_PHONE_NUMBERS.takeIf { Build.VERSION.SDK_INT >= 26 },
+        ).toTypedArray()
+
+    override fun voipAvailable(): Boolean = BaresipService.voip
 
     override fun isDefaultPhoneApp(ctx: Context): Boolean =
         (ctx.getSystemService(Context.TELECOM_SERVICE) as TelecomManager).defaultDialerPackage == ctx.packageName
@@ -959,7 +970,7 @@ object BaresipBridge : Bridge {
         val intent = Intent(activity, BaresipService::class.java)
         intent.action = "Start Content Observer"
         try {
-            if (isRunning()) activity.startService(intent) else activity.startForegroundService(intent)
+            if (isRunning()) activity.startService(intent) else ContextCompat.startForegroundService(activity, intent)
         } catch (e: Exception) {
             Log.e(TAG, "Content observer start failed: ${e.javaClass.simpleName}")
         }

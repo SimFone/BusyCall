@@ -6,8 +6,15 @@ dependencies {
     // dependencies, works offline, no Google services (guide §5). Only QRCodeReader is used.
     "implementation"("com.google.zxing:core:3.5.3")
 
+    // java.time on Android 7–7.1 (minSdk 24, gradle/busycall-android.gradle). Google's backport,
+    // compiled into the APK at build time; no runtime service.
+    "coreLibraryDesugaring"("com.android.tools:desugar_jdk_libs:2.1.5")
+
     // JVM unit tests for BusyCall code (app/src/test/kotlin). They never touch Android or baresip.
     "testImplementation"("junit:junit:4.13.2")
+    // Screenshots of the real screens at 240×320 from FakeBridge data (AGENTS.md §11), on the JVM:
+    // no emulator needed. Test-only, never in the APK.
+    "testImplementation"("org.robolectric:robolectric:4.18.1")
 }
 
 // The offline setup page ships in assets/, copied from tools/setup-code/ on every build
@@ -22,3 +29,6 @@ val copySetupPage by tasks.registering(Copy::class) {
 tasks.matching { it.name == "preBuild" || it.name.startsWith("lint") }.configureEach {
     if (name != copySetupPage.name) dependsOn(copySetupPage)
 }
+
+// Version, release signing and test options: the android {} block (gradle/busycall-android.gradle).
+apply(from = rootProject.file("gradle/busycall-android.gradle"))

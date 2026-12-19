@@ -11,7 +11,7 @@ configure<ApplicationExtension> {
     ndkVersion = "30.0.16248370"
     defaultConfig {
         applicationId = "com.busycall.app"
-        minSdk = 28
+        minSdk = 24 // BusyCall: was 28; phone-only below Android 9 (UPSTREAM.md)
         targetSdk = 36
         // BusyCall: own numbering; raise versionCode by 1 for every build handed out, never lower.
         versionCode = 582

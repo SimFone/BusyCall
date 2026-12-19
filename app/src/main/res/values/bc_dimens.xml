@@ -15,6 +15,10 @@
     <dimen name="bc_row_min_height">46dp</dimen>
     <dimen name="bc_button_min_height">46dp</dimen>
     <dimen name="bc_gutter">8dp</dimen>
+    <!-- On-screen dial pad (touch-only phones). -->
+    <dimen name="bc_pad_digit">24sp</dimen>
+    <dimen name="bc_pad_key_height">56dp</dimen>
+    <dimen name="bc_pad_gap">3dp</dimen>
     <dimen name="bc_focus_stroke">2dp</dimen>
     <dimen name="bc_corner">8dp</dimen>
     <dimen name="bc_status_dot">8dp</dimen>

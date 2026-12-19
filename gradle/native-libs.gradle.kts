@@ -11,17 +11,26 @@
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URI
+import java.security.MessageDigest
 import java.util.Properties
 import java.util.zip.ZipInputStream
 
-val nativeLibsVersion: String = Properties().run {
+val nativeLibsProps = Properties().apply {
     rootProject.file("native-libs.properties").inputStream().use { load(it) }
-    getProperty("version")?.trim() ?: throw GradleException("native-libs.properties has no version")
 }
+fun nativeLibsProp(name: String): String =
+    nativeLibsProps.getProperty(name)?.trim()?.takeIf { it.isNotEmpty() }
+        ?: throw GradleException("native-libs.properties has no $name")
+val nativeLibsVersion: String = nativeLibsProp("version")
+val nativeLibsSha256: String = nativeLibsProp("sha256").lowercase()
+// The GitHub repo is AppIdentity.UPDATE_REPO, so a rename stays a one-file change (AGENTS.md §0a).
+val githubRepo: String = Regex("""UPDATE_REPO\s*=\s*"([^"]+)"""")
+    .find(rootProject.file("app/src/main/kotlin/com/busycall/app/AppIdentity.kt").readText())
+    ?.groupValues?.get(1) ?: throw GradleException("AppIdentity.kt has no UPDATE_REPO")
 // -Pbusycall.nativeLibsUrl=... (or the same line in gradle.properties) points the
 // download somewhere else, e.g. a copy on a local server.
 val nativeLibsUrl: String = (findProperty("busycall.nativeLibsUrl") as String?)
-    ?: "https://github.com/Ben-Showalter/BusyCall/releases/download/native-libs-$nativeLibsVersion/distribution.zip"
+    ?: "https://github.com/$githubRepo/releases/download/native-libs-$nativeLibsVersion/distribution.zip"
 val distributionDir: File = rootProject.file("distribution")
 val versionMarker = File(distributionDir, ".native-libs-version")
 val downloadFile: File = layout.buildDirectory.file("native-libs/distribution-$nativeLibsVersion.zip").get().asFile
@@ -32,6 +41,7 @@ val fetchNativeLibs by tasks.registering {
     group = "build setup"
     description = "Downloads baresip native libraries $nativeLibsVersion into distribution/ if needed."
     inputs.property("version", nativeLibsVersion)
+    inputs.property("sha256", nativeLibsSha256)
 
     doLast {
         if (installedVersion() == nativeLibsVersion) return@doLast
@@ -53,6 +63,23 @@ val fetchNativeLibs by tasks.registering {
                     "On GitHub, open the repo's Actions tab and run the \"Native libraries\" workflow " +
                     "(it publishes release native-libs-$nativeLibsVersion), then build again. See BUILDING.md.",
                 e
+            )
+        }
+
+        // The zip goes into the app: refuse anything but the exact file recorded in git.
+        val actual = MessageDigest.getInstance("SHA-256").let { md ->
+            downloadFile.inputStream().use { input ->
+                val buffer = ByteArray(1 shl 16)
+                generateSequence { input.read(buffer).takeIf { it >= 0 } }.forEach { md.update(buffer, 0, it) }
+            }
+            md.digest().joinToString("") { "%02x".format(it) }
+        }
+        if (actual != nativeLibsSha256) {
+            downloadFile.delete()
+            throw GradleException(
+                "distribution.zip for $nativeLibsVersion has SHA-256 $actual, but native-libs.properties " +
+                    "expects $nativeLibsSha256. If the release was rebuilt on purpose, copy the new value " +
+                    "from its release notes into native-libs.properties."
             )
         }
 

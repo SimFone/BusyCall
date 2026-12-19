@@ -17,6 +17,8 @@ class HomeViewModel(
     private val zone: () -> ZoneId = ZoneId::systemDefault,
     /** Runs the 200-call read off the main thread (tests pass `{ it.run() }`). */
     private val loader: (Runnable) -> Unit = { background.execute(it) },
+    /** True when BusyCall is the phone's default dialer (Bridge.isDefaultPhoneApp). */
+    private val phoneApp: () -> Boolean = { false },
 ) {
     /** Called (on the loader's thread) when a fresh log has been read: Home re-renders. */
     var onLogLoaded: (() -> Unit)? = null
@@ -63,11 +65,13 @@ class HomeViewModel(
             })
         }
         val numbers = bridge.numbers()
+        val voip = bridge.voipAvailable()
         return HomeState(
             trouble = numbers.filter { it.status == NumberStatus.NoConnection }.map {
                 HomeNumberRow(it.id, it.label, it.number, it.status, it.voicemailNew, it.isDefault, it.problem)
             },
-            noNumbers = numbers.isEmpty(),
+            noNumbers = voip && numbers.isEmpty(),
+            setUpSim = !voip && !phoneApp(),
             calls = recents().map { HomeCallRow(it, TimeText.label(it.timeMillis, nowMillis, zoneId)) },
         )
     }

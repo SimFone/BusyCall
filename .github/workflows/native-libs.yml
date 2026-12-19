@@ -115,9 +115,11 @@ jobs:
           VERSION: ${{ steps.v.outputs.version }}
           NDK: ${{ steps.v.outputs.ndk }}
         run: |
+          sha=$(sha256sum distribution.zip | cut -d' ' -f1)
+          echo "SHA-256 $sha: copy it into native-libs.properties (sha256=)."
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" distribution.zip \
             --target "$GITHUB_SHA" \
             --prerelease \
             --title "Native libraries $VERSION" \
-            --notes "Prebuilt baresip native libraries for the Android Studio build (not an app release). Built from libbaresip-android $(git -C libbaresip-android rev-parse --short HEAD) with NDK $NDK, for arm64-v8a, armeabi-v7a and x86_64."
+            --notes "Prebuilt baresip native libraries for the Android Studio build (not an app release). Built from libbaresip-android $(git -C libbaresip-android rev-parse --short HEAD) with NDK $NDK, for arm64-v8a, armeabi-v7a and x86_64. SHA-256 of distribution.zip: $sha (native-libs.properties sha256=)."

@@ -17,7 +17,7 @@ class BaresipApp : Application() {
                 defaultHandler?.uncaughtException(thread, throwable)
         }
 
-        if (!BaresipService.libraryLoaded) {
+        if (BaresipService.voip && !BaresipService.libraryLoaded) { // BusyCall: no native library below Android 9
             Log.i(TAG, "Loading baresip library")
             // BusyCall: load it off the main thread so the first screen isn't held up; the
             // service waits for it (awaitLibrary) before any native call.

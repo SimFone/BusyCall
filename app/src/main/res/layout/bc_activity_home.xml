@@ -55,5 +55,16 @@
         android:focusableInTouchMode="false"
         android:scrollbars="none" />
 
+    <!-- Touch phones only (ui/DialPad.wanted): they have no number keys to open the Dialer with. -->
+    <TextView
+        android:id="@+id/bc_home_new_call"
+        style="@style/BcButton.Call"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/bc_gutter"
+        android:minHeight="48dp"
+        android:text="@string/bc_home_new_call"
+        android:visibility="gone" />
+
     <include layout="@layout/bc_footer" />
 </LinearLayout>

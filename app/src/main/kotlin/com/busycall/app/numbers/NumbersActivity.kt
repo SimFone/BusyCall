@@ -1,11 +1,13 @@
 package com.busycall.app.numbers
 
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -92,7 +94,7 @@ class NumbersActivity : FlipBaseActivity() {
         val entries = buildList {
             state.numbers.forEach { add(Entry.Number(it)) }
             if (state.showSim) add(Entry.Sim)
-            add(Entry.Add)
+            if (Bridges.current.voipAvailable()) add(Entry.Add) // phone-only below Android 9
         }
         Rows.fill(list, entries) { row, title, subtitle, trailing, entry ->
             when (entry) {
@@ -237,7 +239,8 @@ class NumbersActivity : FlipBaseActivity() {
             is PasteOutcome.Found -> {
                 // The code holds a password: don't leave it on the clipboard (AGENTS §6a).
                 try {
-                    clipboard.clearPrimaryClip()
+                    if (Build.VERSION.SDK_INT >= 28) clipboard.clearPrimaryClip()
+                    else clipboard.setPrimaryClip(ClipData.newPlainText("", ""))
                 } catch (e: Exception) {
                     // Some OEM builds refuse; nothing else to do.
                 }

@@ -1,6 +1,7 @@
 package com.tutpro.baresip
 
 import android.content.Intent
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.telecom.CallAudioState
@@ -45,6 +46,7 @@ class ConnectionService : ConnectionService() {
                 @Suppress("DEPRECATION")
                 val currentRoute = it.callAudioState?.route ?: CallAudioState.ROUTE_EARPIECE
                 @Suppress("DEPRECATION")
+                if (Build.VERSION.SDK_INT < 26) return // BusyCall: VoIP only (Android 9+)
                 if (speaker)
                     it.setAudioRoute(CallAudioState.ROUTE_SPEAKER)
                 else if (currentRoute == CallAudioState.ROUTE_SPEAKER)
@@ -73,7 +75,7 @@ class ConnectionService : ConnectionService() {
                 Connection.CAPABILITY_HOLD or
                 Connection.CAPABILITY_MERGE_CONFERENCE or
                 Connection.CAPABILITY_SWAP_CONFERENCE
-        if (request?.accountHandle?.id == BaresipService.SIP_ACCOUNT_ID)
+        if (BaresipService.voip && request?.accountHandle?.id == BaresipService.SIP_ACCOUNT_ID) // BusyCall
             connection.connectionProperties = Connection.PROPERTY_SELF_MANAGED
         connection.audioModeIsVoip = true
 
@@ -150,7 +152,7 @@ class ConnectionService : ConnectionService() {
                 Connection.CAPABILITY_HOLD or
                 Connection.CAPABILITY_MERGE_CONFERENCE or
                 Connection.CAPABILITY_SWAP_CONFERENCE
-        if (request?.accountHandle?.id == BaresipService.SIP_ACCOUNT_ID)
+        if (BaresipService.voip && request?.accountHandle?.id == BaresipService.SIP_ACCOUNT_ID) // BusyCall
             connection.connectionProperties = Connection.PROPERTY_SELF_MANAGED
 
         if (!pstnCall) {

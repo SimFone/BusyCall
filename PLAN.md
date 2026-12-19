@@ -167,10 +167,9 @@ What we found in the upstream code (Nov 2026, v94.1.5):
 - **It already uses a self-managed `ConnectionService`**, so cell-call priority
   and the system's in-call state come with it.
 - **No Google push.** It keeps registrations alive from its own foreground service.
-- **`minSdk` stays 28 (Android 9), as upstream (owner's decision,
-  2026-11-04).** Going lower needs a non-Telecom call path and OpenSL ES audio
-  (`docs/SPIKES.md` S1), so Android 7 phones such as the Kyocera E4610 are not
-  supported for now.
+- **`minSdk` 24 (Android 7), phone-only below Android 9 (owner, 2026-12-17).**
+  VoIP needs Android 9 (the native library uses AAudio); below it BusyCall runs SIM calls
+  and blocking only (`docs/SPIKES.md` S1).
 - **The backend holds some state in Compose runtime types** (`mutableStateOf` in
   `BaresipService` and `Call`). Keep the `compose-runtime` dependency (state only,
   no Compose UI) so upstream merges stay easy. Our ViewModels read it through a
@@ -186,7 +185,7 @@ listed in `UPSTREAM.md`, and offered back upstream where they make sense.
 | Area | Choice | Why |
 |---|---|---|
 | UI | Kotlin, **Android Views** | The guide §4; FlipWeather and MatChat do the same |
-| Android versions | `minSdk 28` (Android 9), as upstream; `targetSdk` and build settings as upstream | Android 7 needs backend work (SPIKES S1); not worth it yet |
+| Android versions | `minSdk 24`; VoIP from Android 9 (`minSdk 28` upstream); `targetSdk` as upstream | Android 7–8 run phone-only (SPIKES S1) |
 | Codecs | G.711 µ-law/a-law, G.722, Opus. No G.729 by default. | Every PBX supports the first three |
 | Security | TLS + SRTP when the PBX supports them | UCM supports TLS |
 | Updates | Self-update from GitHub Releases, FlipWeather's `UpdateChecker` | The guide §7 |
@@ -359,8 +358,8 @@ one hosted SIP provider. Optional: 3CX, Yeastar.
 
 1. **S1 — Fork builds and runs.** Build the fork with upstream's UI still in
    place, as `com.busycall.app`, `minSdk 28`. Install on the Android 9
-   and 10 phones. Register to a UCM and make one call. (Code review of going
-   below Android 9 is recorded in SPIKES S1; not pursued for now.)
+   and 10 phones. Register to a UCM and make one call. (Below Android 9:
+   phone-only, SPIKES S1.)
 2. **S2 — CALL and END keys.** On every test phone, log the CALL, END, outer END and
    headset codes, with and without a call in progress. Decides how much of G3 is possible.
 3. **S3 — Ringing and battery with two accounts.** Idle 1 h, screen off: ring time
@@ -387,5 +386,5 @@ one hosted SIP provider. Optional: 3CX, Yeastar.
 1. **App name** (BusyCall is a placeholder) and **license** (BSD-3 to match
    upstream is simplest).
 2. **Test phones:** E4810, E4811, one Sonim (Android 9+), one touch phone?
-   Phones below Android 9 (E4610, older Sonims) are out of scope for now.
+   Phones below Android 9 (E4610, older Sonims) run phone-only (SPIKES S1).
 3. **SMS over SIP:** baresip supports it. Leave it out of v1 (current plan)?

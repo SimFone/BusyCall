@@ -3,9 +3,8 @@
      dark ones. Everything else is in bc_styles.xml and shared through the bc_colors names. -->
 <resources>
     <style name="BcBase" parent="android:Theme.Material.Light.NoActionBar">
-        <!-- Dark status-bar and navigation-bar icons on the light-gray bars. -->
+        <!-- Dark status-bar icons on the light-gray bars (dark nav-bar icons: values-v27). -->
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
     </style>
 
     <style name="BcDialogBase" parent="android:Theme.Material.Light.Dialog.Alert" />

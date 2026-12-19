@@ -932,6 +932,7 @@ object Utils {
     }
 
     fun requestDismissKeyguard(activity: Activity) {
+        if (Build.VERSION.SDK_INT < 26) return // BusyCall
         val kgm = activity.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
         kgm.requestDismissKeyguard(activity, null)
     }
@@ -1524,8 +1525,7 @@ object Utils {
         }
     }
 
-    @RequiresApi(29)
-    @SuppressLint("HardwareIds")
+    @SuppressLint("HardwareIds") // BusyCall: no @RequiresApi(29); below 33 it uses only API 24 calls
     fun getLine1Number(ctx: Context, subscriptionId: Int = SubscriptionManager.DEFAULT_SUBSCRIPTION_ID): String? {
         try {
             if (Build.VERSION.SDK_INT >= 33) {
