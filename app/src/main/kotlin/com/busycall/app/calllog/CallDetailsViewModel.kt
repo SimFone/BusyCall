@@ -19,8 +19,8 @@ data class CallDetailsState(val recent: RecentUi, val time: TimeLabel, val actio
  * [stopMillis], which identify a call-log entry.
  */
 class CallDetailsViewModel(
-    private val peerUri: String,
-    private val stopMillis: Long,
+    val peerUri: String,
+    val stopMillis: Long,
     private val bridge: Bridge = Bridges.current,
     private val now: () -> Long = System::currentTimeMillis,
     private val zone: () -> ZoneId = ZoneId::systemDefault,
@@ -28,8 +28,11 @@ class CallDetailsViewModel(
     /** Null once the entry is gone (deleted, or the log was cleared). */
     fun state(): CallDetailsState? {
         if (!bridge.isRunning()) return null
-        val recent = bridge.recents(LOOKUP_LIMIT).firstOrNull { it.peerUri == peerUri && it.stopMillis == stopMillis }
-            ?: return null
+        return stateOf(bridge.recent(peerUri, stopMillis) ?: return null)
+    }
+
+    /** The screen for [recent] as Home already has it, drawn before the bridge confirms it. */
+    fun stateOf(recent: RecentUi): CallDetailsState {
         val actions = buildList {
             // Only phone numbers go into the phone's contacts (owner, 2026-11-20).
             if (PeerName.phoneNumber(recent.peerUri) != null) {
@@ -50,8 +53,4 @@ class CallDetailsViewModel(
 
     fun delete(recent: RecentUi) = bridge.deleteRecent(recent)
     fun block(recent: RecentUi) = bridge.blockCaller(recent.peerUri)
-
-    companion object {
-        const val LOOKUP_LIMIT = 200
-    }
 }

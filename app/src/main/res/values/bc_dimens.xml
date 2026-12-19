@@ -6,7 +6,8 @@
     <dimen name="bc_text_body">18sp</dimen>
     <dimen name="bc_text_label">16sp</dimen>
     <dimen name="bc_text_meta">14sp</dimen>
-    <dimen name="bc_text_softkey">16sp</dimen>
+    <!-- The Options label: 2 points over the guide's 16sp so it reads at Kyocera's 0.75 density (owner, 2026-12-19). -->
+    <dimen name="bc_text_softkey">18sp</dimen>
     <!-- In-call ring labels ("Speaker") must fit a third of the ring. -->
     <dimen name="bc_text_petal">12sp</dimen>
 

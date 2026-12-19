@@ -179,4 +179,16 @@ class ContactsTest {
         assertEquals(listOf(DetailAction.Block, DetailAction.Delete), CallDetailsViewModel(desk.peerUri, desk.stopMillis, bridge).state()!!.actions)
         assertNull(CallDetailsViewModel(desk.peerUri, desk.stopMillis, FakeBridge(running = false)).state())
     }
+
+    @Test fun `call details reads one entry, never the whole log`() {
+        val now = 1_700_000_000_000L
+        val desk = RecentUi("Desk", "sip:100@pbx", "Office", office.id, CallDirection.Out, false, now, now, now + 9)
+        val bridge = FakeBridge(recents = mutableListOf(desk))
+        val vm = CallDetailsViewModel(desk.peerUri, desk.stopMillis, bridge)
+        assertEquals(desk, vm.state()!!.recent)
+        assertEquals(vm.state(), vm.stateOf(desk)) // drawn from Home's row before the bridge confirms
+        assertNull(CallDetailsViewModel(desk.peerUri, desk.stopMillis + 1, bridge).state())
+        assertEquals(0, bridge.recentsReads)
+        assertEquals(3, bridge.recentReads)
+    }
 }

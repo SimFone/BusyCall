@@ -209,6 +209,10 @@ interface Bridge {
     fun numbers(): List<NumberUi>
     fun recents(limit: Int): List<RecentUi>
 
+    /** One call-log entry (Call details), built alone instead of the whole log. Null once it's gone. */
+    fun recent(peerUri: String, stopMillis: Long): RecentUi? =
+        recents(200).firstOrNull { it.peerUri == peerUri && it.stopMillis == stopMillis }
+
     /**
      * Changes whenever [recents] would: a call added or removed, or the contacts reloaded. Cheap,
      * so Home can poll it each second and re-read the log only when it changed.

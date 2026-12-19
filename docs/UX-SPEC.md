@@ -11,7 +11,7 @@ holds only what isn't on screen. Callers that are phone numbers show as the numb
 
 Everywhere (`ui/FlipBaseActivity`): while a call is active, an **"On call · 03:42 · Name"** bar
 (or "Incoming call · Name") shows under the title; OK or a tap returns to the call. Options is the only softkey (right; left after the first
-MENU press, or Settings › Options key). The footer's "Options" label is also tappable.
+MENU press, or Settings › Options key). The footer's "Options" label (18 sp, owner 2026-12-19) is also tappable.
 OK activates the focused row or button. BACK goes back (Clear is BACK on Kyocera). Unknown
 keys show "Unhandled key N (scan M)". Actions fire on key UP.
 Menus and confirmations are `AlertDialog`s drawn as a rounded card (light or dark by the theme) with an accent title
@@ -226,7 +226,9 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   is from ("Ohio") with a 72 dp map (portrait and normal font sizes only); **Answer**
   (green, focused), **Decline** (red); hint "CALL answers · END declines · BACK silences".
 - **Keys:** CALL / headset = answer → S5. END = decline, then the system's own END action.
-  Outer END = decline. BACK = silence the ringer only.
+  Outer END = decline. BACK = silence the ringer only (sound and vibration). However the call
+  is answered (our CALL handler, or Android taking CALL itself for a phone (SIM) call), the ring
+  and vibration stop.
 - **Outer display (Kyocera):** a phone handset icon and "Anna Becker · Office", scrolling, for as long as the call rings,
   whatever the main screen is doing (this screen turns it on even under a closed flip).
 - A caller the phone's MDM list refuses (SimFone, `docs/MDM.md`) never rings: it goes to Blocked

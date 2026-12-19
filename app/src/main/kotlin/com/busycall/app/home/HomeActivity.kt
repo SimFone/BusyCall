@@ -30,6 +30,7 @@ import com.busycall.app.numbers.NumbersActivity
 import com.busycall.app.settings.SettingsActivity
 import com.busycall.app.ui.EndKeySetup
 import com.busycall.app.ui.FlipBaseActivity
+import com.busycall.app.ui.PlaceMapView
 import com.busycall.app.ui.RowList
 import com.busycall.app.ui.MenuItem
 import com.busycall.app.ui.RowTone
@@ -121,6 +122,8 @@ class HomeActivity : FlipBaseActivity() {
     private fun loadCacheOnce() {
         if (cacheLoaded) return
         cacheLoaded = true
+        // Call details' map shapes, read here so opening a call doesn't wait for them.
+        io.execute { PlaceMapView.warm(applicationContext) }
         val file = File(filesDir, HomeCache.FILE)
         io.execute {
             val cached = try { HomeCache.decode(if (file.exists()) file.readText() else null) } catch (e: Exception) { emptyList() }

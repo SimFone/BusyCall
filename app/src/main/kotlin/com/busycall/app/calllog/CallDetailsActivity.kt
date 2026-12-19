@@ -3,6 +3,9 @@ package com.busycall.app.calllog
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
+import android.util.Log
+import android.view.ViewTreeObserver
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -18,6 +21,7 @@ import com.busycall.app.ui.RowTone
 import com.busycall.app.ui.Rows
 import com.busycall.app.ui.Words
 import com.tutpro.baresip.R
+import java.util.concurrent.Executors
 
 /**
  * Call details (OK on a Home row): the caller, where the number is from with a small map, the
@@ -46,21 +50,40 @@ class CallDetailsActivity : FlipBaseActivity() {
         callBack = findViewById(R.id.bc_details_call_back)
         callBack.paint.isFakeBoldText = true
         callBack.setOnClickListener { lastState?.let { callBack(it.recent) } }
+        // Draw at once from Home's row; onResume confirms it off the main thread.
+        val opened = SystemClock.elapsedRealtime()
+        handed?.takeIf { it.peerUri == viewModel.peerUri && it.stopMillis == viewModel.stopMillis }
+            ?.let { show(viewModel.stateOf(it)) }
+        handed = null
+        window.decorView.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                window.decorView.viewTreeObserver.removeOnPreDrawListener(this)
+                Log.i("BusyCall", "Details: first frame ${SystemClock.elapsedRealtime() - opened} ms")
+                return true
+            }
+        })
     }
 
     override fun onResume() {
         super.onResume()
-        // Back from the contact editor: the name may have changed.
-        lastState = null
-        render()
+        // Re-read the entry each time (back from the contact editor, the name may have changed),
+        // one entry only and off the main thread: it used to rebuild the whole log here.
+        io.execute {
+            val started = SystemClock.elapsedRealtime()
+            val state = viewModel.state()
+            val took = SystemClock.elapsedRealtime() - started
+            runOnUiThread {
+                Log.i("BusyCall", "Details: state $took ms")
+                if (!isFinishing && !isDestroyed) show(state)
+            }
+        }
     }
 
     override fun onCallKey() {
         lastState?.let { callBack(it.recent) }
     }
 
-    private fun render() {
-        val state = viewModel.state()
+    private fun show(state: CallDetailsState?) {
         if (state == null) {
             finish() // deleted, or the log was cleared
             return
@@ -131,10 +154,16 @@ class CallDetailsActivity : FlipBaseActivity() {
     }
 
     companion object {
+        private val io = Executors.newSingleThreadExecutor()
+
+        /** The row Home opened, handed over in-process so the screen draws without a lookup. */
+        @Volatile private var handed: RecentUi? = null
+
         private const val EXTRA_PEER_URI = "com.busycall.app.details_peer"
         private const val EXTRA_STOP_MILLIS = "com.busycall.app.details_stop"
 
         fun open(activity: Activity, recent: RecentUi) {
+            handed = recent
             activity.startActivity(
                 Intent(activity, CallDetailsActivity::class.java)
                     .putExtra(EXTRA_PEER_URI, recent.peerUri)

@@ -313,7 +313,8 @@ BusyCall additions:
   made lists sluggish). `Rows.fill` is only for short lists. Don't rebuild a list on a timer:
   Home re-reads the log only when `Bridge.recentsVersion()` changes (owner, 2026-11-20).
 - **Text is larger than the guide's minimums** (owner, 2026-11-20): body 18 sp, labels 16 sp,
-  metadata 14 sp, headers 20 sp (`bc_dimens.xml`); ring labels 12 sp so they fit.
+  metadata 14 sp, headers 20 sp (`bc_dimens.xml`); ring labels 12 sp so they fit; the footer's
+  Options label 18 sp (owner, 2026-12-19).
 
 - **Two themes, light by default** (owner, 2026-12-19). Settings › Theme: Follow system
   (default) · Light · Dark (`data/ThemeChoice`, `ui/ThemeMode`, applied as a uiMode override in

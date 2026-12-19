@@ -91,6 +91,13 @@ class PlaceMapView @JvmOverloads constructor(
         }
     }
 
+    companion object {
+        /** Reads the shapes now, off the main thread (Home's io), so Call details doesn't. */
+        fun warm(context: Context) {
+            MapData.load(context)
+        }
+    }
+
     /** The shapes, read once per process. */
     private object MapData {
         class Region(val path: Path, val bounds: RectF, val centreX: Float, val centreY: Float)

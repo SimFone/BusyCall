@@ -35,6 +35,11 @@ class FakeBridge(
     var recentsReads = 0
     var recentsVersionBump = 0L
     override fun recents(limit: Int): List<RecentUi> { recentsReads++; return recents.take(limit) }
+    var recentReads = 0
+    override fun recent(peerUri: String, stopMillis: Long): RecentUi? {
+        recentReads++
+        return recents.firstOrNull { it.peerUri == peerUri && it.stopMillis == stopMillis }
+    }
     override fun recentsVersion(): Long = recents.hashCode().toLong() + recentsVersionBump
     /** Quick responses per ringing SIM call id. */
     val declineTextsFor = mutableMapOf<Long, List<String>>()

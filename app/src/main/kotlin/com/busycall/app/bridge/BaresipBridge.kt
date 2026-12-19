@@ -202,27 +202,36 @@ object BaresipBridge : Bridge {
 
     override fun recents(limit: Int): List<RecentUi> {
         val history = synchronized(BaresipService.callHistory) { BaresipService.callHistory.toList() }
-        return history.asReversed().take(limit).map { h ->
-            val ua = UserAgent.ofAor(h.aor)
-            // A phone number: its contact or the formatted number (PeerName); else upstream's own rule.
-            val name = voicemailName(h.peerUri) ?: PeerName.of(h.peerUri, contactIndex())
-                ?: if (ua != null) Utils.friendlyUri(h.peerUri, ua.account) else Utils.uriUserPart(h.peerUri)
-            val incoming = h.direction == "in"
-            RecentUi(
-                peerName = name,
-                peerUri = h.peerUri,
-                numberLabel = if (ua?.account?.isMobile == true || isSimAor(h.aor)) simLabel()
-                    else ua?.account?.nickName?.ifEmpty { null } ?: SipAddress.parse(h.aor).user,
-                numberId = h.aor,
-                direction = if (incoming) CallDirection.In else CallDirection.Out,
-                missed = incoming && h.startTime == null,
-                timeMillis = (h.startTime ?: h.stopTime).timeInMillis,
-                startMillis = h.startTime?.timeInMillis,
-                stopMillis = h.stopTime.timeInMillis,
-                place = placeOf(h.peerUri),
-                inContacts = PeerName.phoneNumber(h.peerUri)?.let { PeerName.matchKey(it) in contactIndex() } ?: false,
-            )
-        }
+        return history.asReversed().take(limit).map { toRecentUi(it) }
+    }
+
+    override fun recent(peerUri: String, stopMillis: Long): RecentUi? {
+        val h = synchronized(BaresipService.callHistory) {
+            BaresipService.callHistory.lastOrNull { it.peerUri == peerUri && it.stopTime.timeInMillis == stopMillis }
+        } ?: return null
+        return toRecentUi(h)
+    }
+
+    private fun toRecentUi(h: CallHistory): RecentUi {
+        val ua = UserAgent.ofAor(h.aor)
+        // A phone number: its contact or the formatted number (PeerName); else upstream's own rule.
+        val name = voicemailName(h.peerUri) ?: PeerName.of(h.peerUri, contactIndex())
+            ?: if (ua != null) Utils.friendlyUri(h.peerUri, ua.account) else Utils.uriUserPart(h.peerUri)
+        val incoming = h.direction == "in"
+        return RecentUi(
+            peerName = name,
+            peerUri = h.peerUri,
+            numberLabel = if (ua?.account?.isMobile == true || isSimAor(h.aor)) simLabel()
+                else ua?.account?.nickName?.ifEmpty { null } ?: SipAddress.parse(h.aor).user,
+            numberId = h.aor,
+            direction = if (incoming) CallDirection.In else CallDirection.Out,
+            missed = incoming && h.startTime == null,
+            timeMillis = (h.startTime ?: h.stopTime).timeInMillis,
+            startMillis = h.startTime?.timeInMillis,
+            stopMillis = h.stopTime.timeInMillis,
+            place = placeOf(h.peerUri),
+            inContacts = PeerName.phoneNumber(h.peerUri)?.let { PeerName.matchKey(it) in contactIndex() } ?: false,
+        )
     }
 
     override fun draftOf(id: String): NumberDraft? {
@@ -899,8 +908,15 @@ object BaresipBridge : Bridge {
         Call.ofCallp(callId)?.resume()
     }
 
+    /** Sound and vibration both (upstream's "Ringer Silence", UPSTREAM.md); the call keeps ringing on screen. */
     override fun silenceRinger() {
         BaresipService.rt?.stop()
+        val ctx = BaresipService.instance ?: return
+        try {
+            ctx.startService(Intent(ctx, BaresipService::class.java).setAction("Ringer Silence"))
+        } catch (e: Exception) {
+            Log.e(TAG, "Ringer Silence failed: ${e.javaClass.simpleName}")
+        }
     }
 
     // ---- Contacts and call log ----
