@@ -3,7 +3,7 @@
      parents in values-night/ win over this folder at night. -->
 <resources>
     <style name="BcBase" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:windowLightStatusBar">true</item>
+        <!-- Touch phones keep the navigation bar (AGENTS §3); it is light gray, so dark buttons. -->
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 

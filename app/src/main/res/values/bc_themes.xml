@@ -2,10 +2,9 @@
 <!-- The framework parents of BusyCall's themes, LIGHT (default). values-night/bc_themes.xml has the
      dark ones. Everything else is in bc_styles.xml and shared through the bc_colors names. -->
 <resources>
-    <style name="BcBase" parent="android:Theme.Material.Light.NoActionBar">
-        <!-- Dark status-bar icons on the light-gray bars (dark nav-bar icons: values-v27). -->
-        <item name="android:windowLightStatusBar">true</item>
-    </style>
+    <!-- The status bar stays dark (bc_status_bar): keypad phones draw white status icons whatever
+         windowLightStatusBar says (guide, layout-and-type.md "Colour and theme"). -->
+    <style name="BcBase" parent="android:Theme.Material.Light.NoActionBar" />
 
     <style name="BcDialogBase" parent="android:Theme.Material.Light.Dialog.Alert" />
 </resources>

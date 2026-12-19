@@ -333,6 +333,10 @@ BusyCall additions:
     green/red buttons is `bc_text_on_color`), never raw hex in layouts. The framework theme
     parents are in `bc_themes.xml` (light) and `values-night/bc_themes.xml`. `ui/PaletteTest`
     checks text stays ≥ 7:1 in both.
+  - **The status bar stays dark in both** (`bc_status_bar`, guide "Colour and theme"): keypad phones
+    draw white status icons whatever `windowLightStatusBar` says. The navigation bar (touch phones
+    only) is dark below Android 8.1 and the page colour from 8.1 on (`bc_nav_bar`, `values-v27/`).
+  - The full recipe is in the guide: `docs/layout-and-type.md` › "Light and dark themes".
 - Color only where it means something: Call/Answer green `#1E7A34`, Decline/End red
   `#C62828` (always with an icon and a label), status dots, red for missed calls
   and errors.

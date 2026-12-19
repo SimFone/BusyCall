@@ -5,6 +5,12 @@
 <resources>
     <!-- Title and softkey bars (a shade darker than the page, with a bc_line divider). -->
     <color name="bc_bar">#FFD4D4D8</color>
+    <!-- Android's status bar: dark in both themes, because keypad phones always draw white status
+         icons (guide, "In a light theme, keep the status bar dark"). -->
+    <color name="bc_status_bar">#FF121214</color>
+    <!-- The navigation bar (touch phones only, AGENTS §3): dark below Android 8.1, which can't draw
+         dark buttons; values-v27/bc_nav_bar.xml makes it the page colour from 8.1 on. -->
+    <color name="bc_nav_bar">#FF121214</color>
     <color name="bc_background">#FFE4E4E6</color>
     <color name="bc_surface">#FFEEEEF0</color>
     <color name="bc_surface_dialog">#FFF2F2F4</color>

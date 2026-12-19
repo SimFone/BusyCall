@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light theme, Android 8.1+: the navigation bar matches the page, with dark buttons
+     (windowLightNavigationBar, values-v27/bc_themes.xml). values-night/ wins at night. -->
+<resources>
+    <color name="bc_nav_bar">#FFE4E4E6</color>
+</resources>

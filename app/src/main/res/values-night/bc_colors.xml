@@ -4,6 +4,9 @@
 <resources>
     <!-- Title and softkey bars (near-black, with a bc_line divider); white text on it is 18:1. -->
     <color name="bc_bar">#FF121214</color>
+    <!-- Android's status bar (dark in both themes; see values/bc_colors.xml). -->
+    <color name="bc_status_bar">#FF121214</color>
+    <color name="bc_nav_bar">#FF000000</color>
     <color name="bc_background">#FF000000</color>
     <color name="bc_surface">#FF1C1C1E</color>
     <color name="bc_surface_dialog">#FF26262A</color>
