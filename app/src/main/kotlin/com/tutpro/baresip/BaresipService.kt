@@ -699,6 +699,8 @@ class BaresipService: Service() {
                 updateStatusNotification()
             }
 
+            "Ringer Silence" -> stopRinging() // BusyCall: silence sound and vibration, call untouched
+
             "Call Answer" -> {
                 val callp = intent!!.getLongExtra("callp", 0L)
                 val call = Call.ofCallp(callp)
@@ -2458,6 +2460,8 @@ class BaresipService: Service() {
                 }
                 calls.find { it.callp == call.hashCode().toLong() }?.let {
                     if (it.status.value != newStatus) {
+                        // BusyCall: answered by Android (CALL key while Telecom rings) or declined: stop ringing and vibrating
+                        if (it.status.value == "incoming") { stopRinging(); stopMediaPlayer() }
                         it.status.value = newStatus
                         if (newStatus == "connected") {
                             it.startTime = GregorianCalendar()
