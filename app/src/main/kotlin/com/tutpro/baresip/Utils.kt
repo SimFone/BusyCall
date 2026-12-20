@@ -1099,6 +1099,7 @@ object Utils {
     }
 
     fun aecAgcNsCheck() {
+        if (!BaresipService.voip) return // BusyCall: native, and only SIP audio uses it
         val sessionId = Api.AAudio_open_stream()
         if (sessionId <= 0) {
             Log.e(TAG, "Failed to open AAudio stream or invalid sessionId ($sessionId)")

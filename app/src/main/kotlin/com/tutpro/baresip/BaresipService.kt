@@ -252,6 +252,7 @@ class BaresipService: Service() {
 
         hotSpotReceiver = object : BroadcastReceiver() {
             override fun onReceive(contxt: Context, intent: Intent) {
+                if (!voip) return // BusyCall: hotspot addresses are for SIP (native)
                 val action = intent.action
                 if ("android.net.wifi.WIFI_AP_STATE_CHANGED" == action) {
                     val state = intent.getIntExtra(WifiManager.EXTRA_WIFI_STATE, 0)
@@ -978,7 +979,8 @@ class BaresipService: Service() {
 
             Log.i(TAG, "AEC/AGC/NS available = $aecAvailable/$agcAvailable/$nsAvailable")
 
-            if (!aecAvailable) toast(getString(R.string.no_aec), Toast.LENGTH_LONG)
+            if (voip && !aecAvailable) toast( // BusyCall
+                getString(R.string.no_aec), Toast.LENGTH_LONG)
 
             if (VERSION.SDK_INT >= 24 && isNativeReady) { // BusyCall: was 29 (Android 7: phone-only mode)
                 addMobileUserAgent()
