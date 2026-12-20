@@ -152,7 +152,7 @@ The full key table is `PLAN.md §3.1`. In code:
 - **In a call, the D-pad is the ring:** ▲ Speaker · ◀ Mute · ▶ Hold/Resume/Swap ·
   ▼ Call options (Add a call · Transfer… · Park; Transfer with two calls) · OK = End (Park on
   a call to the park number). The screen claims those keys (`claimsKey`), so focus never moves.
-- **Clear arrives as `BACK`.** In the number field: delete a digit while there is
+- **Clear arrives as `BACK`** (Kyocera) or `CLEAR` (Sonim XP3800, delete only). In the number field: delete a digit while there is
   one; at an empty field, go back.
 - **BACK never hangs up and never declines.** On an incoming call it silences the
   ringer. In a call it leaves the screen and an "On call · 03:42" bar stays on
@@ -186,6 +186,14 @@ The full key table is `PLAN.md §3.1`. In code:
   keypad phone the Dialer never draws it.
 - **Outer END / outer Speaker** (scan codes in the guide's `docs/keys.md`): act
   only during a call or incoming call, and only with the screen on.
+- **Phone codes:** `dialer/DialerCodes` decides (tested), `dialer/PhoneCodes` does the Android calls;
+  `*#*#…#*#*` through `dialer/SecretCodes`. Only when typed in the Dialer, never from a link, and never
+  while adding a call or transferring. Android 8+ lets only the default phone app run `*#*#…#*#*`.
+  Network codes (`*123#`) go out on the **SIM**, never a SIP number. A code BusyCall doesn't run goes
+  to the phone's own dialer, which runs its maker's own (Sonim `*#0000#`, `*#92351#`). Full list and
+  the Sonim's codes: `docs/DEVICES.md`.
+- **Double presses:** `keys/KeyBounce` drops a second press within 30 ms of the first one's release
+  (Sonim XP3800). END is never dropped.
 - **Unknown keys:** show the code on screen (guide §7). When a phone sends
   something new for CALL, END or a softkey, add it to `KeyRouter` with a comment
   naming the phone, and add it to the guide's `docs/keys.md`.
@@ -315,8 +323,10 @@ BusyCall additions:
   (on Kyocera every focus change runs the keyboard manager's failing `getShwoingNowFlag`, which
   made lists sluggish). `Rows.fill` is only for short lists. Don't rebuild a list on a timer:
   Home re-reads the log only when `Bridge.recentsVersion()` changes (owner, 2026-11-20).
-- **Text is larger than the guide's minimums** (owner, 2026-11-20): body 18 sp, labels 16 sp,
-  metadata 14 sp, headers 20 sp (`bc_dimens.xml`); ring labels 12 sp so they fit; the footer's
+- **Text is larger than the guide's minimums** on screens at least 320dp wide (owner, 2026-11-20):
+  body 18 sp, labels 16 sp, metadata 14 sp, headers 20 sp (`values-sw320dp/bc_dimens.xml`; the E4810 at
+  ldpi and the TIQ M5). `values/bc_dimens.xml` is 2 sp smaller for a 240dp-wide screen (Sonim XP3800,
+  240×320 mdpi), where the larger set was clunky (owner, 2026-12-19); ring labels 12 sp so they fit; the footer's
   Options label 18 sp (owner, 2026-12-19).
 
 - **Two themes, light by default** (owner, 2026-12-19). Settings › Theme: Follow system

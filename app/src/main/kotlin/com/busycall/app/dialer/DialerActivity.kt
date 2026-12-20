@@ -39,6 +39,9 @@ import java.util.concurrent.Executors
  * spell (PLAN §3.3), the matched part underlined. ▼ moves into them; OK or CALL on one calls it.
  * The index is built once and queried off the main thread.
  *
+ * Phone codes ([DialerCodes]): `*#*#…#*#*` runs on its last `*` as it's typed; `*#06#`, `*#07#`,
+ * network codes and the phone maker's own run on OK/CALL.
+ *
  * On a phone with no number keys, the on-screen pad types instead (hold 0 for `+`), and ⌫ beside
  * the number deletes a digit (hold: all of it).
  */
@@ -154,6 +157,7 @@ class DialerActivity : FlipBaseActivity() {
         handler.removeCallbacks(holdFired)
         holdTimer.release(char)?.let { viewModel.type(it) }
         error.visibility = View.GONE
+        runSecretCode()
         render()
     }
 
@@ -161,7 +165,51 @@ class DialerActivity : FlipBaseActivity() {
     private fun typed(char: Char) {
         viewModel.type(char)
         error.visibility = View.GONE
+        runSecretCode()
         render()
+    }
+
+    /** Never while adding a call or transferring: the number typed there is for that call. */
+    private fun placingCall() = transferCallId != null || intent.getBooleanExtra(EXTRA_ADD_CALL, false)
+
+    /** `*#*#…#*#*` runs as soon as it's complete, as the phone's own dialer does. */
+    private fun runSecretCode() {
+        if (placingCall()) return
+        val code = DialerCodes.classify(viewModel.number)
+        if (!DialerCodes.runsWhileTyping(code)) return
+        runCode(code as DialerCode.Secret)
+    }
+
+    /**
+     * A phone code on OK/CALL. True when it was a code, so no call is placed. Network codes go out
+     * on the SIM (never a SIP number): only the phone network answers them.
+     */
+    private fun runCode(code: DialerCode?): Boolean {
+        when (code) {
+            null -> return false
+            is DialerCode.Secret -> when {
+                SecretCodes.run(this, code.digits) -> viewModel.setNumber("")
+                Bridges.current.isDefaultPhoneApp(this) -> showError(getString(R.string.bc_dialer_code_refused))
+                else -> showError(getString(R.string.bc_dialer_code_phone_app))
+            }
+            DialerCode.DeviceId -> { PhoneCodes.showDeviceId(this); viewModel.setNumber("") }
+            DialerCode.Regulatory ->
+                if (PhoneCodes.showRegulatoryInfo(this)) viewModel.setNumber("")
+                else showError(getString(R.string.bc_dialer_code_refused))
+            is DialerCode.Mmi -> {
+                val sim = Bridges.current.sim()
+                if (sim == null) { showError(getString(R.string.bc_dialer_code_needs_sim)); return true }
+                when (val result = Bridges.current.placeCall(this, sim.id, code.code)) {
+                    PlaceResult.Placed -> viewModel.setNumber("")
+                    is PlaceResult.Failed -> showError(getString(Calling.problemText(result.problem)))
+                }
+            }
+            is DialerCode.Vendor ->
+                if (PhoneCodes.handToOtherDialer(this, code.code)) viewModel.setNumber("")
+                else showError(getString(R.string.bc_dialer_code_refused))
+        }
+        render()
+        return true
     }
 
     /** OK or CALL: short = Call from…, held = ★. A focused match is called instead of the typed number. */
@@ -177,6 +225,8 @@ class DialerActivity : FlipBaseActivity() {
     }
 
     private fun call(match: DialMatch?, held: Boolean) {
+        // A phone code is never dialled: it is run, or handed to the SIM or the phone's own dialer.
+        if (match == null && !placingCall() && runCode(DialerCodes.classify(viewModel.number))) return
         val target = viewModel.target(match)
         val transferId = transferCallId
         val holdId = holdCallId

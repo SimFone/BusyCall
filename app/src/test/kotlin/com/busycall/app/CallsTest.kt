@@ -159,6 +159,13 @@ class CallsTest {
         assertEquals(DialTarget.NothingToCall, vm.target(null))
     }
 
+    @Test fun `secret code only when complete`() {
+        assertEquals("2387", com.busycall.app.dialer.SecretCodes.codeIn("*#*#2387#*#*")) // Sonim XP3800 developer options
+        listOf("*#*#2387#*#", "*#*##*#*", "*#06#", "*97", "5*#*#2387#*#*").forEach {
+            assertNull(com.busycall.app.dialer.SecretCodes.codeIn(it))
+        }
+    }
+
     @Test fun `dialer empty plus CALL fills in the last number called`() {
         val bridge = FakeBridge(
             numbers = mutableListOf(office),

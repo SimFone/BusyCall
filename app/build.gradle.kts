@@ -14,8 +14,8 @@ configure<ApplicationExtension> {
         minSdk = 24 // BusyCall: was 28; phone-only below Android 9 (UPSTREAM.md)
         targetSdk = 36
         // BusyCall: own numbering; raise versionCode by 1 for every build handed out, never lower.
-        versionCode = 582
-        versionName = "0.1.1"
+        versionCode = 583
+        versionName = "0.1.2"
         @Suppress("UnstableApiUsage")
         externalNativeBuild {
             cmake {

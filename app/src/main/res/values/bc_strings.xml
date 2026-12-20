@@ -311,6 +311,15 @@
     <string name="bc_dialer_footer">OK: call from… · hold: ★</string>
     <string name="bc_dialer_type_number">Type a number first.</string>
     <string name="bc_dialer_no_numbers">No number to call from: add one in Numbers.</string>
+    <!-- A phone code such as *#*#4636#*#* was typed, but Android only lets the default phone app run it. -->
+    <string name="bc_dialer_code_phone_app">To run phone codes, turn on Settings › Use for phone (SIM) calls.</string>
+    <!-- The phone refused a code such as *#*#4636#*#*. -->
+    <string name="bc_dialer_code_refused">This phone didn\'t allow that code.</string>
+    <!-- Title of the dialog showing the phone\'s IMEI after *#06#. -->
+    <string name="bc_code_imei_title">IMEI</string>
+    <string name="bc_code_imei_unavailable">This version of Android only lets the phone\'s own dialer show the IMEI. It is also in Settings › About phone.</string>
+    <!-- A network code such as *123# was typed, but the phone has no SIM set up in BusyCall. -->
+    <string name="bc_dialer_code_needs_sim">Phone network codes need Settings › Use for phone (SIM) calls.</string>
     <string name="bc_dialer_invalid">That isn\'t a number or address BusyCall can call.</string>
     <string name="bc_dialer_phone_busy">A phone call is in progress. Finish it first.</string>
     <string name="bc_dialer_failed">The call couldn\'t be started. Check the number\'s connection, then try again.</string>

@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- BusyCall sizes for a 240x320 mdpi screen. Larger than the guide's minimums (body 16sp, labels
-     14sp, metadata 11sp, headers 18sp): the owner found those too small on the E4810 (2026-11-20). -->
+<!-- Sizes for a 240dp-wide screen (Sonim XP3800: 240x320 mdpi), the smallest BusyCall supports.
+     values-sw320dp/ has the owner's larger set (2026-11-20) for the Kyocera E4810 and TIQ M5,
+     whose screens are at least 320dp wide. At 240dp those sizes left only a few rows on screen
+     and wrapped the footer (owner, 2026-12-19, on the XP3800). -->
 <resources>
-    <dimen name="bc_text_header">20sp</dimen>
-    <dimen name="bc_text_body">18sp</dimen>
-    <dimen name="bc_text_label">16sp</dimen>
-    <dimen name="bc_text_meta">14sp</dimen>
-    <!-- The Options label: 2 points over the guide's 16sp so it reads at Kyocera's 0.75 density (owner, 2026-12-19). -->
-    <dimen name="bc_text_softkey">18sp</dimen>
-    <!-- In-call ring labels ("Speaker") must fit a third of the ring. -->
-    <dimen name="bc_text_petal">12sp</dimen>
-
+    <dimen name="bc_text_header">18sp</dimen>
+    <dimen name="bc_text_body">16sp</dimen>
+    <dimen name="bc_text_label">14sp</dimen>
+    <dimen name="bc_text_meta">12sp</dimen>
+    <dimen name="bc_text_softkey">16sp</dimen>
+    <dimen name="bc_text_petal">11sp</dimen>
     <dimen name="bc_bar_min_height">30dp</dimen>
-    <dimen name="bc_row_min_height">46dp</dimen>
-    <dimen name="bc_button_min_height">46dp</dimen>
+    <dimen name="bc_row_min_height">40dp</dimen>
+    <dimen name="bc_button_min_height">40dp</dimen>
     <dimen name="bc_gutter">8dp</dimen>
     <!-- On-screen dial pad (touch-only phones). -->
     <dimen name="bc_pad_digit">24sp</dimen>
@@ -23,7 +22,7 @@
     <dimen name="bc_corner">8dp</dimen>
     <dimen name="bc_status_dot">8dp</dimen>
     <!-- In-call D-pad ring: the rounded square and its petals. -->
-    <dimen name="bc_ring_size">174dp</dimen>
+    <dimen name="bc_ring_size">150dp</dimen>
     <dimen name="bc_ring_corner">40dp</dimen>
     <dimen name="bc_petal_corner">12dp</dimen>
 </resources>

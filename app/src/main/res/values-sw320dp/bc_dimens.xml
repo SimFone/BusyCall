@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Screens at least 320dp wide: the Kyocera E4810 (240px at ldpi = 320dp) and the TIQ M5
+     (480px at density 220 = 349dp). The owner's larger text (2026-11-20), which needs the room.
+     values/bc_dimens.xml is the smaller set for a 240dp-wide screen (Sonim XP3800). -->
+<resources>
+    <dimen name="bc_text_header">20sp</dimen>
+    <dimen name="bc_text_body">18sp</dimen>
+    <dimen name="bc_text_label">16sp</dimen>
+    <dimen name="bc_text_meta">14sp</dimen>
+    <dimen name="bc_text_softkey">18sp</dimen>
+    <dimen name="bc_text_petal">12sp</dimen>
+    <dimen name="bc_row_min_height">46dp</dimen>
+    <dimen name="bc_button_min_height">46dp</dimen>
+    <dimen name="bc_ring_size">174dp</dimen>
+</resources>

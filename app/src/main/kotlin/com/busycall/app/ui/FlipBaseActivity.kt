@@ -22,6 +22,7 @@ import com.busycall.app.call.OpenTarget
 import com.busycall.app.call.CallScreenRules
 import com.busycall.app.call.IncomingCallActivity
 import com.busycall.app.data.Prefs
+import com.busycall.app.keys.KeyBounce
 import com.busycall.app.keys.KeyLog
 import com.busycall.app.keys.KeyRouter
 import com.busycall.app.keys.LogicalKey
@@ -279,6 +280,10 @@ abstract class FlipBaseActivity : Activity() {
         val typing = currentFocus is EditText
         if (down && event.repeatCount == 0) KeyLog.add(event.keyCode, event.scanCode, "screen")
 
+        // One press that registered twice (Sonim XP3800). Never END or the system's own keys.
+        if ((down || up) && key != LogicalKey.End && key != LogicalKey.System &&
+            bounce.ignore(event.keyCode, down, event.repeatCount, event.eventTime)) return true
+
         if (key == LogicalKey.End && down && event.repeatCount == 0) onEndKeyDown()
 
         when (key) {
@@ -366,7 +371,7 @@ abstract class FlipBaseActivity : Activity() {
         // Everything else keeps its normal behaviour (focus moves, OK clicks, BACK goes back,
         // unhandled CALL/END reach the system); a screen may still claim a key on UP.
         if (up && key != LogicalKey.Ok && key != LogicalKey.End && onLogicalKeyUp(key)) return true
-        return super.dispatchKeyEvent(event)
+        return super.dispatchKeyEvent(if (typing) KeyRouter.forTextField(event) else event)
     }
 
     /** Opens this screen's Options menu (also the footer label's tap action), or runs its override. */
@@ -415,6 +420,9 @@ abstract class FlipBaseActivity : Activity() {
     companion object {
         /** BusyCall screens between onStart and onStop (0 = BusyCall isn't in front). */
         private var startedScreens = 0
+
+        /** Shared by all screens: a key can bounce while the next screen opens. */
+        private val bounce = KeyBounce()
 
         /** How long OK/CALL must be held to call from the ★ number (guide §1: our own timer). */
         const val CALL_HOLD_MS = 700L

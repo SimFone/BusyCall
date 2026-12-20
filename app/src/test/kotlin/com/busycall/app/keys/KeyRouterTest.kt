@@ -28,6 +28,12 @@ class KeyRouterTest {
         assertEquals(LogicalKey.Back, route(KeyEvent.KEYCODE_BACK))
     }
 
+    @Test fun `sonim xp3800 keys`() {
+        assertEquals(LogicalKey.Delete, route(KeyEvent.KEYCODE_CLEAR, 355)) // C: deletes, unlike Back
+        assertEquals(LogicalKey.Digit('*'), route(KeyEvent.KEYCODE_STAR, 185))
+        assertEquals(LogicalKey.Digit('#'), route(KeyEvent.KEYCODE_POUND, 213)) // 213 is the E4610's outer Speaker
+    }
+
     @Test fun `softkeys menu call end`() {
         assertEquals(LogicalKey.SoftLeft, route(KeyEvent.KEYCODE_SOFT_LEFT))
         assertEquals(LogicalKey.SoftRight, route(KeyEvent.KEYCODE_SOFT_RIGHT))

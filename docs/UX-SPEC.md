@@ -163,7 +163,18 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **Touch-only phones** (`ui/DialPad`): a **⌫** beside the number (tap: delete a digit; hold:
   clear), and a 3×4 **dial pad** between the matches and Call, each key with its letters
   (2 ABC … 9 WXYZ, 0 +). Hold 0 types `+`. Keypad phones never draw either.
-- **Keys:** digits type; hold 0 = `+`; Clear/BACK deletes one digit, leaves when empty.
+- **Keys:** digits type; hold 0 = `+`; Clear/BACK deletes one digit, leaves when empty. Sonim's C key
+  (`CLEAR`) only deletes.
+- **Phone codes** (`dialer/DialerCodes`), never dialled, and never while adding a call or transferring:
+  | Typed | What happens |
+  |---|---|
+  | `*#*#<digits>#*#*` | Runs on the last `*`, without CALL (an app on the phone listens for it) |
+  | `*#06#` | Shows the IMEI (Android 10+ allows only the phone's own dialer: says where to find it) |
+  | `*#07#` | Android's regulatory information screen |
+  | `*123#`, `##002#`, `**04*…#` | Placed on the **SIM** on OK/CALL, so the network answers; never a SIP number |
+  | Anything else starting with `*` or `#` | Handed to the phone's own dialer, which runs its maker's codes |
+  A code only runs when it is typed here, never from a link or another app. Without the SIM setting,
+  the line under the number says to turn on Use for phone (SIM) calls.
   **OK or CALL, short press → Call from… picker** (SIP numbers with status, ★ first, Phone (SIM)
   last; tip "hold OK or CALL to call from ★"); **held (700 ms) → calls from ★ at once**. With
   only one way to call, a short press calls at once. A focused match is called instead of the

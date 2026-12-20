@@ -14,7 +14,7 @@ sealed class LogicalKey {
     object Ok : LogicalKey()
     /** BACK, and Clear (Kyocera sends Clear as BACK). */
     object Back : LogicalKey()
-    /** DEL, where a phone sends it: delete one character. */
+    /** DEL, or the Sonim XP3800's C key (CLEAR; it has a separate Back): delete one character. */
     object Delete : LogicalKey()
     object Call : LogicalKey()
     object End : LogicalKey()
@@ -92,7 +92,7 @@ object KeyRouter {
         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> LogicalKey.Ok
 
         KeyEvent.KEYCODE_BACK -> LogicalKey.Back
-        KeyEvent.KEYCODE_DEL -> LogicalKey.Delete
+        KeyEvent.KEYCODE_DEL, KeyEvent.KEYCODE_CLEAR -> LogicalKey.Delete
         KeyEvent.KEYCODE_CALL -> LogicalKey.Call
         KeyEvent.KEYCODE_ENDCALL -> LogicalKey.End
         KeyEvent.KEYCODE_SOFT_LEFT -> LogicalKey.SoftLeft
@@ -107,6 +107,12 @@ object KeyRouter {
 
         else -> routeByScanCode(keyCode, scanCode)
     }
+
+    /** CLEAR (Sonim XP3800's C) as DEL, which text fields understand; any other event unchanged. */
+    fun forTextField(event: KeyEvent): KeyEvent =
+        if (event.keyCode != KeyEvent.KEYCODE_CLEAR) event
+        else KeyEvent(event.downTime, event.eventTime, event.action, KeyEvent.KEYCODE_DEL, event.repeatCount,
+            event.metaState, event.deviceId, event.scanCode, event.flags, event.source)
 
     private fun routeByScanCode(keyCode: Int, scanCode: Int): LogicalKey = when (scanCode) {
         SCAN_E4810_OUTER_END, SCAN_E4610_OUTER_END -> LogicalKey.OuterEnd
