@@ -27,7 +27,7 @@
     <color name="bc_text_muted">#FF3A3A3E</color>
     <!-- Missed calls, errors. -->
     <color name="bc_text_alert">#FF7A1212</color>
-    <!-- A call's time beside the name: a softer shade than the name. -->
+    <!-- A call's time in the call log: a softer shade than the name. -->
     <color name="bc_text_time">#FF3A3A3E</color>
     <color name="bc_accent">#FF2E2E32</color>
     <color name="bc_accent_soft">#FF3A3A3E</color>

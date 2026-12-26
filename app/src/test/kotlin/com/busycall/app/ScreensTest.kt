@@ -116,6 +116,50 @@ class ScreensTest {
         talking(); open(InCallActivity::class, callIntent())
     }
 
+    /** At the largest font on the smallest screen, nothing the caller or call needs is cut off. */
+    @Test fun importantTextFitsAtLargestFont() {
+        RuntimeEnvironment.setFontScale(1.3f)
+        val home = open(HomeActivity::class)
+        val names = all(home.window.decorView).filter { it.id == com.tutpro.baresip.R.id.bc_call_row_name }
+        assertTrue("a phone number is in the log", names.any { it.text.startsWith("+1") })
+        names.forEach(::assertNotCut)
+
+        talking()
+        bridge.speakerOn = true
+        val call = open(InCallActivity::class, callIntent())
+        assertNotCut(call.findViewById(com.tutpro.baresip.R.id.bc_call_speaker))
+        assertNotCut(call.findViewById(com.tutpro.baresip.R.id.bc_call_add))
+        assertNotCut(call.findViewById(com.tutpro.baresip.R.id.bc_footer_hint))
+    }
+
+    /** The Hold icon is set from code: it must still take the theme's colour, not stay white. */
+    @Test fun holdIconTakesTheThemeColour() {
+        talking()
+        val call = open(InCallActivity::class, callIntent())
+        val icon = call.findViewById<android.widget.TextView>(com.tutpro.baresip.R.id.bc_call_hold).compoundDrawablesRelative[1]
+        val bitmap = Bitmap.createBitmap(24, 24, Bitmap.Config.ARGB_8888)
+        icon.setBounds(0, 0, 24, 24)
+        icon.draw(Canvas(bitmap))
+        org.junit.Assert.assertEquals(call.getColor(com.tutpro.baresip.R.color.bc_text), bitmap.getPixel(8, 12))
+    }
+
+    @Test fun dialerMatchHasASpaceBeforeTheNumber() {
+        val dialer = open(DialerActivity::class, Intent().putExtra(DialerActivity.EXTRA_NUMBER, "266"))
+        assertTrue("Mobile · +15550198" in texts(dialer.window.decorView))
+    }
+
+    private fun assertNotCut(view: android.widget.TextView) {
+        val layout = view.layout
+        val cut = (0 until layout.lineCount).sumOf { layout.getEllipsisCount(it) }
+        org.junit.Assert.assertEquals("\"${view.text}\" is cut off", 0, cut)
+    }
+
+    private fun all(view: android.view.View): List<android.widget.TextView> = when (view) {
+        is android.view.ViewGroup -> (0 until view.childCount).flatMap { all(view.getChildAt(it)) }
+        is android.widget.TextView -> listOf(view)
+        else -> emptyList()
+    }
+
     private fun phoneOnly() {
         bridge.voip = false
         bridge.numbers.clear()

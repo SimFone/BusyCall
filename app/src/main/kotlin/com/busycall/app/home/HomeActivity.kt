@@ -313,7 +313,7 @@ class HomeActivity : FlipBaseActivity() {
         )
     }
 
-    /** A call row (bc_call_row): icon, name with "9:42 AM" beside it, then "Ohio · to Office". */
+    /** A call row (bc_call_row): icon, name, then "Ohio · to Office" with "9:42 AM" at the end. */
     private fun bindCall(row: View, item: HomeCallRow) {
         val r = item.recent
         row.findViewById<ImageView>(R.id.bc_call_row_icon).apply {

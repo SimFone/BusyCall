@@ -43,9 +43,10 @@
         <item name="android:textSize">@dimen/bc_text_meta</item>
     </style>
 
-    <!-- A call's time beside the name: body size, its own shade, never cut off. -->
+    <!-- A call's time, at the end of the row's second line: its own shade, never cut off. -->
     <style name="BcText.Time">
         <item name="android:textColor">@color/bc_text_time</item>
+        <item name="android:textSize">@dimen/bc_text_meta</item>
         <item name="android:ellipsize">none</item>
     </style>
 
@@ -119,6 +120,11 @@
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_weight">1</item>
+    </style>
+
+    <!-- The corners beside Speaker and + Call: narrow, so "Speaker on" and "Transfer" fit at any font size. -->
+    <style name="BcRingCorner" parent="BcRingCell">
+        <item name="android:layout_weight">0.75</item>
     </style>
 
     <!-- A ring action: icon over a short label; lit (activated) when on. Focus + touch. -->

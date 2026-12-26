@@ -103,7 +103,7 @@ sealed class BlockedItem {
     data class Call(val row: BlockedRow) : BlockedItem()
 }
 
-/** "Spam · Ohio · to Office" (the place left out when unknown); the time is beside the name. */
+/** "Spam · Ohio · to Office" (the place left out when unknown); the time is at the end of the line. */
 object BlockedText {
     fun line(activity: android.app.Activity, row: BlockedRow): String {
         val why = Words.blockReason(activity, row.item.reason)

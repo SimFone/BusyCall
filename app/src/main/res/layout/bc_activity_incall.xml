@@ -77,13 +77,14 @@
             android:padding="4dp">
 
             <LinearLayout style="@style/BcRingRow">
-                <Space style="@style/BcRingCell" />
+                <Space style="@style/BcRingCorner" />
                 <TextView
                     android:id="@+id/bc_call_speaker"
                     style="@style/BcPetal"
+                    android:layout_weight="2"
                     android:drawableTop="@drawable/bc_ic_speaker"
                     android:text="@string/bc_call_speaker" />
-                <Space style="@style/BcRingCell" />
+                <Space style="@style/BcRingCorner" />
             </LinearLayout>
 
             <LinearLayout style="@style/BcRingRow">
@@ -108,13 +109,14 @@
             </LinearLayout>
 
             <LinearLayout style="@style/BcRingRow">
-                <Space style="@style/BcRingCell" />
+                <Space style="@style/BcRingCorner" />
                 <TextView
                     android:id="@+id/bc_call_add"
                     style="@style/BcPetal"
+                    android:layout_weight="2"
                     android:drawableTop="@drawable/bc_ic_add_call"
                     android:text="@string/bc_call_add" />
-                <Space style="@style/BcRingCell" />
+                <Space style="@style/BcRingCorner" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>

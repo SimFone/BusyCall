@@ -337,6 +337,8 @@ class InCallActivity : FlipBaseActivity() {
         hold.setCompoundDrawablesRelativeWithIntrinsicBounds(
             0, if (right == InCallAction.Resume) R.drawable.bc_ic_resume else R.drawable.bc_ic_hold, 0, 0,
         )
+        // An icon set from code doesn't get the style's tint by itself: it stayed white on light gray.
+        hold.compoundDrawableTintList = getColorStateList(R.color.bc_petal_text)
         hold.isEnabled = right != InCallAction.Nothing
         val down = viewModel.actionFor(RingKey.Down, state)
         add.setText(if (down == InCallAction.Connect) R.string.bc_call_transfer else R.string.bc_call_add)

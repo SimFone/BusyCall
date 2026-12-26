@@ -22,7 +22,7 @@ Android 9 or newer. The screens are designed for 240×320.
 
 ## What it does
 
-- **Home is the call log.** Every row shows who called, the time beside the name, where the
+- **Home is the call log.** Every row shows who called, the time under the name, where the
   number is from, and which of your numbers the call was on. Opening Home clears the missed-call
   notification.
 - **Dialer:** digits match numbers and contact names (2 = ABC … 9 = WXYZ). OK or CALL opens

@@ -31,7 +31,7 @@
     <string name="bc_time_just_now">just now</string>
     <!-- %1$d = minutes -->
     <string name="bc_time_minutes_ago">%1$d min ago</string>
-    <!-- A call yesterday, short to fit beside the name. %1$s = "9:42 AM". -->
+    <!-- A call yesterday, short to fit at the end of the row's second line. %1$s = "9:42 AM". -->
     <string name="bc_time_yesterday_at">Yest %1$s</string>
 
     <!-- A number's name and extension, e.g. "Office · 104". -->
@@ -58,7 +58,7 @@
     <!-- Home, a number that can't connect (only those are listed). %1$s = "Office · 104". -->
     <string name="bc_home_trouble">%1$s can\'t connect</string>
     <string name="bc_home_trouble_retry">OK to try again</string>
-    <!-- A call row's second line with where the number is from. %1$s = "Ohio", %2$s = "to Office". The time is beside the name. -->
+    <!-- A call row's second line with where the number is from. %1$s = "Ohio", %2$s = "to Office". The time is at its end. -->
     <string name="bc_recent_row_line">%1$s · %2$s</string>
     <string name="bc_recent_missed">Missed</string>
     <string name="bc_recent_incoming">Incoming</string>
@@ -297,7 +297,7 @@
     <string name="bc_callfrom_tip">Tip: hold OK or CALL to call from ★</string>
     <string name="bc_dialer_number">Number or name</string>
     <!-- Before a contact number in the Dialer's matches. %1$s = "Mobile". -->
-    <string name="bc_match_label_prefix">%1$s · </string>
+    <string name="bc_match_label_prefix">"%1$s · "</string>
     <string name="bc_dialer_from_label">Call from</string>
     <!-- The chosen number with arrows showing it can be changed. %1$s = "Office · 104". -->
     <string name="bc_dialer_from_arrows">◀ %1$s ▶</string>
@@ -391,7 +391,7 @@
     <string name="bc_blocking_for">Block calls · %1$s</string>
     <!-- Toast: no number can block yet. -->
     <string name="bc_blocking_none">Nothing to block yet. Add a number, or turn on Settings › Use for phone (SIM) calls.</string>
-    <!-- A blocked call's second line. %1$s why, %2$s "to Office". The time is beside the name. -->
+    <!-- A blocked call's second line. %1$s why, %2$s "to Office". The time is at its end. -->
     <string name="bc_blocked_line">%1$s · %2$s</string>
     <!-- A blocked call with where the number is from. %1$s why, %2$s "Ohio", %3$s "to Office". -->
     <string name="bc_blocked_line_place">%1$s · %2$s · %3$s</string>

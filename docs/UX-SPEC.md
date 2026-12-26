@@ -23,9 +23,9 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   opens the Dialer, since there are no digits to start one with. Never on a keypad phone.
 - **Shows:** every call (the newest 200), newest first. Each row (min 52 dp): a **phone icon with
   an arrow**, green ↙ incoming, green ↗ outgoing, red ↙ missed (the name is red too); the name
-  with **the time beside it** on the right, in a softer gray, never cut off (`9:42 AM`, `5 min ago`,
-  `Yest 9:42 AM`, `Dec 14`; owner, 2026-12-16); then `Ohio · to Office` (where the number is
-  from, which of your numbers). "No calls
+  on its own line, so a phone number fits (owner, 2026-12-26); then `Ohio · to Office` (where the number
+  is from, which of your numbers) with **the time** on the right, in a softer gray, never cut off
+  (`9:42 AM`, `5 min ago`, `Yest 9:42 AM`, `Dec 14`). "No calls
   yet. Type a number to call." when empty.
 - **Above the log, only when needed:** a red row for each number that **can't connect**
   ("Office · 104 can't connect" / the reason in plain words, or "OK to try again"): OK opens Edit
@@ -233,8 +233,8 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   104" (Off · Known spam · Not in contacts). With several (Phone (SIM) included while SIM calls
   use BusyCall): a card listing each number with its mode, then that card. No number yet: a toast
   "Nothing to block yet…". The same choice stays in Numbers (Edit, and Phone (SIM) › Block calls…).
-- **Shows:** each blocked call, newest first, in Home's row: name/number with the time beside it /
-  `reason · Ohio · to <number>`
+- **Shows:** each blocked call, newest first, in Home's row: name/number /
+  `reason · Ohio · to <number>` with the time at the end
   (where the number is from, when known)
   (Spam, Hidden number, Fake number, Your blocked list, Not in contacts, Not allowed by your
   organization). "No blocked calls." when empty.
