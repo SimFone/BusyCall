@@ -378,7 +378,9 @@ abstract class FlipBaseActivity : Activity() {
      * BACK (Clear on Kyocera). Android 7.1 throws when BACK reaches a stopped screen, such as with the
      * phone's screen off, and BusyCall crashed (Kyocera E4610, 2026-12-26). Such a press does nothing.
      * Only seen on the phone: Robolectric's Android 7.0 doesn't throw, so no unit test covers it.
+     * Android 16's back gestures skip this and close the screen as usual, which is fine.
      */
+    @Suppress("GestureBackNavigation")
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         try {
