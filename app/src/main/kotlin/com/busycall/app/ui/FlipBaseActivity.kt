@@ -374,6 +374,21 @@ abstract class FlipBaseActivity : Activity() {
         return super.dispatchKeyEvent(if (typing) KeyRouter.forTextField(event) else event)
     }
 
+    /**
+     * BACK (Clear on Kyocera). Android 7.1 throws when BACK reaches a stopped screen, such as with the
+     * phone's screen off, and BusyCall crashed (Kyocera E4610, 2026-12-26). Such a press does nothing.
+     * Only seen on the phone: Robolectric's Android 7.0 doesn't throw, so no unit test covers it.
+     */
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        try {
+            @Suppress("DEPRECATION")
+            super.onBackPressed()
+        } catch (e: IllegalStateException) {
+            // The screen is stopped: ignore this press.
+        }
+    }
+
     /** Opens this screen's Options menu (also the footer label's tap action), or runs its override. */
     protected fun openOptions() {
         softkeyOverride()?.let { it.second(); return }
