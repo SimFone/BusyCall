@@ -390,9 +390,12 @@ interface Bridge {
     /**
      * A phone (SIM) call about to ring (BusyCall's CallScreeningService): true = block it.
      * Same decision as the callFilter hook; a blocked call is logged in Blocked calls.
-     * False when SIM calls don't run through BusyCall.
+     * An empty [handle] is a hidden number. False when SIM calls don't run through BusyCall.
      */
     fun screenSimCall(handle: String, callerName: String): Boolean
+
+    /** An emergency call is going out, or Android says one is calling back: blocking pauses (CallFilter). */
+    fun noteEmergencyCall(ctx: android.content.Context)
 
     /** Always let this caller ring (and forget it was blocked). */
     fun allowCaller(peerUri: String)

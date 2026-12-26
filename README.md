@@ -39,7 +39,8 @@ Android 9 or newer. The screens are designed for 240×320.
   responses (Settings › Decline messages).
 - **Look:** light gray with black text by default; Settings › Theme also offers Dark (black) and
   Follow system (the phone's dark mode, on Android 10 and newer).
-- **Blocking:** known spam, unknown callers, and your own list. Blocked calls are listed with the
+- **Blocking:** known spam (including numbers often reported to the US FTC), unknown callers, and
+  your own list. No caller is ever looked up online. Blocked calls are listed with the
   reason.
 - **Emergency numbers** always go out on the phone network. They use a VoIP number only when there
   is no cell service at all.
@@ -132,3 +133,6 @@ BusyCall is built on [baresip-studio](https://github.com/juha-h/baresip-studio),
 2018 TutPro Inc., and the [baresip](https://github.com/baresip/baresip) library. Distributed under
 the BSD-3-Clause license ([LICENSE](LICENSE)). Handset icon: Material icons (Apache License 2.0).
 Area codes from libphonenumber (Apache License 2.0); map shapes from Natural Earth (public domain).
+Reported numbers from the US Federal Trade Commission, collected by
+[DNC_snapshot](https://github.com/aj3423/DNC_snapshot) (MIT); blocking ideas from
+[SpamBlocker](https://github.com/aj3423/SpamBlocker).

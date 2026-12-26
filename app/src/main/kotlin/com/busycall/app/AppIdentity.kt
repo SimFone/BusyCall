@@ -21,4 +21,7 @@ object AppIdentity {
      * libraries from its releases (gradle/native-libs.gradle.kts reads this line).
      */
     const val UPDATE_REPO = "SimFone/BusyCall"
+
+    /** Numbers reported as spam, rebuilt daily by .github/workflows/spam-list.yml. */
+    const val SPAM_LIST_URL = "https://github.com/$UPDATE_REPO/releases/download/spam-list/spam-us.bin"
 }

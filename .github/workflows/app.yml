@@ -30,6 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Test the spam list tool
+        run: python3 tools/spam-list/build.py --self-test
+
       - name: Check the release tag and secrets
         if: startsWith(github.ref, 'refs/tags/')
         env:

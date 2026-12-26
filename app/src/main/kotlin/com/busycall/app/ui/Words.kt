@@ -49,6 +49,7 @@ object Words {
             com.busycall.app.bridge.BlockReason.YourList -> R.string.bc_reason_list
             com.busycall.app.bridge.BlockReason.Impossible -> R.string.bc_reason_impossible
             com.busycall.app.bridge.BlockReason.NotInContacts -> R.string.bc_reason_contacts
+            com.busycall.app.bridge.BlockReason.Reported -> R.string.bc_reason_reported
             com.busycall.app.bridge.BlockReason.Mdm -> R.string.bc_reason_mdm
             null -> R.string.bc_reason_blocked
         }

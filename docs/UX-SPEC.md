@@ -118,10 +118,13 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **Editing:** title "Edit number"; an empty password keeps the saved one (note shown).
 - **Errors:** plain words at the top (and a toast), focus moves to the field.
 - **Park number** field (default `700`, hint `700`; empty hides Park in calls).
-- **Block calls** row → menu (note: "Blocked callers are turned away as busy, which usually sends
-  them to voicemail"): **Off** · **Known spam** (marked as spam by the carrier/phone system, hidden
-  or fake numbers, your blocked list) · **Not in contacts** (unknown numbers blocked; a second call
-  from the same number within 5 minutes rings). Phone (SIM) gets the same choice from its row in
+- **Block calls** row → menu (note: "Blocked callers usually reach
+  your voicemail. Contacts and numbers you've called still ring."): **Off** · **Known spam** (marked as spam by the carrier/phone system, reported
+  to the US FTC more than once in 90 days, hidden or fake numbers, your blocked list) · **Not in
+  contacts** (also numbers you don't know). In both, contacts, numbers you've called and numbers you
+  talked to for 15 seconds or more in the last 7 days ring. An unknown or reported number rings when
+  it calls again 20 seconds to 5 minutes later. For 2 hours after an emergency call every caller
+  rings (the dispatcher may call back from any number); only the MDM's list still applies. Phone (SIM) gets the same choice from its row in
   Numbers while SIM calls use BusyCall.
 - **Options:** Show/Hide password · Connection · Numbers starting with + · Network help (NAT).
 - Every call from the number applies its + rule to `+` numbers (contacts store `+1 555…`);
@@ -236,7 +239,7 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
 - **Shows:** each blocked call, newest first, in Home's row: name/number /
   `reason · Ohio · to <number>` with the time at the end
   (where the number is from, when known)
-  (Spam, Hidden number, Fake number, Your blocked list, Not in contacts, Not allowed by your
+  (Spam, Reported as spam, Hidden number, Fake number, Your blocked list, Not in contacts, Not allowed by your
   organization). "No blocked calls." when empty.
 - **OK:** Unblock (this caller always rings from now on) · Call back · Delete.
 - A blocked call doesn't ring, isn't a missed call, and has no notification (upstream may show a

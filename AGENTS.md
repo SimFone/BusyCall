@@ -241,6 +241,11 @@ The full key table is `PLAN.md §3.1`. In code:
   usual). No exceptions. The rule is `bridge/RingRule` (pure, tested); upstream asks through
   its `ringFilter` hook before `startRinging()` (UPSTREAM.md). Upstream rings SIM calls too
   (`IN_CALL_SERVICE_RINGING`), so a blocked SIM call never rings.
+- **Call blocking** (owner, 2026-12-26; ideas from github.com/aj3423/SpamBlocker): the rules and their
+  order are `bridge/CallFilter` and `bridge/KnownCallers` (pure, tested). **Nothing may block a call
+  in the 2 hours after an emergency call** except the MDM's list. The list of reported numbers
+  (`blocking/SpamList`) is downloaded whole, weekly on mobile data and daily on Wi-Fi, only while a
+  number blocks calls. Never look a caller up online.
 - **MDM call list** (owner, 2026-12-16): **SimFone MDM only.** Its Application settings for
   `com.busycall.app` (`call_filter_mode`, `call_allowed_numbers`, `call_blocked_numbers`, copied
   from SimFone's SMS filter keys) arrive as managed configuration. They limit calls **both ways**

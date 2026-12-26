@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
+import android.view.View
 import com.busycall.app.bridge.Bridges
 import com.busycall.app.bridge.CallDirection
 import com.busycall.app.bridge.CallState
@@ -200,6 +201,21 @@ class ScreensTest {
         // Dialer matching runs on a background thread, then posts to the main looper.
         repeat(5) { Thread.sleep(100); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100)) }
         return controller
+    }
+
+    /** The Block calls menu, on a real screen's width: every choice's explanation is whole. */
+    @Test fun blockCallsMenu() {
+        val activity = start(com.busycall.app.settings.SettingsActivity::class, Intent()).get()
+        com.busycall.app.ui.BlockMenu.show(activity) {}
+        shadowOf(Looper.getMainLooper()).idle()
+        val card = org.robolectric.shadows.ShadowDialog.getLatestDialog().window!!.decorView
+        card.measure(View.MeasureSpec.makeMeasureSpec(232, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(312, View.MeasureSpec.AT_MOST))
+        card.layout(0, 0, card.measuredWidth, card.measuredHeight)
+        all(card).filter { it.isShown && it.layout != null }.forEach { assertNotCut(it) }
+        val bitmap = Bitmap.createBitmap(card.width, card.height, Bitmap.Config.ARGB_8888)
+        card.draw(Canvas(bitmap))
+        OUT.mkdirs()
+        File(OUT, "block-calls-menu.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     /** Opens a screen, closes it, and returns the activity (for checks after it ran). */

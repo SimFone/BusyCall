@@ -1,0 +1,44 @@
+# Rebuilds the list of reported numbers that BusyCall's call blocking downloads
+# (tools/spam-list/build.py), and puts it in the pre-release `spam-list`. The numbers are the US
+# Federal Trade Commission's Do Not Call complaints of the last 90 days, as collected by
+# https://github.com/aj3423/DNC_snapshot (MIT). If anything is wrong with them, the last good list
+# stays; phones ignore it once its reports are 45 days old.
+#
+# GitHub stops scheduled workflows after 60 days without a commit; turn it back on under Actions.
+name: Spam list
+
+on:
+  schedule:
+    - cron: '30 23 * * *' # the snapshot is made at 22:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: spam-list
+
+jobs:
+  build:
+    if: github.repository == 'SimFone/BusyCall'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the list
+        run: |
+          python3 tools/spam-list/build.py --self-test
+          source=https://raw.githubusercontent.com/aj3423/DNC_snapshot/master
+          get() { curl -fsSL --retry 3 --max-time 120 --max-filesize 50000000 -o "$2" "$source/$1"; }
+          get 90days.csv reports.csv
+          get last_csv_date.txt day.txt
+          python3 tools/spam-list/build.py reports.csv "$(tr -d '[:space:]' < day.txt)" spam-us.bin
+
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view spam-list > /dev/null 2>&1 ||
+            gh release create spam-list --prerelease --title "Reported numbers" \
+              --notes "Not an app. BusyCall downloads this list for call blocking; it is rebuilt daily. Numbers reported more than once in 90 days to the US Federal Trade Commission, unverified. Source: https://github.com/aj3423/DNC_snapshot (MIT)."
+          gh release upload spam-list spam-us.bin --clobber

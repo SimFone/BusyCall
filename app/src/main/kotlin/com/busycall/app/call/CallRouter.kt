@@ -133,6 +133,8 @@ object CallRouter {
         // Backstop for calls BusyCall didn't place itself (another app, the phone's own keys):
         // a number the phone's MDM doesn't allow is hung up at once (owner, 2026-12-16).
         val call = bridge.calls().firstOrNull { it.id == callp }
+        // The dispatcher may call back from any number, so blocking pauses.
+        if (call != null && bridge.isEmergencyNumber(context, call.peerUri)) bridge.noteEmergencyCall(context)
         if (call != null && !bridge.mdmAllows(context, call.peerUri)) {
             bridge.hangup(context, callp)
             android.os.Handler(android.os.Looper.getMainLooper()).post {

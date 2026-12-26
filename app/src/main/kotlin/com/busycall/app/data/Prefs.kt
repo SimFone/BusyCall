@@ -20,6 +20,8 @@ object Prefs {
     private const val KEY_HOURS = "hours:"
     private const val KEY_SIM_DEFAULT = "sim_default"
     private const val KEY_THEME = "theme"
+    private const val KEY_EMERGENCY_TIME = "emergency_time"
+    private const val KEY_SPAM_LIST_TIME = "spam_list_time"
     const val LIST_ALLOWED = "callers_allowed"
     const val LIST_BLOCKED = "callers_blocked"
 
@@ -60,6 +62,23 @@ object Prefs {
     fun setBlockMode(aor: String, key: String?) {
         val p = app?.let { prefs(it) } ?: return
         p.edit().apply { if (key == null) remove(KEY_BLOCK_MODE + aor) else putString(KEY_BLOCK_MODE + aor, key) }.apply()
+    }
+
+    /** Whether any number blocks calls. */
+    fun anyBlocking(): Boolean = app?.let { prefs(it) }?.all?.keys?.any { it.startsWith(KEY_BLOCK_MODE) } ?: false
+
+    /** When the last emergency call was made (epoch millis); 0 = never. */
+    fun emergencyTime(): Long = app?.let { prefs(it) }?.getLong(KEY_EMERGENCY_TIME, 0L) ?: 0L
+
+    fun setEmergencyTime(millis: Long) {
+        app?.let { prefs(it) }?.edit()?.putLong(KEY_EMERGENCY_TIME, millis)?.apply()
+    }
+
+    /** When the list of reported numbers was last downloaded (blocking/SpamListJob); 0 = never. */
+    fun spamListTime(): Long = app?.let { prefs(it) }?.getLong(KEY_SPAM_LIST_TIME, 0L) ?: 0L
+
+    fun setSpamListTime(millis: Long) {
+        app?.let { prefs(it) }?.edit()?.putLong(KEY_SPAM_LIST_TIME, millis)?.apply()
     }
 
     /** The number's Silent switch (owner, 2026-11-26). */

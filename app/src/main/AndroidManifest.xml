@@ -211,6 +211,12 @@
             </intent-filter>
         </service>
 
+        <!-- BusyCall: downloads the list of reported numbers while calls are blocked (blocking/SpamListJob). -->
+        <service
+            android:name="com.busycall.app.blocking.SpamListJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- BusyCall: END during a call, and staying alive with no status notification (keys/EndKeyService). -->
         <service
             android:name="com.busycall.app.keys.EndKeyService"

@@ -1,7 +1,9 @@
 package com.busycall.app.bridge
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CallFilterTest {
@@ -17,7 +19,10 @@ class CallFilterTest {
         allowed: Set<String> = emptySet(),
         blocked: Set<String> = emptySet(),
         earlier: List<Pair<String, Long>> = emptyList(),
-    ) = CallFilter.decide(mode, uri, name, contacts, allowed, blocked, earlier, now)
+        emergency: Long = 0L,
+        known: Set<String> = emptySet(),
+        reported: Set<String> = emptySet(),
+    ) = CallFilter.decide(mode, uri, name, contacts, allowed, blocked, earlier, now, emergency, { it in known }, { it in reported })
 
     @Test fun `off lets everything ring`() {
         assertNull(decide(BlockMode.Off, "sip:anonymous@anonymous.invalid", "SPAM LIKELY", blocked = setOf("anonymous")))
@@ -48,6 +53,59 @@ class CallFilterTest {
         assertEquals(BlockReason.NotInContacts, decide(BlockMode.NotInContacts, uri, earlier = listOf(uri to now - 301_000)))
         // A different number's attempt doesn't count.
         assertEquals(BlockReason.NotInContacts, decide(BlockMode.NotInContacts, uri, earlier = listOf("tel:5550002222" to now - 1_000)))
+    }
+
+    @Test fun `redialing at once doesn't ring, a later call does`() {
+        val uri = "tel:+15550001111"
+        assertEquals(BlockReason.NotInContacts, decide(BlockMode.NotInContacts, uri, earlier = listOf(uri to now - 19_000)))
+        assertNull(decide(BlockMode.NotInContacts, uri, earlier = listOf(uri to now - 20_000)))
+        // Trying again too soon in between doesn't start the wait over.
+        assertNull(decide(BlockMode.NotInContacts, uri, earlier = listOf(uri to now - 25_000, uri to now - 5_000)))
+    }
+
+    @Test fun `everyone rings for two hours after an emergency call`() {
+        val key = CallFilter.keyOf("tel:+15550001111")
+        fun after(ms: Long, uri: String = "tel:+15550001111", blocked: Set<String> = emptySet()) =
+            decide(BlockMode.NotInContacts, uri, blocked = blocked, emergency = now - ms)
+        assertNull(after(60_000))
+        assertNull(after(60_000, uri = CallFilter.HIDDEN_URI))
+        assertNull(after(60_000, blocked = setOf(key)))
+        assertNull(after(2 * 3_600_000L))
+        assertNull(after(-60_000)) // the clock was set back
+        assertEquals(BlockReason.NotInContacts, after(2 * 3_600_000L + 1))
+        assertEquals(BlockReason.Hidden, after(3 * 3_600_000L, uri = CallFilter.HIDDEN_URI))
+    }
+
+    @Test fun `known callers ring, unless you blocked them`() {
+        val key = CallFilter.keyOf("tel:+15550001111")
+        assertNull(decide(BlockMode.NotInContacts, "sip:5550001111@pbx", known = setOf(key)))
+        assertNull(decide(BlockMode.KnownSpam, "tel:5550001111", "Spam Likely", known = setOf(key), reported = setOf(key)))
+        assertEquals(BlockReason.YourList, decide(BlockMode.NotInContacts, "tel:5550001111", known = setOf(key), blocked = setOf(key)))
+    }
+
+    @Test fun `reported numbers are blocked in both modes, with a second chance`() {
+        val uri = "tel:+15550001111"
+        val reported = setOf(CallFilter.keyOf(uri))
+        assertEquals(BlockReason.Reported, decide(BlockMode.KnownSpam, uri, reported = reported))
+        assertEquals(BlockReason.Reported, decide(BlockMode.NotInContacts, uri, reported = reported))
+        assertNull(decide(BlockMode.KnownSpam, uri, reported = reported, earlier = listOf(uri to now - 60_000)))
+        assertNull(decide(BlockMode.KnownSpam, "sip:3782343189@pbx", reported = setOf(annaKey))) // a contact
+        assertNull(decide(BlockMode.Off, uri, reported = reported))
+    }
+
+    @Test fun `known callers are those you called, or talked to this week`() {
+        val key = CallFilter.keyOf("tel:+15550001111")
+        val day = 24 * 3_600_000L
+        fun knows(call: PastCall) = KnownCallers.knows(key, listOf(call), now)
+        fun answered(seconds: Long, ago: Long) =
+            PastCall("tel:+15550001111", outgoing = false, startMillis = now - ago - seconds * 1000, stopMillis = now - ago)
+        assertTrue(knows(PastCall("sip:5550001111@pbx", outgoing = true, startMillis = null, stopMillis = now - 90 * day)))
+        assertTrue(knows(answered(15, day)))
+        assertFalse(knows(answered(14, day)))
+        assertFalse(knows(answered(60, 8 * day)))
+        assertFalse(knows(PastCall("tel:+15550001111", outgoing = false, startMillis = null, stopMillis = now))) // missed
+        assertFalse(knows(PastCall("tel:+15550002222", outgoing = true, startMillis = null, stopMillis = now)))
+        assertFalse(KnownCallers.knows("", listOf(PastCall("tel:", true, null, now)), now))
     }
 
     @Test fun `modes are stored by key`() {

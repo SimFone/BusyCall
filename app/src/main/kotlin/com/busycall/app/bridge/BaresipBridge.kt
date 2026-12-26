@@ -22,6 +22,7 @@ import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.core.content.ContextCompat
 import com.busycall.app.data.Prefs
+import com.busycall.app.blocking.SpamListJob
 import com.tutpro.baresip.Account
 import com.tutpro.baresip.Api
 import com.tutpro.baresip.BaresipService
@@ -69,13 +70,29 @@ object BaresipBridge : Bridge {
         val earlier = synchronized(BaresipService.blocked) {
             BaresipService.blocked.filter { it.aor == aor && it.request == "invite" }.map { it.peerUri to it.timeStamp }
         }
+        val now = System.currentTimeMillis()
         val reason = CallFilter.decide(
-            mode, peerUri, callerName, contactIndex().keys,
+            // A SIM call without a number arrives here as upstream's translated "Unknown".
+            mode, if (peerUri == ctx?.getString(com.tutpro.baresip.R.string.unknown)) CallFilter.HIDDEN_URI else peerUri,
+            callerName, contactIndex().keys,
             Prefs.callers(Prefs.LIST_ALLOWED), Prefs.callers(Prefs.LIST_BLOCKED),
-            earlier, System.currentTimeMillis(),
+            earlier, now, Prefs.emergencyTime(),
+            known = { key -> KnownCallers.knows(key, pastCalls(), now) },
+            reported = { key -> ctx != null && SpamListJob.isReported(ctx, key) },
         ) ?: return false
         Prefs.setBlockReason(CallFilter.keyOf(peerUri), reason.key)
         return true
+    }
+
+    private fun pastCalls(): List<PastCall> = synchronized(BaresipService.callHistory) {
+        BaresipService.callHistory.map {
+            PastCall(it.peerUri, it.direction == "out", it.startTime?.timeInMillis, it.stopTime.timeInMillis)
+        }
+    }
+
+    override fun noteEmergencyCall(ctx: Context) {
+        Prefs.init(ctx)
+        Prefs.setEmergencyTime(System.currentTimeMillis())
     }
 
     @Volatile
@@ -117,6 +134,8 @@ object BaresipBridge : Bridge {
         // Once per process: the permission result and onResume can both get here.
         if (BaresipService.isStartReceived || startRequested) return
         startRequested = true
+        Prefs.init(activity)
+        SpamListJob.sync(activity)
         // Same intent as upstream's MainActivity.
         val intent = Intent(activity, BaresipService::class.java)
         intent.action = "Start"
@@ -841,7 +860,7 @@ object BaresipBridge : Bridge {
     override fun screenSimCall(handle: String, callerName: String): Boolean {
         val mobile = BaresipService.uas.value.firstOrNull { it.account.isMobile } ?: return false
         // The same form upstream's handleExternalCall uses for the caller's address.
-        val peerUri = Utils.uriUnescape(handle.ifEmpty { return false })
+        val peerUri = if (handle.isEmpty()) CallFilter.HIDDEN_URI else Utils.uriUnescape(handle)
         if (!filterCall(mobile.account.aor, peerUri, callerName)) return false
         // Android rejects it now, so upstream never sees it: log it as upstream does.
         if (mobile.account.callHistory) {
@@ -857,8 +876,10 @@ object BaresipBridge : Bridge {
     override fun ringsSilently(numberId: String): Boolean =
         RingRule.silent(silent(numberId), businessHours(numberId), java.time.LocalDateTime.now())
 
-    override fun setBlockMode(numberId: String, mode: BlockMode) =
+    override fun setBlockMode(numberId: String, mode: BlockMode) {
         Prefs.setBlockMode(numberId, if (mode == BlockMode.Off) null else mode.key)
+        BaresipService.instance?.let { SpamListJob.sync(it) }
+    }
 
     override fun blockedCalls(limit: Int): List<BlockedUi> {
         val list = synchronized(BaresipService.blocked) { BaresipService.blocked.filter { it.request == "invite" } }
