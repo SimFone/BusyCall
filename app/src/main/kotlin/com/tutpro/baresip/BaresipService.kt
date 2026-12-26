@@ -1274,7 +1274,7 @@ class BaresipService: Service() {
                             blockedCall = true
                             getString(R.string.hidden_call_blocked)
                         }
-                        else if (callFilter?.invoke(ua.account.aor, peerUri, "") == true) { // BusyCall
+                        else if (callFilter?.invoke(ua.account.aor, peerUri, Api.sip_msg_from_name(callp).toString(Charsets.UTF_8)) == true) { // BusyCall
                             blockedCall = true // BusyCall
                             String.format(getString(R.string.call_blocked), Utils.friendlyUri(this, peerUri, ua.account, unique = true)) // BusyCall
                         } // BusyCall

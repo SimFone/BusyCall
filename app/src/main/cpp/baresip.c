@@ -1624,6 +1624,20 @@ JNIEXPORT jstring JNICALL Java_com_tutpro_baresip_Api_call_1diverter_1uri(
     return (*env)->NewStringUTF(env, "");
 }
 
+// BusyCall: the caller's display name in a SIP request. Bytes, not a string: the caller chooses
+// them, and NewStringUTF aborts the app on invalid UTF-8.
+JNIEXPORT jbyteArray JNICALL Java_com_tutpro_baresip_Api_sip_1msg_1from_1name(
+        JNIEnv *env, jobject obj, jlong msg)
+{
+    (void)obj;
+    const struct pl *name = &((const struct sip_msg *)msg)->from.dname;
+    jsize len = (jsize)(name->p ? (name->l < 128 ? name->l : 128) : 0);
+    jbyteArray bytes = (*env)->NewByteArray(env, len);
+    if (bytes && len > 0)
+        (*env)->SetByteArrayRegion(env, bytes, 0, len, (const jbyte *)name->p);
+    return bytes;
+}
+
 JNIEXPORT jint JNICALL Java_com_tutpro_baresip_Api_message_1send(
         JNIEnv *env, jobject obj, jlong ua, jstring jPeer, jstring jMsg, jstring jTime)
 {
