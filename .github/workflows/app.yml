@@ -93,9 +93,12 @@ jobs:
             fail "The keystore has no key named by BUSYCALL_KEY_ALIAS."
           keytool -certreq "${jks[@]}" -alias "$KEY_ALIAS" -keypass:env KEY_PASSWORD > "$RUNNER_TEMP/key.txt" 2>&1 ||
             fail "The key doesn't open: check BUSYCALL_KEY_PASSWORD."
-          # PKCS12 keystores have one password: keytool ignores another one, but the build would fail.
-          ! grep -q "Ignoring user-specified" "$RUNNER_TEMP/key.txt" ||
-            fail "BUSYCALL_KEY_PASSWORD must be the same as BUSYCALL_KEYSTORE_PASSWORD for this keystore."
+          # A PKCS12 keystore has one password. keytool ignores a different key password, but Gradle
+          # would fail on it, so the build step uses the keystore's.
+          if grep -q "Ignoring user-specified" "$RUNNER_TEMP/key.txt"; then
+            echo "::warning::BUSYCALL_KEY_PASSWORD differs from the keystore's password, which this keystore type uses for both. Using the keystore's."
+            echo "BUSYCALL_ONE_PASSWORD=true" >> "$GITHUB_ENV"
+          fi
           echo "BUSYCALL_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Test, lint and build both APKs
@@ -107,6 +110,7 @@ jobs:
         run: |
           out=app/build/outputs/apk/release
           mkdir apks
+          if [[ "${BUSYCALL_ONE_PASSWORD:-}" == true ]]; then BUSYCALL_KEY_PASSWORD=$BUSYCALL_KEYSTORE_PASSWORD; fi
           # On failure, put Gradle's reason on the run's page.
           explain() {
             reason=$(sed -n '/^\* What went wrong/,/^\* Try/p' build.log | head -n 25)

@@ -86,7 +86,8 @@ isn't the last release's.
   ```
   Add the repo secrets `BUSYCALL_KEYSTORE_BASE64` (`base64 -w0 busycall-release.jks`, or in Windows
   PowerShell `[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\busycall-release.jks")) | Set-Clipboard`),
-  `BUSYCALL_KEYSTORE_PASSWORD`, `BUSYCALL_KEY_ALIAS` and `BUSYCALL_KEY_PASSWORD`. To sign
+  `BUSYCALL_KEYSTORE_PASSWORD`, `BUSYCALL_KEY_ALIAS` and `BUSYCALL_KEY_PASSWORD`. The two passwords are the same
+  for a keystore made with the command above. To sign
   locally, put `busycall.keystore=…` and the matching `busycall.keystorePassword`,
   `busycall.keyAlias`, `busycall.keyPassword` in `~/.gradle/gradle.properties`, never in git.
   Without a keystore the build makes `app-release-unsigned.apk`.
