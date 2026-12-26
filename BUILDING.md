@@ -67,15 +67,25 @@ To download from somewhere other than GitHub releases, set
 
 GitHub's **App** workflow (`.github/workflows/app.yml`) runs on every push: unit tests,
 240×320 screenshots of the real screens (artifact `screenshots`), lint and the release APK
-(artifact `apk`). Push a tag such as `v0.1.1` to publish the signed APK as a GitHub release, which
-phones update from.
+(artifact `apk`), once for every phone and once for the Kyocera Cadence. To release, push a tag that
+matches `versionName`:
+
+```
+git tag v0.1.2
+git push origin v0.1.2
+```
+
+It publishes `v0.1.2` (`com.busycall.app`) and the pre-release `v0.1.2-cadence`. The workflow
+publishes nothing if the tag and `versionName` differ, a signing secret is missing, or the key
+isn't the last release's.
 
 - **Version:** see [Version numbers](#version-numbers) below.
 - **Signing:** make one keystore and keep it safe; every update must be signed with it.
   ```
   keytool -genkeypair -v -keystore busycall-release.jks -alias busycall -keyalg RSA -keysize 4096 -validity 10000
   ```
-  Add the repo secrets `BUSYCALL_KEYSTORE_BASE64` (`base64 -w0 busycall-release.jks`),
+  Add the repo secrets `BUSYCALL_KEYSTORE_BASE64` (`base64 -w0 busycall-release.jks`, or in Windows
+  PowerShell `[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\busycall-release.jks")) | Set-Clipboard`),
   `BUSYCALL_KEYSTORE_PASSWORD`, `BUSYCALL_KEY_ALIAS` and `BUSYCALL_KEY_PASSWORD`. To sign
   locally, put `busycall.keystore=…` and the matching `busycall.keystorePassword`,
   `busycall.keyAlias`, `busycall.keyPassword` in `~/.gradle/gradle.properties`, never in git.
@@ -83,6 +93,23 @@ phones update from.
 - **Native libraries** are checked against `sha256` in `native-libs.properties`; after
   publishing new ones, copy the SHA-256 from the release notes there.
 - **Lint** fails on anything new; known findings in upstream code are in `app/lint-baseline.xml`.
+
+### Kyocera Cadence
+
+The Cadence (S2720) refuses any package outside `com.android.cts.*` (tested on build 1.503VZ,
+Android 7.1.1), so it gets its own APK from the same code, key and version numbers:
+
+```
+gradlew :app:assembleRelease -PbusycallPackage=com.android.cts.busycall.app
+```
+
+Both builds write the same file in `app/build/outputs/apk/release/`: copy the first before the
+second. The Cadence runs Android 7, so BusyCall is phone-only there (SIM calls and blocking, no VoIP).
+
+The workflow publishes it as its own **pre-release**. Never add it to the normal release: an updater
+that takes the first `.apk` of the latest release could give it to the wrong phones. When BusyCall
+gets its updater, the Cadence build must read the newest `-cadence` pre-release (flip-launcher's
+`UpdateChecker` does this).
 
 ## Version numbers
 

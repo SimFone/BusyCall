@@ -1,8 +1,11 @@
 # Builds BusyCall on every push and pull request: unit tests (including the 240×320 screenshots),
-# lint, and the release APK. A pushed tag `v*` also publishes the signed APK as a GitHub release,
-# which is what phones update from (AppIdentity.UPDATE_REPO).
+# lint, and two release APKs from the same code. A pushed tag such as v0.1.2 also publishes them:
+#   v0.1.2          full release, com.busycall.app
+#   v0.1.2-cadence  pre-release, com.android.cts.busycall.app; Kyocera Cadence (S2720) only
+# Two releases, so nothing that takes the first .apk of the latest release gets the Cadence one.
 #
-# Signing secrets (Settings › Secrets and variables › Actions); without them the APK is unsigned:
+# Signing secrets (Settings › Secrets and variables › Actions). Without them a branch builds
+# unsigned APKs, and a tag fails:
 #   BUSYCALL_KEYSTORE_BASE64   the release keystore, base64-encoded
 #   BUSYCALL_KEYSTORE_PASSWORD BUSYCALL_KEY_ALIAS BUSYCALL_KEY_PASSWORD
 name: App
@@ -10,7 +13,7 @@ name: App
 on:
   push:
     branches: ['**']
-    tags: ['v*']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
   pull_request:
 
 permissions:
@@ -26,6 +29,27 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check the release tag and secrets
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          TAG: ${{ github.ref_name }}
+          BUSYCALL_KEYSTORE_BASE64: ${{ secrets.BUSYCALL_KEYSTORE_BASE64 }}
+          BUSYCALL_KEYSTORE_PASSWORD: ${{ secrets.BUSYCALL_KEYSTORE_PASSWORD }}
+          BUSYCALL_KEY_ALIAS: ${{ secrets.BUSYCALL_KEY_ALIAS }}
+          BUSYCALL_KEY_PASSWORD: ${{ secrets.BUSYCALL_KEY_PASSWORD }}
+        run: |
+          version=$(sed -n 's/.*versionName *= *"\(.*\)".*/\1/p' app/build.gradle.kts)
+          if [[ "$TAG" != "v$version" ]]; then
+            echo "::error::Tag $TAG doesn't match versionName $version in app/build.gradle.kts."
+            exit 1
+          fi
+          for name in BUSYCALL_KEYSTORE_BASE64 BUSYCALL_KEYSTORE_PASSWORD BUSYCALL_KEY_ALIAS BUSYCALL_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::The secret $name is missing. See BUILDING.md."
+              exit 1
+            fi
+          done
 
       - uses: actions/setup-java@v4
         with:
@@ -55,12 +79,31 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "BUSYCALL_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
-      - name: Test, lint and build
+      - name: Test, lint and build both APKs
         env:
           BUSYCALL_KEYSTORE_PASSWORD: ${{ secrets.BUSYCALL_KEYSTORE_PASSWORD }}
           BUSYCALL_KEY_ALIAS: ${{ secrets.BUSYCALL_KEY_ALIAS }}
           BUSYCALL_KEY_PASSWORD: ${{ secrets.BUSYCALL_KEY_PASSWORD }}
-        run: gradle --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+        # Both builds write the same file (app-release-unsigned.apk without a key), so copy it in between.
+        run: |
+          out=app/build/outputs/apk/release
+          mkdir apks
+          gradle :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+          cp "$out"/app-release*.apk apks/busycall.apk
+          gradle :app:assembleRelease -PbusycallPackage=com.android.cts.busycall.app
+          cp "$out"/app-release*.apk apks/busycall-cadence.apk
+
+      - name: Check the package names and versions
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)
+          echo "BUILD_TOOLS=$tools" >> "$GITHUB_ENV"
+          field() { "$tools/aapt2" dump badging "$1" | sed -n "s/^package:.* $2='\([^']*\)'.*/\1/p"; }
+          check() {
+            if [[ "$2" != "$3" ]]; then echo "::error::$1: expected '$3', got '$2'."; exit 1; fi
+          }
+          check busycall.apk "$(field apks/busycall.apk name)" com.busycall.app
+          check busycall-cadence.apk "$(field apks/busycall-cadence.apk name)" com.android.cts.busycall.app
+          check versionCode "$(field apks/busycall-cadence.apk versionCode)" "$(field apks/busycall.apk versionCode)"
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -71,14 +114,49 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app/build/outputs/apk/release/*.apk
+          path: apks/*.apk
 
-      - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/v') && env.BUSYCALL_KEYSTORE != ''
+      # Phones refuse an update signed with another key, so stop before publishing one.
+      - name: Compare the signing key with the last release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          signer() {
+            "$BUILD_TOOLS/apksigner" verify --print-certs "$1" |
+              sed -n 's/.*certificate SHA-256 digest: //p' | sort -u
+          }
+          last=$(gh release list --exclude-pre-releases --exclude-drafts --limit 1 --json tagName --jq '.[].tagName')
+          if [[ -n "$last" ]]; then
+            gh release download "$last" --pattern '*.apk' --dir last
+            want=$(signer "$(ls last/*.apk | head -n1)")
+          else
+            echo "::notice::First release: its key is the one every later release must use."
+            want=$(signer apks/busycall.apk)
+          fi
+          echo "Expected signer SHA-256: $want"
+          for apk in apks/*.apk; do
+            got=$(signer "$apk")
+            if [[ -z "$got" || "$got" != "$want" ]]; then
+              echo "::error::$apk isn't signed with the key of the last release. Nothing was published."
+              exit 1
+            fi
+          done
+
+      - name: Publish both releases
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          apk="$RUNNER_TEMP/busycall-$TAG.apk"
-          cp app/build/outputs/apk/release/app-release.apk "$apk"
-          gh release create "$TAG" "$apk" --title "BusyCall $TAG" --generate-notes
+          mv apks/busycall.apk "busycall-$TAG.apk"
+          mv apks/busycall-cadence.apk "busycall-cadence-$TAG.apk"
+          sha256sum busycall-*.apk
+          gh release create "$TAG-cadence" "busycall-cadence-$TAG.apk" --prerelease --target "$GITHUB_SHA" \
+            --title "BusyCall $TAG for the Kyocera Cadence" \
+            --notes "Only for the Kyocera Cadence (S2720): phone (SIM) calls and call blocking, no VoIP numbers. Every other phone uses $TAG."
+          gh release create "$TAG" "busycall-$TAG.apk" --latest --title "BusyCall $TAG" --generate-notes
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

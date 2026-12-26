@@ -11,7 +11,8 @@ reads its own with `RestrictionsManager`. The keys copy SimFone's SMS filter
 
 ## Admin step
 
-Headwind panel → Configuration → **Application settings**, package **`com.busycall.app`**:
+Headwind panel → Configuration → **Application settings**, package **`com.busycall.app`**
+(on the Kyocera Cadence, **`com.android.cts.busycall.app`**):
 
 | Setting | Value | Effect |
 |---|---|---|

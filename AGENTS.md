@@ -53,6 +53,9 @@ guide alive" section), not only here.
   used by the update checker are constants in `AppIdentity.kt`, nowhere else.
 - **Never change `applicationId`** (`com.busycall.app`), even if the
   visible name changes. Phones would have to uninstall and lose their settings.
+  One exception: the Kyocera Cadence APK is `com.android.cts.busycall.app`, because that phone
+  installs nothing outside `com.android.cts.*` (BUILDING.md). That name never changes either.
+  Every release publishes both APKs.
 - If the scheme changes, the parser keeps accepting every old scheme.
 
 ## 1. Before you start a task

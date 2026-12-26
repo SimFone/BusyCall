@@ -3,7 +3,8 @@ package com.busycall.app
 /**
  * Everything that would change if the app were renamed (AGENTS.md §0a).
  * The visible name is `@string/app_name`; never hard-code it elsewhere.
- * The applicationId (com.busycall.app) never changes.
+ * The applicationId (com.busycall.app) never changes. The Kyocera Cadence build has its own,
+ * com.android.cts.busycall.app (BUILDING.md), so read the running one from Context.packageName.
  */
 object AppIdentity {
     /** Setup links look like `busycall:add?v=1&...`. */

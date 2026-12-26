@@ -32,7 +32,7 @@ object PhoneCodes {
 
     private fun deviceId(ctx: Context): String? = try {
         val tm = ctx.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-        @Suppress("DEPRECATION", "HardwareIds")
+        @Suppress("DEPRECATION", "HardwareIds", "MissingPermission") // a refusal is caught below
         val id = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) tm.imei else tm.deviceId
         id?.takeIf { it.isNotBlank() }
     } catch (e: SecurityException) {

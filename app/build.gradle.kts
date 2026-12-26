@@ -6,11 +6,15 @@ plugins {
     id("com.android.application")
 }
 
+// BusyCall: the Kyocera Cadence (S2720) refuses every package outside com.android.cts.*, so its APK
+// is built with -PbusycallPackage=com.android.cts.busycall.app (BUILDING.md, "Kyocera Cadence").
+val busycallPackage = (findProperty("busycallPackage") as String?) ?: "com.busycall.app"
+
 configure<ApplicationExtension> {
     compileSdk = 37
     ndkVersion = "30.0.16248370"
     defaultConfig {
-        applicationId = "com.busycall.app"
+        applicationId = busycallPackage
         minSdk = 24 // BusyCall: was 28; phone-only below Android 9 (UPSTREAM.md)
         targetSdk = 36
         // BusyCall: own numbering; raise versionCode by 1 for every build handed out, never lower.

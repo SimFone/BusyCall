@@ -69,6 +69,7 @@ moves it to the left for good.
 ## Install (sideload)
 
 1. Download the APK from this repository's **Releases** page.
+   The Kyocera Cadence (S2720) needs the release ending in `-cadence`; every other phone uses the normal one.
 2. Copy it to the phone and open it with the file manager, or from a computer run:
    ```bash
    adb install -r BusyCall.apk
