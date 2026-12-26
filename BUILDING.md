@@ -71,11 +71,11 @@ GitHub's **App** workflow (`.github/workflows/app.yml`) runs on every push: unit
 matches `versionName`:
 
 ```
-git tag v0.1.2
-git push origin v0.1.2
+git tag v0.1.3
+git push origin v0.1.3
 ```
 
-It publishes `v0.1.2` (`com.busycall.app`) and the pre-release `v0.1.2-cadence`. The workflow
+It publishes `v0.1.3` (`com.busycall.app`) and the pre-release `v0.1.3-cadence`. The workflow
 publishes nothing if the tag and `versionName` differ, a signing secret is missing, or the key
 isn't the last release's.
 

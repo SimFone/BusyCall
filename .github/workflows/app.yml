@@ -1,7 +1,7 @@
 # Builds BusyCall on every push and pull request: unit tests (including the 240×320 screenshots),
-# lint, and two release APKs from the same code. A pushed tag such as v0.1.2 also publishes them:
-#   v0.1.2          full release, com.busycall.app
-#   v0.1.2-cadence  pre-release, com.android.cts.busycall.app; Kyocera Cadence (S2720) only
+# lint, and two release APKs from the same code. A pushed tag such as v0.1.3 also publishes them:
+#   v0.1.3          full release, com.busycall.app
+#   v0.1.3-cadence  pre-release, com.android.cts.busycall.app; Kyocera Cadence (S2720) only
 # Two releases, so nothing that takes the first .apk of the latest release gets the Cadence one.
 #
 # Signing secrets (Settings › Secrets and variables › Actions). Without them a branch builds
@@ -74,9 +74,28 @@ jobs:
       - name: Signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.BUSYCALL_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.BUSYCALL_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.BUSYCALL_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.BUSYCALL_KEY_PASSWORD }}
         if: env.KEYSTORE_BASE64 != ''
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          fail() { echo "::error::$1 See BUILDING.md."; exit 1; }
+          for name in STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [[ -n "${!name}" ]] || fail "A BUSYCALL_* signing secret is missing (it fills $name)."
+          done
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks" ||
+            fail "BUSYCALL_KEYSTORE_BASE64 isn't valid base64."
+          # Try the key now: a wrong password would otherwise only show after the whole build.
+          jks=(-keystore "$RUNNER_TEMP/release.jks" -storepass:env STORE_PASSWORD)
+          keytool -list "${jks[@]}" > /dev/null ||
+            fail "The keystore doesn't open: check BUSYCALL_KEYSTORE_BASE64 and BUSYCALL_KEYSTORE_PASSWORD."
+          keytool -list "${jks[@]}" -alias "$KEY_ALIAS" > /dev/null ||
+            fail "The keystore has no key named by BUSYCALL_KEY_ALIAS."
+          keytool -certreq "${jks[@]}" -alias "$KEY_ALIAS" -keypass:env KEY_PASSWORD > "$RUNNER_TEMP/key.txt" 2>&1 ||
+            fail "The key doesn't open: check BUSYCALL_KEY_PASSWORD."
+          # PKCS12 keystores have one password: keytool ignores another one, but the build would fail.
+          ! grep -q "Ignoring user-specified" "$RUNNER_TEMP/key.txt" ||
+            fail "BUSYCALL_KEY_PASSWORD must be the same as BUSYCALL_KEYSTORE_PASSWORD for this keystore."
           echo "BUSYCALL_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
 
       - name: Test, lint and build both APKs
@@ -88,9 +107,16 @@ jobs:
         run: |
           out=app/build/outputs/apk/release
           mkdir apks
-          gradle :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+          # On failure, put Gradle's reason on the run's page.
+          explain() {
+            reason=$(sed -n '/^\* What went wrong/,/^\* Try/p' build.log | head -n 25)
+            echo "::error::${reason//$'\n'/%0A}"
+          }
+          trap explain ERR
+          set -o pipefail
+          gradle :app:testDebugUnitTest :app:lintRelease :app:assembleRelease 2>&1 | tee build.log
           cp "$out"/app-release*.apk apks/busycall.apk
-          gradle :app:assembleRelease -PbusycallPackage=com.android.cts.busycall.app
+          gradle :app:assembleRelease -PbusycallPackage=com.android.cts.busycall.app 2>&1 | tee build.log
           cp "$out"/app-release*.apk apks/busycall-cadence.apk
 
       - name: Check the package names and versions
