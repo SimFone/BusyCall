@@ -109,6 +109,8 @@
     <string name="bc_default_set">New calls go out from %1$s</string>
     <string name="bc_sim_subtitle">Opens the phone\'s dialer</string>
     <string name="bc_sim_no_dialer">This phone has no dialer app BusyCall can open.</string>
+    <!-- Dialer error: BusyCall is the phone's dialer, but no SIM can be used for the call. -->
+    <string name="bc_sim_not_ready">The SIM card isn\'t ready. Check that it\'s in and airplane mode is off, then try again.</string>
 
     <!-- Add a number -->
     <string name="bc_add_type">Type it in</string>

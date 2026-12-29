@@ -7,12 +7,28 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.telephony.TelephonyManager
+import com.busycall.app.bridge.Bridges
 import com.tutpro.baresip.R
 
 /** Which dialer app, other than BusyCall, can be handed a code BusyCall doesn't run itself. */
 object OtherDialer {
     /** The first package that handles DIAL and isn't [self], or null. */
     fun pick(packages: List<String>, self: String): String? = packages.firstOrNull { it != self }
+
+    /**
+     * DIAL with [uri] for the phone's own dialer. While BusyCall is the default dialer a plain DIAL
+     * comes straight back to BusyCall, so it names another dialer then; null if there is none.
+     */
+    fun intent(activity: Activity, uri: Uri): Intent? {
+        val intent = Intent(Intent.ACTION_DIAL, uri)
+        return if (Bridges.current.isDefaultPhoneApp(activity)) named(activity, intent) else intent
+    }
+
+    /** [intent] aimed at a dialer that isn't BusyCall, or null. */
+    fun named(activity: Activity, intent: Intent): Intent? {
+        val handlers = activity.packageManager.queryIntentActivities(intent, 0).map { it.activityInfo.packageName }
+        return pick(handlers, activity.packageName)?.let { intent.setPackage(it) }
+    }
 }
 
 /**
@@ -57,12 +73,10 @@ object PhoneCodes {
      * no other dialer.
      */
     fun handToOtherDialer(activity: Activity, code: String): Boolean {
-        val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", code, null))
-        val handlers = activity.packageManager.queryIntentActivities(intent, 0)
-            .map { it.activityInfo.packageName }
-        val pkg = OtherDialer.pick(handlers, activity.packageName) ?: return false
+        val intent = OtherDialer.named(activity, Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", code, null)))
+            ?: return false
         return try {
-            activity.startActivity(intent.setPackage(pkg))
+            activity.startActivity(intent)
             true
         } catch (e: Exception) {
             false

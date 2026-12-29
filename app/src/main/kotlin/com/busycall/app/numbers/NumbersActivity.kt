@@ -258,9 +258,11 @@ class NumbersActivity : FlipBaseActivity() {
     /** "Phone (SIM)": hands off to the phone's own dialer (ACTION_DIAL, no permission; PLAN §5.2). */
     private fun openPhoneDialer() {
         try {
-            startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:")))
+            val intent = com.busycall.app.dialer.OtherDialer.intent(this, Uri.parse("tel:"))
+            if (intent != null) return startActivity(intent)
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, R.string.bc_sim_no_dialer, Toast.LENGTH_LONG).show()
+            // Told below.
         }
+        Toast.makeText(this, R.string.bc_sim_no_dialer, Toast.LENGTH_LONG).show()
     }
 }

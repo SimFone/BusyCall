@@ -22,6 +22,7 @@ import com.busycall.app.call.CallMenuItem
 import com.busycall.app.call.ConnectStep
 import com.busycall.app.bridge.ConnectResult
 import com.busycall.app.call.CallFromStep
+import com.busycall.app.call.SimRoute
 import com.busycall.app.call.RingKey
 import com.busycall.app.dialer.DialTarget
 import com.busycall.app.dialer.DialerViewModel
@@ -391,6 +392,13 @@ class CallsTest {
         assertEquals(NumberStatus.Registered, sim.status)
         bridge.simUi = com.busycall.app.bridge.SimUi("sip:mobile@pstn", ready = false)
         assertEquals(NumberStatus.NoConnection, CallFromDecision.choices(bridge, hasTelephony = true).last().status)
+    }
+
+    @Test fun `a SIM call never goes to the phone's dialer while BusyCall is that dialer`() {
+        assertEquals(SimRoute.PhoneDialer, CallFromDecision.simRoute(isDefaultPhoneApp = false, simId = null))
+        assertEquals(SimRoute.InBusyCall("sip:mobile@pstn"), CallFromDecision.simRoute(true, "sip:mobile@pstn"))
+        // It used to hand the call to itself, and the Dialer opened again (Uniwa H6).
+        assertEquals(SimRoute.NotReady, CallFromDecision.simRoute(isDefaultPhoneApp = true, simId = null))
     }
 
     @Test fun `the phone's dial requests open BusyCall's dialer and call log`() {

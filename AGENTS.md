@@ -234,6 +234,9 @@ The full key table is `PLAN.md §3.1`. In code:
   default phone app, and SIM calls run through **upstream's** InCallService and
   Mobile account (fork-only patch for Android 9, UPSTREAM.md), on BusyCall's own
   call screens. `CALL_PHONE` / `READ_PHONE_STATE` are asked only at that moment.
+  With no default SIM for calls (common on two-slot phones, even with one SIM in) it uses the first
+  SIM in slot order (`bridge/VoiceSim`). Never send `ACTION_DIAL` without `dialer/OtherDialer`: while
+  BusyCall is the dialer it comes straight back.
   Never write SIM call handling of our own, and always offer the way back
   (Android's default-apps screen).
 - **Silent switch and business hours per number** (owner, 2026-11-26), Phone (SIM) included:

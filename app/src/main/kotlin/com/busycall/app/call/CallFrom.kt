@@ -13,6 +13,7 @@ import com.busycall.app.bridge.Emergency
 import com.busycall.app.bridge.NumberStatus
 import com.busycall.app.bridge.PlaceProblem
 import com.busycall.app.bridge.PlaceResult
+import com.busycall.app.dialer.OtherDialer
 import com.busycall.app.ui.MenuItem
 import com.busycall.app.ui.Menus
 import com.busycall.app.ui.Words
@@ -40,6 +41,16 @@ sealed class CallFromStep {
     object NoNumber : CallFromStep()
 }
 
+/** Where a call from Phone (SIM) goes. */
+sealed class SimRoute {
+    /** Runs on BusyCall's screens, from upstream's Mobile account [id]. */
+    data class InBusyCall(val id: String) : SimRoute()
+    /** The phone's own dialer, number filled in. */
+    object PhoneDialer : SimRoute()
+    /** BusyCall is the dialer but has no SIM to call with (none in, or not ready yet). */
+    object NotReady : SimRoute()
+}
+
 /**
  * Where a call goes out from (owner, 2026-11-20). Pure, unit-tested.
  * - A call-back (Recents, Call log) uses the number the call came in on, no picker (AGENTS §6).
@@ -59,6 +70,16 @@ object CallFromDecision {
         } ?: if (hasTelephony) FromChoice(null, "", "") else null
         val sipChoices = sip.map { FromChoice(it.id, it.label, it.number, it.status) }
         return if (sim != null && bridge.simIsDefault()) listOf(sim) + sipChoices else sipChoices + listOfNotNull(sim)
+    }
+
+    /**
+     * Never [SimRoute.PhoneDialer] while BusyCall is the phone's dialer: that request would come
+     * straight back to BusyCall and no call would go out.
+     */
+    fun simRoute(isDefaultPhoneApp: Boolean, simId: String?): SimRoute = when {
+        simId != null -> SimRoute.InBusyCall(simId)
+        isDefaultPhoneApp -> SimRoute.NotReady
+        else -> SimRoute.PhoneDialer
     }
 
     fun decide(held: Boolean, choices: List<FromChoice>, callBackFrom: String? = null): CallFromStep {
@@ -140,11 +161,7 @@ object Calling {
                     return
                 }
                 // The phone's own dialer, number filled in: one press of CALL there.
-                try {
-                    activity.startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", Emergency.digitsOf(dial), null)))
-                } catch (e: ActivityNotFoundException) {
-                    onProblem(activity.getString(R.string.bc_sim_no_dialer))
-                }
+                openPhoneDialer(activity, Emergency.digitsOf(dial), onProblem)
             }
         }
     }
@@ -156,18 +173,24 @@ object Calling {
 
     private fun subtitle(activity: Activity, c: FromChoice): String = when {
         c.isSim -> activity.getString(if (c.status == NumberStatus.Registered) R.string.bc_sim_ready else R.string.bc_sim_no_service)
-        c.status == null -> activity.getString(R.string.bc_sim_subtitle)
+        c.status == null -> activity.getString(
+            if (Bridges.current.isDefaultPhoneApp(activity)) R.string.bc_sim_no_service else R.string.bc_sim_subtitle)
         else -> Words.status(activity, c.status)
     }
 
     private fun place(activity: Activity, from: FromChoice, dial: String, onPlaced: () -> Unit, onProblem: (String) -> Unit) {
         if (from.id == null) {
-            // Phone (SIM): the phone's own dialer, number filled in (PLAN §5.2). Never ACTION_CALL.
-            val number = dial.substringAfter("tel:").substringAfter("sip:").substringBefore('@')
-            try {
-                activity.startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null)))
-            } catch (e: ActivityNotFoundException) {
-                onProblem(activity.getString(R.string.bc_sim_no_dialer))
+            val bridge = Bridges.current
+            val isDialer = bridge.isDefaultPhoneApp(activity)
+            // The SIM may have become ready since the choices were made; this also adds it.
+            if (isDialer && bridge.isRunning()) bridge.startSimCalls(activity)
+            when (val route = CallFromDecision.simRoute(isDialer, if (isDialer) bridge.sim()?.id else null)) {
+                is SimRoute.InBusyCall -> place(activity, from.copy(id = route.id, isSim = true), dial, onPlaced, onProblem)
+                // Phone (SIM): the phone's own dialer, number filled in (PLAN §5.2). Never ACTION_CALL.
+                SimRoute.PhoneDialer ->
+                    openPhoneDialer(activity, dial.substringAfter("tel:").substringAfter("sip:").substringBefore('@'), onProblem)
+                SimRoute.NotReady -> onProblem(activity.getString(
+                    if (bridge.isRunning()) R.string.bc_sim_not_ready else R.string.bc_problem_not_running))
             }
             return
         }
@@ -180,6 +203,16 @@ object Calling {
             }
             is PlaceResult.Failed -> onProblem(activity.getString(problemText(result.problem)))
         }
+    }
+
+    private fun openPhoneDialer(activity: Activity, number: String, onProblem: (String) -> Unit) {
+        try {
+            val intent = OtherDialer.intent(activity, Uri.fromParts("tel", number, null))
+            if (intent != null) return activity.startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            // Told below.
+        }
+        onProblem(activity.getString(R.string.bc_sim_no_dialer))
     }
 
     fun problemText(problem: PlaceProblem): Int = when (problem) {

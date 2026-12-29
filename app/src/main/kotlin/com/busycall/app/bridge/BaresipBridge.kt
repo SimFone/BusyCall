@@ -641,7 +641,7 @@ object BaresipBridge : Bridge {
         if (PeerName.isVoicemail(dial)) {
             return try {
                 val tm = activity.getSystemService(Context.TELECOM_SERVICE) as TelecomManager
-                tm.placeCall(Uri.fromParts("voicemail", "", null), Bundle())
+                tm.placeCall(Uri.fromParts("voicemail", "", null), VoiceSim.callExtras(activity, "voicemail"))
                 PlaceResult.Placed
             } catch (e: SecurityException) {
                 Log.e(TAG, "Voicemail placeCall failed: ${e.javaClass.simpleName}")
@@ -652,7 +652,7 @@ object BaresipBridge : Bridge {
         if (!Utils.isTelNumber(number)) return PlaceResult.Failed(PlaceProblem.InvalidAddress)
         return try {
             val tm = activity.getSystemService(Context.TELECOM_SERVICE) as TelecomManager
-            tm.placeCall(Uri.fromParts("tel", number, null), Bundle())
+            tm.placeCall(Uri.fromParts("tel", number, null), VoiceSim.callExtras(activity, "tel"))
             PlaceResult.Placed
         } catch (e: SecurityException) {
             Log.e(TAG, "SIM placeCall failed: ${e.javaClass.simpleName}")

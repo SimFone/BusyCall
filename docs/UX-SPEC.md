@@ -182,7 +182,8 @@ Home **is** the call log (owner, 2026-11-20); there is no separate Call log scre
   last; tip "hold OK or CALL to call from ★"); **held (700 ms) → calls from ★ at once**. With
   only one way to call, a short press calls at once. A focused match is called instead of the
   typed digits. Empty number + OK/CALL fills in the last number called. From Phone (SIM): the
-  phone's own dialer with the number (`ACTION_DIAL`).
+  phone's own dialer with the number (`ACTION_DIAL`). While BusyCall is the phone's dialer the call
+  runs in BusyCall instead; with no SIM ready it says so, and never opens a dialer.
 - **Errors:** plain words under the button (service starting, no number, not callable, a phone
   call in progress, couldn't start).
 - **Matches (PLAN §3.3):** contacts whose name has a word starting with the keys' letters
