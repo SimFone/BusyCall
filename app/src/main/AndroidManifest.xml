@@ -70,6 +70,14 @@
          SIP messages only, which never run below Android 9. -->
     <uses-sdk tools:overrideLibrary="com.klinker.android.send_message" />
 
+    <!-- BusyCall: Android 11+ hides other dialers otherwise (dialer/OtherDialer; UPSTREAM.md). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
+
     <application
         android:name=".BaresipApp"
         android:allowBackup="false"

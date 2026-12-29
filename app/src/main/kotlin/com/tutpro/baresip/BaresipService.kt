@@ -1037,7 +1037,7 @@ class BaresipService: Service() {
                     val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9
                     val hasSmsRole = hasRole(RoleManager.ROLE_SMS)
                     if (!isSimReady() ||
-                            SubscriptionManager.getDefaultVoiceSubscriptionId() ==
+                            com.busycall.app.bridge.VoiceSim.subscriptionId(this) == // BusyCall
                                 SubscriptionManager.INVALID_SUBSCRIPTION_ID ||
                             (!hasDialerRole && !hasSmsRole)) {
                         Log.d(TAG, "Removing Mobile account (SIM not ready, invalid subscription ID, " +
@@ -2578,7 +2578,7 @@ class BaresipService: Service() {
         if (VERSION.SDK_INT >= 24) { // BusyCall: was 29 (Android 7: phone-only mode)
 
             val isSimReady = isSimReady()
-            val voiceSubId = SubscriptionManager.getDefaultVoiceSubscriptionId()
+            val voiceSubId = com.busycall.app.bridge.VoiceSim.subscriptionId(this) // BusyCall: also with no default SIM for calls
             val hasDialerRole = hasRole(RoleManager.ROLE_DIALER) // BusyCall: also on Android 9
             val hasSmsRole = hasRole(RoleManager.ROLE_SMS)
             mobileNumber = Utils.getLine1Number(this, voiceSubId) ?: ""
@@ -2664,7 +2664,7 @@ class BaresipService: Service() {
         val hasSmsRole = hasRole(RoleManager.ROLE_SMS)
         val hasRole = hasDialerRole || hasSmsRole
         val isSimReady = isSimReady()
-        val voiceSubId = SubscriptionManager.getDefaultVoiceSubscriptionId()
+        val voiceSubId = com.busycall.app.bridge.VoiceSim.subscriptionId(this) // BusyCall: also with no default SIM for calls
         val mobileUa = uas.value.find { it.account.isMobile }
 
         if (mobileUa == null || !isSimReady ||
@@ -2715,7 +2715,7 @@ class BaresipService: Service() {
             else
                 telephonyManager.isVoiceCapable
             val isVoiceCapable = !isDefaultDialer || voiceCapable
-            val voiceSubId = SubscriptionManager.getDefaultVoiceSubscriptionId()
+            val voiceSubId = com.busycall.app.bridge.VoiceSim.subscriptionId(this) // BusyCall: also with no default SIM for calls
             val status = if (state == ServiceState.STATE_IN_SERVICE && isSimReady &&
                     hasRole && isVoiceCapable &&
                     voiceSubId != SubscriptionManager.INVALID_SUBSCRIPTION_ID)
